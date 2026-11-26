@@ -1,117 +1,131 @@
-# Daily Vitality website
+# Daily Vitality website (v2)
 
-Static Astro site for Daily Vitality: the Instagram free-guide funnel, the ebook shop, bundles and the blog.
-Hosted on Netlify. Prices are in USD.
+Static Astro site: home, an immersive 3D shop, product pages, blog, legal pages, plus a **hidden Instagram funnel**.
+Dark slate + neon green design. Hosted on Netlify. Prices in USD.
+
+The first (navy/gold) build is saved in git commit `13997d9`.
 
 ## Run it locally
 
-You need **Node.js 22 or newer**.
+Needs **Node.js 22+**.
 
 ```bash
 npm install        # first time only
-npm run dev        # http://localhost:4321 (draft blog posts are visible here)
+npm run dev        # http://localhost:4321
 npm run build      # type-check + production build into dist/
-npm run preview    # serve the built dist/ folder
+npm run preview    # serve dist/
 ```
 
 ## Where things live
 
 | What | File |
 |---|---|
-| **Products, prices, checkout links** | `src/data/ebooks.ts` (the only place to edit them) |
-| Kit form ID, Instagram URL, contact email | `src/config.ts` |
-| Site domain (used for canonical URLs, sitemap, RSS) | `astro.config.mjs` → `site` |
+| **Products, prices, pairs, bundle, checkout links** | `src/data/ebooks.ts` (the only place to edit them) |
+| Kit form ID, Instagram URL, contact email, funnel paths | `src/config.ts` |
+| Site domain | `astro.config.mjs` → `site` (also update `public/robots.txt`) |
 | Colours, fonts, shared styles | `src/styles/global.css` |
+| Ebook cover wording + logo recolour | `scripts/make-covers.mjs` |
 | Blog posts | `src/content/blog/*.md` |
-| Ebook covers / logo | `src/assets/` |
-| Pages | `src/pages/` |
+| 3D shop scene | `src/components/ShopScene.astro` + `src/lib/shop-scene.ts` |
 
-Pages: `/` · `/free-guide` (funnel, no nav) · `/thank-you` (bundle upsell, not indexed) · `/shop` · `/shop/<slug>` ·
-`/blog` · `/blog/<slug>` · `/about` · `/privacy` · `/terms` · `/disclaimer` · `/rss.xml` · `/sitemap-index.xml`.
+## Pages
 
-## Edit prices and checkout links
+**Public:** `/` · `/shop` · `/shop/<guide>` · `/shop/metabolic-reset-pair` · `/shop/strength-and-fasting-pair` ·
+`/shop/complete-collection` · `/blog` · `/blog/<post>` · `/about` · `/privacy` · `/terms` · `/disclaimer`.
 
-Open `src/data/ebooks.ts`.
+**Hidden Instagram funnel** (for your comment bot only):
 
-- Set `price` to a number in USD, e.g. `price: 19`. While it is `null`, the site shows **"Price coming soon"** and the Buy button is disabled.
-- Set `checkoutUrl` to the full checkout URL from Payhip / Gumroad / Lemon Squeezy, e.g. `'https://payhip.com/b/AbCd'`.
-  The Buy button only becomes active when **both** a price and a real `https://` link are set.
-- The bundle is at the bottom of the file (`bundle.price`, `bundle.checkoutUrl`). The "total if bought separately"
-  and "you save" figures are calculated automatically once every guide has a price.
-- Titles, subtitles, pitches, "What's inside" lists and "Who it's for" text are in the same file.
+| Link to send | What it is |
+|---|---|
+| `https://<your-domain>/ig/free-guide` | Landing page with the email form |
+| `/ig/thanks` | Thank-you + collection upsell. **Don't send this link**: people reach it automatically after signing up. |
 
-To replace a cover, overwrite the file in `src/assets/covers/` with the same name (or add a new file and update the
-`cover` field and the import list in `ebooks.ts`).
+How they're kept off the public site:
+- No link to them anywhere on the site.
+- `noindex, nofollow` meta tag **and** an `X-Robots-Tag` header (`netlify.toml`), excluded from the sitemap, disallowed in `robots.txt`.
+- `/ig/thanks` only opens straight after a sign-up (a flag in the browser session). Anyone who opens it directly is sent to the home page.
+- Note: anyone who *has* the `/ig/free-guide` link can open it. That's intended, so the bot link works.
+
+Tip: add a tracking tag to the bot link, e.g. `/ig/free-guide?utm_source=instagram&utm_medium=dm`, so you can see sign-ups in analytics later.
+
+On the public site, the free guide is offered with an inline form (home page, shop page and the end of each blog post).
+It shows a "Check your inbox" message in place instead of redirecting.
+
+## Offers and prices
+
+All in `src/data/ebooks.ts`. Starting prices came from market research (Nov 2026): mainstream fasting/nutrition ebooks
+sell for ~$10–13, and independent specialist PDFs for ~$12–45. Bundle guidance is ~15–20% off for a 2-pack and deeper for a full set.
+
+| Offer | Price | Notes |
+|---|---|---|
+| Early Metabolic Damage | $19 | |
+| The Fasting Guide | $17 | |
+| The Protein Playbook | $17 | |
+| The 30-Day Meal Framework | $17 | |
+| Metabolic Reset Pair (Metabolic + Meal) | $29 | was $36, saves 19% |
+| Strength & Fasting Pair (Fasting + Protein) | $27 | was $34, saves 21% |
+| Complete Longevity Collection | $39 | 4 guides ($70) + free Blood Work Cheat Sheet + surprise ebook, saves 44% |
+| Blood Work Cheat Sheet | Free | via email sign-up |
+
+- Change any `price`. Totals, "was" prices and "save X%" badges recalculate automatically.
+- Set each `checkoutUrl` to the full `https://` link from Payhip / Gumroad / Lemon Squeezy. **Buy buttons stay greyed out ("· soon") until a link is set.**
+- `price: null` shows "Price coming soon".
+- The surprise bonus is `surprise` in `ebooks.ts`. Deliver whichever ebook you choose through your checkout provider's collection product.
+
+## Covers and logo
+
+`scripts/make-covers.mjs` generates the green/slate covers (with no "Indian" wording) and the recoloured logo from the
+originals in `assets/`. To change cover text, edit the `COVERS` array and run:
+
+```bash
+node scripts/make-covers.mjs
+```
+
+It uses the Windows fonts Bahnschrift and Segoe UI. On a Mac or Linux machine, change the font names in the script.
+**Your actual PDF files still have the old covers.** Update them to match before selling.
 
 ## Add a blog post
 
-1. Create a new file in `src/content/blog/`, e.g. `how-to-read-your-cholesterol.md`. The file name becomes the URL
-   (`/blog/how-to-read-your-cholesterol`).
-2. Start it with this frontmatter, then write the article in Markdown below it:
+Create `src/content/blog/my-post.md`:
 
-   ```md
-   ---
-   title: "How to read your cholesterol results"
-   description: "One or two sentences used on cards, in search results and in the RSS feed."
-   pubDate: 2026-12-01
-   # updatedDate: 2026-12-10        # optional
-   # heroImage: ../../assets/blog/cholesterol.jpg   # optional, image stored in src/assets/blog/
-   draft: false
-   ---
-   ```
-3. Commit and push. Netlify rebuilds the site; the post appears on `/blog`, on the home page ("Latest from the blog"),
-   and in `/rss.xml`.
+```md
+---
+title: "Post title"
+description: "One or two sentences for cards, search results and RSS."
+tag: "Protein"            # optional label
+pubDate: 2026-12-01
+# heroImage: ../../assets/blog/photo.jpg   # optional
+draft: false
+---
+Your article in Markdown…
+```
 
-`draft: true` hides a post from the live site (it still shows in `npm run dev`). The included
-`example-post.md` is a draft that shows the structure; delete it when you publish your first real post.
-The home page's blog section stays hidden until there is at least one published post.
+It appears on `/blog`, on the home page, and in `/rss.xml` after the next deploy. `draft: true` hides it from the live site.
 
 ## Deploy to Netlify
 
-`netlify.toml` is already set up (build `npm run build`, publish `dist`, Node 22).
-
-1. Push this folder to a GitHub/GitLab repository.
-2. In Netlify: **Add new site → Import an existing project**, pick the repository. The settings are read from `netlify.toml`.
-3. When the domain is bought: add it in Netlify (**Domain management**) and change `site` in `astro.config.mjs` to the
-   real URL, so canonical links, Open Graph images, the sitemap and RSS use it.
-4. Optional: submit `https://<your-domain>/sitemap-index.xml` in Google Search Console.
-
-## The email form (Kit)
-
-Both forms on `/free-guide`, the home page strip and the end of every blog post post to Kit form **10235182**
-(`KIT_FORM_ID` in `src/config.ts`) using `fetch` with `mode: 'no-cors'`, then send the visitor to `/thank-you`.
-If `fetch` fails, the form submits normally as a fallback. The guide itself is delivered by your Kit automation.
-
-## Design notes
-
-- Colours and fonts follow the brief exactly. One addition: `--gold-text` (`#8A6733`), a hair darker than `--gold-d`,
-  is used for **small text** on ivory/paper because `--gold-d` measures 4.42:1 there, just under the WCAG AA minimum
-  of 4.5:1. `--gold-d` is still used for rules and borders.
-- Interactive pieces are plain Astro components with a little vanilla JS: the draggable lanyard card
-  (`LanyardCard.astro`), the 3D stacked guide deck on the home page (`GuideStack.astro`), the FAQ accordion
-  (`Accordion.astro`) and the CSS 3D book (`Book.astro`). All motion is switched off for visitors who set
-  "reduce motion".
+`netlify.toml` is ready (build `npm run build`, publish `dist`, Node 22, `noindex` header for `/ig/*`).
+1. Push this folder to GitHub/GitLab, then in Netlify use **Add new site → Import an existing project**.
+2. When the domain is bought: add it in Netlify, then update `site` in `astro.config.mjs` and the `Sitemap:` line in `public/robots.txt`.
 
 ## Remaining TODOs
 
 **Before launch**
-- [ ] `src/data/ebooks.ts`: set `price` for the 4 paid guides and the bundle (all `null` now).
-- [ ] `src/data/ebooks.ts`: set `checkoutUrl` for the 4 paid guides and the bundle (all `'TODO'` now).
-- [ ] `src/config.ts`: real Instagram profile URL (`SITE.instagram`).
-- [ ] `src/config.ts`: real contact email (`SITE.email`, currently `hello@dailyvitality.com`).
-- [ ] `astro.config.mjs`: replace `https://dailyvitality.com` with the real domain.
-- [ ] Check the Kit automation sends the PDF, and that Kit's own form settings don't redirect elsewhere.
-- [ ] Delete or replace `src/content/blog/example-post.md` (draft).
+- [ ] `src/data/ebooks.ts`: set `checkoutUrl` for the 4 guides, 2 pairs and the collection (all `'TODO'`).
+- [ ] `src/data/ebooks.ts`: confirm or adjust prices.
+- [ ] Decide the **surprise bonus ebook** and set up the collection product so it includes it.
+- [ ] Update the covers inside your actual PDF files to the new green design.
+- [ ] `src/config.ts`: real Instagram URL and contact email.
+- [ ] `astro.config.mjs` + `public/robots.txt`: real domain.
+- [ ] Point the Instagram bot at `/ig/free-guide`.
+- [ ] Check the Kit automation sends the PDF, and the welcome email's "See the bundle" button links to `/shop/complete-collection`.
+- [ ] The welcome email still uses the old navy/gold style. Restyle it in Kit to match.
 
 **Content**
-- [ ] `/about` (`src/pages/about.astro`): write the real brand story; replace the 4 `TODO` placeholders.
-- [ ] Review the rewritten product copy in `ebooks.ts` (subtitles, pitches, "What's inside", "Who it's for"). It was
-      adapted from the original Indian-edition pages for a Western audience.
-- [ ] Replace the cover images once the new Western editions are ready (some still say "Indian" / "India Edition").
+- [ ] `/about`: write the real brand story (4 `TODO` markers).
+- [ ] Review the product copy in `ebooks.ts` (intros, "what's inside", "who it's for").
+- [ ] Review the two blog posts. Their claims are sourced and linked, but have a qualified person check them before publishing.
 
-**Legal (templates only, not legal advice; have them reviewed)**
-- [ ] `/privacy`: business legal name/address, checkout provider, analytics tools, retention periods, cookies, "Last updated" date.
-- [ ] `/terms`: business legal name/address, checkout provider, refund policy (UK/EU 14-day digital content rule),
-      limitation of liability, "Last updated" date.
-- [ ] `/disclaimer`: review wording, "Last updated" date.
-- [ ] If you add analytics or ad cookies, add a cookie consent banner for UK/EU visitors.
+**Legal (templates, not legal advice)**
+- [ ] `/privacy`, `/terms`, `/disclaimer`: fill every `TODO`, add dates, have them reviewed. Include the UK/EU 14-day digital-content rule in the refund policy.
+- [ ] Add a cookie banner if you add analytics or ad cookies.

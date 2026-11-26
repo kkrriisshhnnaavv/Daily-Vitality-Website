@@ -3,95 +3,101 @@ import type { GetStaticPaths } from 'astro';
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import KitForm from '../../components/KitForm.astro';
+import SignupForm from '../../components/SignupForm.astro';
 import Book from '../../components/Book.astro';
+import PostCard from '../../components/PostCard.astro';
 import { freeGuide } from '../../data/ebooks';
 import { getPosts, formatDate, readingTime, type Post } from '../../lib/posts';
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, more: posts.filter((p) => p.id !== post.id).slice(0, 2) } }));
 }) satisfies GetStaticPaths;
 
-interface Props { post: Post }
-const { post } = Astro.props;
-const { title, description, pubDate, updatedDate, heroImage, draft } = post.data;
+interface Props { post: Post; more: Post[] }
+const { post, more } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, draft, tag } = post.data;
 const { Content } = await render(post);
 ---
 <Base title={title} description={description} image={heroImage} type="article" noindex={draft}>
   <article>
-    <header class="post-head dark grid-bg">
-      <div class="wrap narrow">
+    <header class="post-head">
+      <div class="wrap narrow rel">
         <a class="back" href="/blog">← All articles</a>
         <p class="meta">
+          {tag && <span class="tg">{tag}</span>}
           <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
           <span aria-hidden="true">·</span> {readingTime(post.body)}
           {updatedDate && <><span aria-hidden="true">·</span> Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></>}
-          {draft && <span class="draft">Draft</span>}
         </p>
         <h1>{title}</h1>
         <p class="lead">{description}</p>
       </div>
     </header>
 
-    {heroImage && (
-      <div class="wrap hero-img"><Image src={heroImage} alt="" width={1120} loading="eager" /></div>
-    )}
+    {heroImage && <div class="wrap hero-img"><Image src={heroImage} alt="" width={1200} loading="eager" /></div>}
 
-    <div class="wrap prose-wrap">
+    <div class="wrap body-wrap">
       <div class="prose"><Content /></div>
 
-      <aside class="signup" aria-labelledby="signup-h">
-        <div class="signup-book"><Book book={freeGuide} size="sm" /></div>
+      <aside class="signup card" aria-labelledby="signup-h">
+        <div class="sb"><Book book={freeGuide} size="sm" /></div>
         <div>
           <p class="eyebrow">Free guide</p>
-          <h2 id="signup-h">Get the <em>Longevity Blood Work Cheat Sheet</em></h2>
+          <h2 id="signup-h">Read your blood work <span class="hl">with confidence.</span></h2>
           <p>Eleven key markers explained, plus the questions worth taking to your doctor. Free, straight to your inbox.</p>
-          <KitForm id="email-post" />
+          <SignupForm id="email-post" />
         </div>
       </aside>
-
-      <p class="disclaimer-note">
-        This article is for educational purposes only and is not medical advice. Consult a qualified healthcare professional about your individual health needs.
-      </p>
     </div>
   </article>
+
+  {more.length > 0 && (
+    <section class="sec surface">
+      <div class="wrap">
+        <h2 class="more-h">More articles</h2>
+        <div class="posts">{more.map((p, i) => <PostCard post={p} i={i} />)}</div>
+      </div>
+    </section>
+  )}
 </Base>
 
 <style>
-  .post-head { position: relative; padding: 72px 0 80px; overflow: hidden; }
-  .post-head .wrap { position: relative; }
-  .post-head h1 { color: var(--ivory); font-size: clamp(36px, 5vw, 60px); }
-  .post-head .lead { color: #cfd5df; max-width: 640px; }
-  .back { display: inline-block; color: var(--gold); text-decoration: none; font-size: 14px; margin-bottom: 28px; }
-  .back:hover { text-decoration: underline; }
-  .meta { font-size: 14px; color: var(--mut-dark) !important; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .draft { font: 600 10px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); padding: 3px 6px; }
-  .hero-img { max-width: 1120px; margin-top: -40px; position: relative; }
-  .hero-img :global(img) { width: 100%; }
+  .post-head { position: relative; overflow: hidden; padding: 80px 0 72px; border-bottom: 1px solid var(--line); }
+  .post-head h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1; }
+  .back { display: inline-block; color: var(--green); text-decoration: none; font-size: 14px; margin-bottom: 30px; }
+  .meta { font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 20px; }
+  .tg { color: var(--green); font-weight: 600; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; margin-right: 6px; }
+  .hero-img { margin-top: 40px; }
+  .hero-img :global(img) { width: 100%; border-radius: 24px; }
 
-  .prose-wrap { max-width: calc(68ch + 48px); padding-top: 64px; padding-bottom: 96px; }
-  .prose { font-size: 18px; line-height: 1.75; }
-  .prose :global(p), .prose :global(li) { color: #2f3a4b; }
-  .prose :global(h2) { font-size: 32px; margin: 52px 0 16px; }
-  .prose :global(h3) { font-size: 24px; margin: 36px 0 12px; }
-  .prose :global(a) { color: var(--gold-text); text-underline-offset: 3px; }
-  .prose :global(ul), .prose :global(ol) { padding-left: 1.3em; margin: 0 0 20px; }
-  .prose :global(li) { margin-bottom: 8px; }
-  .prose :global(blockquote) { margin: 32px 0; padding: 4px 0 4px 24px; border-left: 2px solid var(--gold); font: italic 400 22px/1.5 var(--serif); }
-  .prose :global(blockquote p) { color: var(--ink); }
-  .prose :global(img) { margin: 32px 0; }
+  .body-wrap { max-width: calc(68ch + 48px); padding-top: 64px; padding-bottom: 110px; }
+  .prose { font-size: 18px; line-height: 1.8; color: var(--mut-2); }
+  .prose :global(p) { margin: 0 0 22px; }
+  .prose :global(h2) { font-size: clamp(28px, 3.4vw, 38px); margin: 60px 0 18px; line-height: 1.05; }
+  .prose :global(h3) { font-size: 24px; margin: 40px 0 14px; }
+  .prose :global(a) { color: var(--green); text-underline-offset: 3px; }
+  .prose :global(strong) { color: var(--text); }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.3em; margin: 0 0 24px; }
+  .prose :global(li) { margin-bottom: 10px; }
+  .prose :global(li::marker) { color: var(--green); }
+  .prose :global(blockquote) { margin: 40px 0; padding: 26px 30px; border-left: 3px solid var(--green); background: var(--surface); border-radius: 0 18px 18px 0; font: 600 24px/1.35 var(--display); color: var(--text); letter-spacing: -.01em; }
+  .prose :global(blockquote p) { margin: 0; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 30px 0; font-size: 15.5px; display: block; overflow-x: auto; }
+  .prose :global(th), .prose :global(td) { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .prose :global(th) { color: var(--text); font-family: var(--display); background: var(--surface); }
+  .prose :global(em) { color: var(--mut); }
   .prose :global(hr) { border: 0; height: 1px; background: var(--line); margin: 48px 0; }
-  .prose :global(code) { background: var(--paper); border: 1px solid var(--line); padding: 1px 6px; font-size: .9em; }
 
-  .signup { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; margin: 64px 0 32px; padding: 36px; background: var(--paper); border: 1px solid var(--navy); position: relative; }
-  .signup::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(196, 154, 96, .6); pointer-events: none; }
-  .signup > * { position: relative; }
-  .signup h2 { font-size: 28px; }
-  .signup-book { perspective: 1200px; }
-  @media (max-width: 640px) {
+  .signup { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; margin-top: 64px; padding: 40px; border-color: rgba(0, 223, 143, .4); background: radial-gradient(100% 100% at 100% 0%, rgba(0, 223, 143, .14), transparent 60%), var(--surface); }
+  .signup h2 { font-size: 30px; }
+  .sb { perspective: 1200px; }
+  .more-h { margin-bottom: 40px; }
+  .posts { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 700px) {
     .signup { grid-template-columns: 1fr; padding: 30px 22px; }
-    .signup-book { display: none; }
+    .sb { display: none; }
     .prose { font-size: 17px; }
+    .posts { grid-template-columns: 1fr; }
   }
 </style>

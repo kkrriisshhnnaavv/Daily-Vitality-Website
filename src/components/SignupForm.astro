@@ -1,0 +1,75 @@
+---
+/**
+ * Free-guide email form → Kit (form ID in src/config.ts).
+ * mode="inline"   (public site): shows a success message in place, no redirect.
+ * mode="redirect" (Instagram funnel): sets a session flag and redirects to /ig/thanks.
+ */
+import { KIT_FORM_ACTION } from '../config';
+
+interface Props {
+  id: string;
+  mode?: 'inline' | 'redirect';
+  button?: string;
+  label?: string;
+  class?: string;
+}
+const { id, mode = 'inline', button = 'Send me the guide', label = 'Your email', class: cls } = Astro.props;
+---
+<div class:list={['signup', cls]} data-signup={mode}>
+  <form class="form kit-form" action={KIT_FORM_ACTION} method="post">
+    <label for={id}>{label}</label>
+    <div class="row">
+      <input id={id} name="email_address" type="email" autocomplete="email" placeholder="you@email.com" required />
+      <button class="btn" type="submit">{button} <span class="ic" aria-hidden="true">→</span></button>
+    </div>
+    <p class="fine">Free PDF, delivered to your inbox. You’ll also get the Daily Vitality newsletter. Unsubscribe anytime.</p>
+  </form>
+  <div class="done" role="status" aria-live="polite" hidden>
+    <span class="tick" aria-hidden="true">
+      <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"></circle><path d="M15 27l7.5 7.5L37 19"></path></svg>
+    </span>
+    <div>
+      <p class="d1">Check your inbox.</p>
+      <p class="d2">Your Blood Work Cheat Sheet is on its way. Can’t see it in a few minutes? Look in promotions or spam.</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .done { display: flex; gap: 18px; align-items: center; padding: 22px 24px; border-radius: 20px; border: 1px solid rgba(0, 223, 143, .4); background: var(--green-soft); max-width: 560px; }
+  .done[hidden] { display: none; }
+  .tick svg { width: 52px; height: 52px; fill: none; stroke: var(--green); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .tick circle, .tick path { stroke-dasharray: 160; stroke-dashoffset: 160; animation: draw 1.2s var(--ease) forwards; }
+  .tick path { animation-delay: .5s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .d1 { font: 700 22px/1.1 var(--display); color: var(--text); margin: 0 0 6px; }
+  .d2 { margin: 0; font-size: 15px; color: var(--mut-2); }
+</style>
+
+<script>
+  import { KIT_FORM_ACTION, IG_THANKS_PATH, SIGNUP_FLAG } from '../config';
+
+  document.querySelectorAll<HTMLElement>('[data-signup]').forEach((wrap) => {
+    const form = wrap.querySelector<HTMLFormElement>('form')!;
+    const done = wrap.querySelector<HTMLElement>('.done')!;
+    const mode = wrap.dataset.signup;
+    form.action = KIT_FORM_ACTION;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = form.querySelector<HTMLButtonElement>('button')!;
+      btn.disabled = true;
+      btn.firstChild!.textContent = 'Sending… ';
+      fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' })
+        .then(() => {
+          try { sessionStorage.setItem(SIGNUP_FLAG, '1'); } catch { /* private mode */ }
+          if (mode === 'redirect') {
+            window.location.href = IG_THANKS_PATH;
+          } else {
+            form.hidden = true;
+            done.hidden = false;
+          }
+        })
+        .catch(() => form.submit());
+    });
+  });
+</script>

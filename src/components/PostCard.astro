@@ -5,38 +5,43 @@ import { formatDate, readingTime } from '../lib/posts';
 
 interface Props { post: Post; i?: number }
 const { post, i = 0 } = Astro.props;
-const { title, description, pubDate, heroImage, draft } = post.data;
+const { title, description, pubDate, heroImage, draft, tag } = post.data;
 ---
 <article class="post rv" style={`--i:${i}`}>
   <a href={`/blog/${post.id}`}>
-    {heroImage ? (
-      <Image src={heroImage} alt="" width={640} class="img" />
-    ) : (
-      <div class="img ph" aria-hidden="true"><span>DV</span></div>
-    )}
+    <div class="media">
+      {heroImage ? (
+        <Image src={heroImage} alt="" width={720} class="img" />
+      ) : (
+        <div class="img ph" aria-hidden="true"><span>{tag ?? 'Journal'}</span></div>
+      )}
+    </div>
     <div class="body">
       <p class="meta">
+        {tag && <span class="tg">{tag}</span>}
         <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time> · {readingTime(post.body)}
         {draft && <span class="draft">Draft</span>}
       </p>
       <h3>{title}</h3>
       <p class="ex">{description}</p>
-      <span class="more">Read more <span aria-hidden="true">→</span></span>
+      <span class="link-arrow">Read article <span aria-hidden="true">→</span></span>
     </div>
   </a>
 </article>
 
 <style>
-  .post a { display: flex; flex-direction: column; height: 100%; text-decoration: none; background: var(--paper); border: 1px solid var(--line); transition: transform .4s var(--ease), box-shadow .4s; }
-  .post a:hover { transform: translateY(-6px); box-shadow: 0 24px 44px -28px rgba(14, 25, 43, .55); }
-  .img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-  .ph { display: grid; place-items: center; background: var(--navy); position: relative; overflow: hidden; }
-  .ph::before { content: ''; position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(196, 154, 96, .35); }
-  .ph span { font: italic 500 40px var(--serif); color: var(--gold); }
-  .body { padding: 26px 26px 30px; display: flex; flex-direction: column; flex: 1; }
-  .meta { font-size: 13px; margin-bottom: 10px; }
-  .draft { margin-left: 8px; font: 600 10px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); border: 1px solid var(--gold-d); padding: 3px 6px; }
-  h3 { font-size: 23px; margin-bottom: 12px; }
+  .post a { display: flex; flex-direction: column; height: 100%; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; transition: border-color .4s; }
+  .post a:hover { border-color: rgba(0, 223, 143, .45); }
+  .media { overflow: hidden; }
+  .img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 1s var(--ease); }
+  .post a:hover .img { transform: scale(1.05); }
+  .ph { display: grid; place-items: center; position: relative; background: radial-gradient(circle at 70% 20%, rgba(0, 223, 143, .25), transparent 55%), var(--bg-2); }
+  .ph::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 28px 28px; }
+  .ph span { position: relative; font: 600 22px var(--display); color: var(--mut-2); letter-spacing: -.01em; }
+  .body { padding: 28px 28px 32px; display: flex; flex-direction: column; flex: 1; }
+  .meta { font-size: 13px; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+  .tg { color: var(--green); font-weight: 600; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; }
+  .draft { font: 700 10px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--green); border: 1px solid var(--green); padding: 3px 6px; border-radius: 4px; }
+  h3 { font-size: 25px; margin-bottom: 12px; }
   .ex { font-size: 15px; flex: 1; }
-  .more { font: 600 12px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); }
 </style>

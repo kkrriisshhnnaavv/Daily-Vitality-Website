@@ -1,22 +1,18 @@
 ---
-/**
- * Pure-CSS 3D book. The front face is an optimised <Image>.
- * size: big | md | sm (default = 300px wide). Extra CSS vars can be passed via `style` (e.g. --ry:24deg).
- */
+/** Pure-CSS 3D book with an optimised cover. size: lg | md | sm | xs (default 300px). */
 import { Image } from 'astro:assets';
-import type { Ebook } from '../data/ebooks';
 import { coverOf } from '../data/ebooks';
 
 interface Props {
-  book: Ebook;
-  size?: 'big' | 'md' | 'sm';
+  book: { cover: string; title: string };
+  size?: 'lg' | 'md' | 'sm' | 'xs';
   bob?: boolean;
   eager?: boolean;
   class?: string;
   style?: string;
 }
 const { book, size, bob = false, eager = false, class: cls, style } = Astro.props;
-const widths = { big: 320, md: 220, sm: 150 } as const;
+const widths = { lg: 340, md: 220, sm: 150, xs: 104 } as const;
 const w = size ? widths[size] : 300;
 ---
 <div class:list={['book', size, { bob }, cls]} style={style} role="img" aria-label={`Cover of ${book.title}`}>
@@ -25,7 +21,7 @@ const w = size ? widths[size] : 300;
       src={coverOf(book)}
       alt=""
       width={w}
-      widths={[w, w * 2]}
+      widths={[w, Math.min(w * 2, 910)]}
       sizes={`${w}px`}
       loading={eager ? 'eager' : 'lazy'}
       fetchpriority={eager ? 'high' : undefined}

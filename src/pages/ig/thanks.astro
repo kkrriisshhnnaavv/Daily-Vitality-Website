@@ -1,0 +1,148 @@
+---
+/**
+ * HIDDEN Instagram funnel thank-you + upsell. Only opens right after a sign-up on /ig/free-guide
+ * (sessionStorage flag); anyone landing here directly is sent to the home page.
+ */
+import Base from '../../layouts/Base.astro';
+import Book from '../../components/Book.astro';
+import BuyButton from '../../components/BuyButton.astro';
+import Price from '../../components/Price.astro';
+import { SIGNUP_FLAG } from '../../config';
+import {
+  paidEbooks, pairs, booksOf, sumOf, savings, collection, collectionSavings, freeGuide, surprise, formatPrice,
+} from '../../data/ebooks';
+
+const total = sumOf(paidEbooks);
+const cs = collectionSavings();
+---
+<Base title="You’re in" description="Your free guide is on its way." variant="funnel">
+  <script slot="head" is:inline define:vars={{ flag: SIGNUP_FLAG }}>
+    try { if (!sessionStorage.getItem(flag)) location.replace('/'); } catch (e) { location.replace('/'); }
+  </script>
+
+  <!-- CONFIRMATION -->
+  <section class="hero">
+    <div class="wrap rel center">
+      <svg class="check" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"></circle><path d="M24 41l11 11 21-23"></path></svg>
+      <p class="eyebrow">You’re in</p>
+      <h1>Check your inbox</h1>
+      <p class="lead">The Longevity Blood Work Cheat Sheet is on its way. It usually arrives within a few minutes.</p>
+      <ol class="steps">
+        <li><span>1</span><div><b>Open the email</b> from Daily Vitality</div></li>
+        <li><span>2</span><div><b>Not there?</b> Check promotions or spam</div></li>
+        <li><span>3</span><div><b>Save the PDF</b> to your phone for your next blood test</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ONE-TIME UPSELL -->
+  <section class="sec surface offer-sec">
+    <div class="wrap">
+      <div class="head center">
+        <p class="eyebrow rv">While you wait</p>
+        <h2 class="rv" style="--i:1">Your numbers are the start</h2>
+        <p class="lead rv" style="--i:2">The cheat sheet shows you where you stand. The Complete Collection covers the habits that move those numbers: metabolic health, fasting, protein and everyday meals.</p>
+      </div>
+
+      <div class="offer rv-scale">
+        <div class="shelf" aria-hidden="true">
+          {[...paidEbooks, surprise].map((b, i) => <Book book={b} size="sm" style={`--i:${i}`} />)}
+        </div>
+        <div class="o-body">
+          <span class="badge">Best value</span>
+          <h3>{collection.title}</h3>
+          <ul class="ticks">
+            {paidEbooks.map((b) => <li>{b.title}</li>)}
+            <li><strong>Bonus:</strong> a surprise ebook, only in the collection</li>
+            <li><strong>Already yours:</strong> {freeGuide.title}</li>
+          </ul>
+          <div class="o-buy">
+            <div>
+              <Price price={collection.price} was={total} />
+              {cs && <p class="save">Save {formatPrice(cs.amount)} ({cs.pct}% off)</p>}
+            </div>
+            <BuyButton item={collection} label="Get the collection" />
+          </div>
+          <p class="fine">Instant PDF download · Prices in USD · Secure checkout</p>
+        </div>
+      </div>
+
+      <div class="pairs">
+        <p class="or rv">Prefer to start smaller?</p>
+        <div class="pair-row">
+          {pairs.map((p, i) => {
+            const bs = booksOf(p);
+            const s = savings(p.price, bs);
+            return (
+              <div class="pair card rv" style={`--i:${i}`}>
+                <div class="pb" aria-hidden="true">{bs.map((b) => <Book book={b} size="xs" />)}</div>
+                <div class="pi">
+                  <h4>{p.title}</h4>
+                  <p>{p.tagline}</p>
+                  <div class="pp"><Price price={p.price} was={sumOf(bs)} />{s && <span class="badge soft">−{s.pct}%</span>}</div>
+                  <BuyButton item={p} label="Buy the pair" />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <p class="skip-link rv"><a href="/">No thanks, take me to Daily Vitality <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; padding: 72px 0 96px; }
+  .check { width: 84px; height: 84px; display: block; margin: 0 auto 26px; filter: drop-shadow(0 0 18px rgba(0, 223, 143, .55)); }
+  .check circle, .check path { fill: none; stroke: var(--green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 240; stroke-dashoffset: 240; animation: draw 1.4s var(--ease) .2s forwards; }
+  .check path { animation-delay: .9s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .check circle, .check path { stroke-dashoffset: 0; } }
+  h1 { font-size: clamp(42px, 6vw, 76px); line-height: .98; letter-spacing: -.04em; }
+  .steps { list-style: none; padding: 0; margin: 44px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 900px; text-align: left; }
+  .steps li { display: flex; gap: 14px; align-items: center; padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; }
+  .steps span { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--green-soft); color: var(--green); font: 700 15px var(--display); border: 1px solid rgba(0, 223, 143, .4); }
+
+  .offer {
+    display: grid; grid-template-columns: .95fr 1.05fr; gap: 40px; align-items: center; padding: 56px; border-radius: 32px; max-width: 1100px; margin: 0 auto;
+    background: radial-gradient(90% 90% at 100% 0%, rgba(0, 223, 143, .2), transparent 55%), linear-gradient(180deg, #161d1c, var(--bg));
+    border: 1px solid rgba(0, 223, 143, .45); box-shadow: 0 60px 120px -50px rgba(0, 223, 143, .5);
+  }
+  .shelf { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 26px 14px; perspective: 1500px; }
+  .shelf :global(.book) { --ry: -18deg; animation: float 6s ease-in-out infinite; animation-delay: calc(var(--i) * -.9s); }
+  @keyframes float { 50% { translate: 0 -12px; } }
+  .o-body h3 { font-size: clamp(30px, 3.4vw, 44px); margin-top: 18px; }
+  .o-buy { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .o-buy :global(.price) { font-size: 54px; }
+  .save { margin: 8px 0 0; color: var(--green); font-weight: 600; font-size: 14px; }
+
+  .pairs { max-width: 1100px; margin: 64px auto 0; }
+  .or { text-align: center; font: 700 22px var(--display); color: var(--text); margin-bottom: 22px; }
+  .pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .pair { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; padding: 26px; overflow: hidden; }
+  .pb { display: flex; perspective: 900px; }
+  .pb :global(.book:nth-child(2)) { margin-left: -40px; --ry: -10deg; }
+  .pi h4 { font-size: 21px; margin-bottom: 4px; }
+  .pi p { font-size: 14px; margin-bottom: 10px; }
+  .pp { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .pp :global(.price) { font-size: 26px; }
+  .skip-link { text-align: center; margin: 56px 0 0; }
+  .skip-link a { color: var(--mut); font-size: 14px; }
+  .skip-link a:hover { color: var(--green); }
+
+  @media (max-width: 900px) {
+    .steps { grid-template-columns: 1fr; }
+    .offer { grid-template-columns: 1fr; padding: 36px 24px; }
+    .shelf { grid-template-columns: repeat(5, auto); gap: 0; }
+    .shelf :global(.book) { --w: 80px; --h: 113px; --d: 9px; margin-left: -18px; }
+    .pair-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .shelf :global(.book) { --w: 62px; --h: 88px; --d: 7px; margin-left: -12px; }
+    .o-buy :global(.btn) { width: 100%; }
+    .pair { grid-template-columns: 1fr; }
+    .pb { display: none; }
+  }
+</style>

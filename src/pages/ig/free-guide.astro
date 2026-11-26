@@ -1,0 +1,140 @@
+---
+/**
+ * HIDDEN Instagram funnel landing page. Sent only by the Instagram comment bot.
+ * Not linked anywhere on the site, noindex/nofollow, excluded from the sitemap, disallowed in robots.txt.
+ */
+import Base from '../../layouts/Base.astro';
+import Book from '../../components/Book.astro';
+import SignupForm from '../../components/SignupForm.astro';
+import Accordion from '../../components/Accordion.astro';
+import { freeGuide, coverOf } from '../../data/ebooks';
+
+const faq = [
+  { q: 'Is it really free?', a: 'Yes. Enter your email and the PDF is sent straight to your inbox. No card, no trial.' },
+  { q: 'What will I get by email?', a: 'The guide, then the Daily Vitality newsletter with practical, evidence-led health notes. Unsubscribe with one click, anytime.' },
+  { q: 'Do I need my blood test results?', a: 'No, but it’s more useful if you have a recent report to look at alongside it.' },
+  { q: 'Is this medical advice?', a: 'No. It’s educational. It helps you understand your numbers and ask better questions. It does not replace your doctor.' },
+];
+---
+<Base
+  title="Free: The Longevity Blood Work Cheat Sheet"
+  description="Free PDF: eleven blood markers explained, what “within range” really means, and the questions to take to your doctor."
+  image={coverOf(freeGuide)}
+  variant="funnel"
+>
+
+  <!-- HERO: form above the fold on phones -->
+  <section class="hero">
+    <div class="wrap hero-grid rel">
+      <div>
+        <p class="eyebrow rv">Free PDF guide · Instant download</p>
+        <h1 class="rv" style="--i:1">“Normal” isn’t the same as <span class="hl">healthy</span></h1>
+        <p class="lead rv" style="--i:2">
+          Your blood report can say “within range” while early changes build in the background.{" "}
+          <strong>The Longevity Blood Work Cheat Sheet</strong> shows you the eleven numbers worth understanding, and what to ask your doctor about them.
+        </p>
+        <div class="rv" style="--i:3"><SignupForm id="ig-top" mode="redirect" button="Send me the free guide" /></div>
+      </div>
+      <div class="visual rv-scale" aria-hidden="true">
+        <Book book={freeGuide} size="lg" bob eager />
+        <span class="book-shadow"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIDE -->
+  <section class="sec surface">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow rv">Inside the guide</p>
+        <h2 class="rv" style="--i:1">What’s in the guide</h2>
+      </div>
+      <div class="cells">
+        {freeGuide.inside.map((x, i) => (
+          <div class="cell card rv" style={`--i:${i % 3}`}>
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{x.t}</h3>
+            <p>{x.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="sec">
+    <div class="wrap why">
+      <div>
+        <p class="eyebrow rv">Why it matters</p>
+        <h2 class="rv" style="--i:1">Lifespan and healthspan</h2>
+        <p class="rv" style="--i:2">
+          Lifespan is how long you live. Healthspan is how many of those years you feel well, strong and independent.
+          Closing that gap starts with knowing your numbers: what they measure, what they can’t tell you, and when to get a professional opinion.
+        </p>
+      </div>
+      <div class="defs">
+        <div class="def card rv" style="--i:1"><span class="k">Lifespan</span><b>The length of your life.</b></div>
+        <div class="def card best rv" style="--i:2"><span class="k">Healthspan</span><b>The years you spend living it well.</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR WHO + FAQ -->
+  <section class="sec surface">
+    <div class="wrap narrow">
+      <div class="head center">
+        <p class="eyebrow rv">FAQ</p>
+        <h2 class="rv" style="--i:1">Questions</h2>
+      </div>
+      <Accordion id="ig-faq" items={faq} />
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="sec final">
+    <div class="wrap rel final-in">
+      <p class="eyebrow rv">Free · Instant PDF</p>
+      <h2 class="rv" style="--i:1">Start with your numbers</h2>
+      <div class="rv" style="--i:2"><SignupForm id="ig-bottom" mode="redirect" button="Get the free guide" /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; padding: 64px 0 100px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  h1 { font-size: clamp(42px, 6vw, 84px); line-height: .95; letter-spacing: -.05em; }
+  .lead { margin-bottom: 30px; }
+  .visual { position: relative; display: grid; place-items: center; min-height: 580px; perspective: 1600px; }
+  .ring { position: absolute; width: min(540px, 95%); aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(0, 223, 143, .35); animation: spin 60s linear infinite; }
+  .ring::before { content: ''; position: absolute; inset: 15%; border-radius: 50%; background: radial-gradient(circle, rgba(0, 223, 143, .25), transparent 65%); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .cell { padding: 30px 28px; overflow: hidden; }
+  .n { display: block; font: 700 15px var(--display); color: var(--green); margin-bottom: 18px; }
+  .cell h3 { font-size: 22px; margin-bottom: 10px; }
+  .cell p { margin: 0; font-size: 15px; }
+
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .defs { display: grid; gap: 18px; }
+  .def { padding: 34px; }
+  .def .k { display: block; font: 600 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
+  .def b { font: 700 clamp(26px, 3vw, 38px)/1.05 var(--display); color: var(--text); letter-spacing: -.03em; }
+  .def.best { border-color: rgba(0, 223, 143, .45); background: radial-gradient(100% 120% at 100% 0%, rgba(0, 223, 143, .16), transparent 60%), var(--surface); }
+
+  .final { overflow: hidden; }
+  .final-in { max-width: 720px; text-align: center; }
+  .final-in :global(.form), .final-in :global(.done) { margin: 0 auto; text-align: left; }
+
+  @media (max-width: 960px) {
+    .hero { padding: 28px 0 72px; }
+    .hero-grid, .why { grid-template-columns: 1fr; gap: 40px; }
+    .visual { min-height: 440px; }
+    .cells { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .cells { grid-template-columns: 1fr; }
+    .visual { min-height: 400px; }
+  }
+</style>

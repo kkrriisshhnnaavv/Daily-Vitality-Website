@@ -1,0 +1,15 @@
+---
+/** Price with optional struck-through "separately" value. */
+import { formatPrice } from '../data/ebooks';
+
+interface Props { price: number | null; was?: number | null; class?: string }
+const { price, was = null, class: cls } = Astro.props;
+---
+{price === null ? (
+  <span class:list={['price', 'soon', cls]}>Price coming soon</span>
+) : (
+  <span class:list={['price', cls]}>
+    {formatPrice(price)}
+    {was !== null && was > price && <s aria-label={`was ${formatPrice(was)}`}>{formatPrice(was)}</s>}
+  </span>
+)}

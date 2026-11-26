@@ -1,12 +1,12 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/logo.png';
+import Logo from './Logo.astro';
 import { SITE } from '../config';
 
 const year = new Date().getFullYear();
-const explore = [
+const menu = [
   { href: '/shop', label: 'Shop' },
-  { href: '/free-guide', label: 'Free Guide' },
+  { href: '/shop#bundles', label: 'Bundles' },
+  { href: '/shop/complete-collection', label: 'Complete Collection' },
   { href: '/blog', label: 'Blog' },
   { href: '/about', label: 'About' },
 ];
@@ -17,67 +17,52 @@ const legal = [
 ];
 ---
 <footer class="site-footer">
-  <div class="wrap">
+  <div class="wrap rel">
     <div class="top">
-      <div class="intro">
-        <Image src={logo} alt={`${SITE.name} logo`} width={72} height={72} class="emblem" />
-        <p class="tag">{SITE.tagline.split('. ')[0]}. <em>{SITE.tagline.split('. ')[1]}</em></p>
-        <p>Practical, evidence-led guides to help you understand your numbers and build better everyday habits.</p>
-        <a class="btn" href="/free-guide">Get the free guide <span class="arrow" aria-hidden="true">→</span></a>
+      <div>
+        <h2>Live longer.<br />Live better.</h2>
+        <p class="bio">Practical, evidence-led guides to help you understand your numbers and build better everyday habits.</p>
+        <a class="btn" href="/#free-guide">Get the free guide <span class="ic" aria-hidden="true">→</span></a>
       </div>
       <nav class="cols" aria-label="Footer">
         <div>
-          <p class="h">Explore</p>
-          <ul>{explore.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-        </div>
-        <div>
-          <p class="h">Legal</p>
-          <ul>{legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          <p class="h">Menu</p>
+          <ul>{menu.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
         </div>
         <div>
           <p class="h">Follow</p>
           <ul>
             <li><a href={SITE.instagram} rel="noopener" target="_blank">Instagram</a></li>
-            <li><a href="/rss.xml">RSS</a></li>
+            <li><a href="/rss.xml">RSS feed</a></li>
+            <li><a href={`mailto:${SITE.email}`}>Email us</a></li>
           </ul>
+          <p class="h h2">Legal</p>
+          <ul>{legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
         </div>
       </nav>
     </div>
-    <p class="med">
-      Educational purposes only. Not medical advice. Consult a qualified healthcare professional about your individual health needs.
-    </p>
+    <p class="med">Educational purposes only. Not medical advice. Consult a qualified healthcare professional about your individual health needs.</p>
     <div class="bottom">
-      <span>© {year} {SITE.name}. All rights reserved.</span>
-      <span>Prices in USD</span>
+      <Logo size={30} />
+      <span>© {year} {SITE.name}. All rights reserved. Prices in USD.</span>
     </div>
   </div>
-  <div class="giant" aria-hidden="true">VITALITY</div>
 </footer>
 
 <style>
-  .site-footer { position: relative; overflow: hidden; background: var(--navy-2); color: #cfd5df; padding: 104px 0 40px; border-top: 1px solid var(--line-dark); }
-  .wrap { position: relative; z-index: 1; }
-  .top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; }
-  .intro :global(.emblem) { width: 72px; height: 72px; border-radius: 50%; margin-bottom: 26px; }
-  .tag { font: 500 clamp(30px, 4vw, 46px)/1.08 var(--serif); color: var(--ivory); margin-bottom: 18px; }
-  .tag em { color: var(--gold); }
-  .intro p { color: var(--mut-dark); max-width: 420px; }
-  .intro .btn { margin-top: 10px; }
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-content: start; }
-  .h { font: 600 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin: 6px 0 20px; }
+  .site-footer { position: relative; overflow: hidden; padding: 128px 0 40px; border-top: 1px solid var(--line); background: var(--bg-2); }
+  .top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; }
+  h2 { font-size: clamp(36px, 4.6vw, 60px); }
+  .bio { max-width: 440px; margin-bottom: 30px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-content: start; }
+  .h { font: 600 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--green); margin: 8px 0 22px; }
+  .h2 { margin-top: 36px; }
   ul { list-style: none; margin: 0; padding: 0; }
-  li { margin-bottom: 12px; }
-  .cols a { color: #cfd5df; text-decoration: none; transition: color .25s; }
-  .cols a:hover { color: var(--gold); }
-  .med { margin: 72px 0 0; padding-top: 28px; border-top: 1px solid var(--line-dark); font-size: 13px; color: #9aa4b5; max-width: 720px; }
-  .bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 18px; font-size: 13px; color: #8994a6; }
-  .giant {
-    position: absolute; left: 50%; bottom: -0.2em; transform: translateX(-50%);
-    font: 600 22vw/1 var(--serif); letter-spacing: -.02em; white-space: nowrap;
-    color: transparent; -webkit-text-stroke: 1px rgba(196, 154, 96, .12); pointer-events: none; user-select: none;
-  }
-  @media (max-width: 860px) {
-    .top { grid-template-columns: 1fr; gap: 48px; }
-    .cols { grid-template-columns: 1fr 1fr; }
-  }
+  li { margin-bottom: 14px; }
+  .cols a { color: var(--mut-2); text-decoration: none; transition: color .25s; }
+  .cols a:hover { color: var(--green); }
+  .med { margin: 96px 0 0; padding-top: 28px; border-top: 1px solid var(--line); font-size: 13px; max-width: 760px; }
+  .bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 22px; font-size: 13px; }
+  .big { bottom: -.12em; font-size: 25vw; opacity: .05; }
+  @media (max-width: 860px) { .top { grid-template-columns: 1fr; gap: 56px; } .site-footer { padding-top: 96px; } }
 </style>

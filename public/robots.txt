@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /ig/
+Allow: /
+
+Sitemap: https://dailyvitality.com/sitemap-index.xml

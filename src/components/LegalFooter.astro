@@ -8,15 +8,14 @@ const year = new Date().getFullYear();
       <a href="/privacy">Privacy</a><span aria-hidden="true">·</span><a href="/terms">Terms</a><span aria-hidden="true">·</span><a href="/disclaimer">Disclaimer</a>
     </p>
     <p>Educational purposes only. Not medical advice. Consult a qualified healthcare professional about your individual health needs.</p>
-    <p class="c">© {year} {SITE.name}</p>
+    <p>© {year} {SITE.name}</p>
   </div>
 </footer>
 
 <style>
-  .legal-footer { background: var(--navy); color: #cfd5df; text-align: center; padding: 44px 0 40px; font-size: 13px; }
-  p { color: #9aa4b5; max-width: 640px; margin: 8px auto 0; font-size: 12.5px; }
+  .legal-footer { border-top: 1px solid var(--line); text-align: center; padding: 40px 0 44px; background: var(--bg-2); }
+  p { max-width: 640px; margin: 8px auto 0; font-size: 12.5px; }
   .links { display: flex; justify-content: center; gap: 12px; margin-top: 0; font-size: 13px; }
-  .links a { color: var(--gold); text-decoration: none; }
+  .links a { color: var(--green); text-decoration: none; }
   .links a:hover { text-decoration: underline; }
-  .c { margin-top: 14px; }
 </style>

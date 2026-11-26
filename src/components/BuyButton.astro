@@ -1,5 +1,5 @@
 ---
-/** Buy button. Shown disabled (greyed, "coming soon" for screen readers) until a price AND a real checkout URL are set in ebooks.ts. */
+/** Buy button. Disabled until a price AND a real https:// checkout URL are set in ebooks.ts. */
 import { canBuy } from '../data/ebooks';
 
 interface Props {
@@ -12,15 +12,14 @@ const ok = canBuy(item);
 ---
 {ok ? (
   <a class:list={['btn', cls]} href={item.checkoutUrl} rel="noopener">
-    {label} <span class="arrow" aria-hidden="true">→</span>
+    {label} <span class="ic" aria-hidden="true">→</span>
   </a>
 ) : (
-  <span
-    class:list={['btn', cls]}
-    aria-disabled="true"
-    role="button"
-    title={item.price === null ? 'Price coming soon' : 'Checkout coming soon'}
-  >
-    {label}<span class="sr-only"> (coming soon)</span>
+  <span class:list={['btn', cls]} aria-disabled="true" role="button" title="Checkout opening soon">
+    {label}<span class="soon">· soon</span>
   </span>
 )}
+
+<style>
+  .soon { color: var(--green); margin-left: 6px; font-weight: 600; }
+</style>

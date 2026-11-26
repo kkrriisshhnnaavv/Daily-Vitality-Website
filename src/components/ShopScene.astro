@@ -1,0 +1,138 @@
+---
+/**
+ * Immersive shop hero. A sticky, scroll-driven Three.js scene:
+ *  - six real 3D books (cover textures, spine, page edges) orbit in green-lit fog with drifting particles
+ *  - as you scroll, they fly into a lined-up "collection" row while the camera pushes in
+ *  - pointer parallax on desktop
+ * Three.js is loaded lazily after first paint. A CSS 3D poster shows until it is ready, and stays
+ * for reduced-motion users or browsers without WebGL.
+ */
+import { getImage } from 'astro:assets';
+import Book from './Book.astro';
+import BuyButton from './BuyButton.astro';
+import Price from './Price.astro';
+import { paidEbooks, freeGuide, surprise, coverOf, collection, sumOf, collectionSavings, formatPrice } from '../data/ebooks';
+
+const shelf = [paidEbooks[0], paidEbooks[1], freeGuide, surprise, paidEbooks[2], paidEbooks[3]];
+const textures = await Promise.all(shelf.map((b) => getImage({ src: coverOf(b), width: 640, format: 'webp' })));
+const urls = textures.map((t) => t.src);
+const total = sumOf(paidEbooks);
+const cs = collectionSavings();
+---
+<section class="scene" data-scene data-covers={JSON.stringify(urls)} aria-label="The Daily Vitality library">
+  <div class="sticky">
+
+    <div class="poster" aria-hidden="true">
+      {shelf.map((b, i) => <Book book={b} size="sm" eager={i < 3} style={`--ry:${-30 + i * 9}deg`} />)}
+    </div>
+    <canvas class="gl" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div class="wrap overlay">
+      <div class="stage a">
+        <p class="eyebrow">Shop</p>
+        <h1>Shop the<br />guides</h1>
+        <p class="lead">Five evidence-led guides and a surprise bonus. Buy one, pair two, or take the whole shelf.</p>
+        <div class="ctas">
+          <a class="btn" href="#collection">See the best deal <span class="ic" aria-hidden="true">↓</span></a>
+          <a class="btn ghost" href="#guides">Browse single guides</a>
+        </div>
+      </div>
+
+      <div class="stage b" inert>
+        <p class="eyebrow">{collection.title}</p>
+        <h2>All six books<br />for one price</h2>
+        <div class="deal">
+          <Price price={collection.price} was={total} />
+          {cs && <span class="badge">Save {cs.pct}%</span>}
+        </div>
+        <p class="note">4 guides {total !== null && <>worth {formatPrice(total)}</>} + the free Blood Work Cheat Sheet + a surprise bonus ebook.</p>
+        <BuyButton item={collection} label="Get the collection" />
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true"><span></span>Scroll</div>
+  </div>
+</section>
+
+<style>
+  .scene { position: relative; height: 240vh; background: var(--bg); }
+  .sticky { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); overflow: hidden; }
+  .sw { top: 48%; translate: 0 -50%; opacity: .03; }
+  .gl { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s ease; }
+  .scene.ready .gl { opacity: 1; }
+  .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(13, 17, 22, .85) 100%), linear-gradient(90deg, rgba(13, 17, 22, .92) 0%, rgba(13, 17, 22, .55) 32%, transparent 60%); }
+
+  .poster { position: absolute; right: 4%; top: 50%; translate: 0 -50%; display: flex; perspective: 1400px; transition: opacity 1s ease; }
+  .poster :global(.book) { margin-left: -60px; }
+  .poster :global(.book:nth-child(odd)) { translate: 0 -24px; }
+  @media (max-width: 1200px) { .poster { scale: .8; transform-origin: right center; } .scene.phase-b .poster { opacity: 0; } }
+  .scene.ready .poster { opacity: 0; }
+
+  .overlay { position: relative; z-index: 2; height: 100%; display: grid; align-items: center; pointer-events: none; }
+  .stage { grid-area: 1 / 1; max-width: 560px; pointer-events: auto; transition: opacity .6s ease, transform .9s var(--ease), visibility 0s; }
+  .stage h1 { font-size: clamp(44px, 6vw, 88px); line-height: .95; letter-spacing: -.045em; }
+  .stage h2 { font-size: clamp(38px, 4.8vw, 68px); line-height: .95; letter-spacing: -.04em; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+  .stage.b { opacity: 0; visibility: hidden; transform: translateY(40px); }
+  .scene.phase-b .stage.a { opacity: 0; visibility: hidden; transform: translateY(-40px); }
+  .scene.phase-b .stage.b { opacity: 1; visibility: visible; transform: none; }
+  .deal { display: flex; align-items: center; gap: 16px; margin: 8px 0 14px; }
+  .deal :global(.price) { font-size: 56px; }
+  .note { max-width: 440px; margin-bottom: 26px; color: var(--mut-2); }
+
+  .scroll-cue { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; z-index: 2; transition: opacity .4s; }
+  .scroll-cue span { width: 1px; height: 46px; background: linear-gradient(var(--green), transparent); animation: cue 2s var(--ease) infinite; transform-origin: top; }
+  .scene.phase-b .scroll-cue { opacity: 0; }
+  @keyframes cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+  @media (max-width: 900px) {
+    .scene { height: 220vh; }
+    .vignette { background: radial-gradient(ellipse at 50% 30%, transparent 30%, rgba(13, 17, 22, .9) 100%), linear-gradient(0deg, rgba(13, 17, 22, .97) 0%, rgba(13, 17, 22, .75) 45%, transparent 70%); }
+    .overlay { align-items: end; padding-bottom: 86px; }
+    .poster { right: auto; left: 50%; top: 28%; translate: -50% -50%; scale: .7; }
+    .stage h1 { font-size: clamp(44px, 13vw, 80px); }
+    .stage h2 { font-size: clamp(36px, 10.5vw, 60px); }
+    .deal :global(.price) { font-size: 44px; }
+    .ctas .btn { flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scene { height: auto; }
+    .sticky { position: relative; top: 0; height: auto; min-height: 640px; padding: 80px 0; }
+    .stage.b { display: none; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-scene]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Phase switch (text overlays) runs even without WebGL.
+  let progress = 0;
+  const measure = () => {
+    if (!root) return;
+    const r = root.getBoundingClientRect();
+    const span = r.height - innerHeight;
+    progress = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+    const b = progress > 0.5;
+    root.classList.toggle('phase-b', b);
+    const a = root.querySelector<HTMLElement>('.stage.a'), bb = root.querySelector<HTMLElement>('.stage.b');
+    if (a) a.inert = b;
+    if (bb) bb.inert = !b;
+  };
+  if (root && !still) {
+    addEventListener('scroll', measure, { passive: true });
+    addEventListener('resize', measure);
+    measure();
+  }
+
+  const hasGL = (() => {
+    try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
+  })();
+
+  if (root && !still && hasGL) {
+    const start = () => import('../lib/shop-scene').then((m) => m.initShopScene(root, () => progress));
+    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 }); else setTimeout(start, 300);
+  }
+
+</script>

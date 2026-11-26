@@ -2,23 +2,20 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Page not found" description="This page could not be found." noindex>
-  <section class="nf dark grid-bg">
-    <div class="wrap center">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Error 404</p>
-      <h1>This page has <em>wandered off.</em></h1>
+  <section class="nf">
+    <div class="wrap rel center">
+      <p class="eyebrow">Error 404</p>
+      <h1>Page not found</h1>
       <p class="lead">The link may be old, or the page may have moved.</p>
       <div class="btns">
-        <a class="btn" href="/">Back to home <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn-text" href="/free-guide"><span class="pip" aria-hidden="true"></span>Get the free guide</a>
+        <a class="btn" href="/">Back to home <span class="ic" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="/shop">Visit the shop</a>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .nf { position: relative; padding: 140px 0; overflow: hidden; }
-  .nf .wrap { position: relative; }
-  h1 { color: var(--ivory); }
-  .btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px 26px; margin-top: 32px; }
-  .btn-text { color: var(--ivory); }
+  .nf { position: relative; overflow: hidden; padding: 160px 0; }
+  .btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
 </style>

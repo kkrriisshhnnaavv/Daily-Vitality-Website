@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { SITE } from '../config';
+
+interface Props { size?: number; link?: boolean; emblem?: boolean }
+const { size = 40, link = true, emblem = true } = Astro.props;
+const Tag = link ? 'a' : 'span';
+---
+<Tag class="logo" href={link ? '/' : undefined} aria-label={link ? `${SITE.name}, home` : undefined}>
+  {emblem && <Image src={logo} alt={link ? '' : `${SITE.name} logo`} width={size} height={size} class="em" loading="eager" />}
+  <span class="wm">Daily Vitality</span>
+</Tag>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+  .em { border-radius: 50%; }
+  .wm { font: 700 20px/1 var(--display); letter-spacing: -.02em; }
+  .pt { color: var(--green); }
+  @media (max-width: 400px) { .wm { font-size: 16px; } }
+</style>

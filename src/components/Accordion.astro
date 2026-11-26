@@ -1,13 +1,14 @@
 ---
-/** Numbered accordion with an animated height reveal and a plus/minus toggle. */
+/** Numbered accordion: large titles, plus/minus toggle, animated height. */
 interface Props {
   items: { q: string; a: string }[];
-  numbered?: boolean;
   id: string;
+  numbered?: boolean;
+  big?: boolean;
 }
-const { items, numbered = true, id } = Astro.props;
+const { items, id, numbered = true, big = false } = Astro.props;
 ---
-<div class="acc" data-accordion>
+<div class:list={['acc', { big }]} data-accordion>
   {items.map((it, i) => (
     <div class="item rv" style={`--i:${i}`}>
       <h3 class="q">
@@ -27,29 +28,22 @@ const { items, numbered = true, id } = Astro.props;
 <style>
   .acc { border-top: 1px solid var(--line); }
   .item { border-bottom: 1px solid var(--line); }
-  .q { margin: 0; font-size: inherit; }
-  button {
-    width: 100%; display: flex; align-items: center; gap: 22px; text-align: left;
-    background: none; border: 0; padding: 24px 0; cursor: pointer; color: var(--ink);
-  }
-  .n { font: italic 400 18px var(--serif); color: var(--gold-text); min-width: 26px; }
-  .t { flex: 1; font: 500 clamp(19px, 2.2vw, 24px)/1.25 var(--serif); transition: color .25s; }
-  button:hover .t { color: var(--gold-text); }
-  .pm { position: relative; width: 36px; height: 36px; flex: none; border: 1px solid var(--line); border-radius: 50%; transition: background .3s, border-color .3s; }
-  .pm::before, .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; translate: -50% -50%; transition: transform .35s var(--ease); }
+  .q { margin: 0; font-size: inherit; letter-spacing: 0; }
+  button { width: 100%; display: flex; align-items: center; gap: 26px; text-align: left; background: none; border: 0; padding: 28px 0; cursor: pointer; color: var(--text); }
+  .n { font: 500 15px var(--sans); color: var(--green); min-width: 28px; }
+  .t { flex: 1; font: 700 clamp(20px, 2.4vw, 26px)/1.2 var(--display); letter-spacing: -.02em; transition: color .3s; }
+  .big .t { font-size: clamp(26px, 4vw, 46px); text-transform: uppercase; letter-spacing: -.03em; }
+  button:hover .t { color: var(--green); }
+  .pm { position: relative; width: 48px; height: 48px; flex: none; border: 1px solid var(--line-2); border-radius: 50%; transition: background .35s, border-color .35s, transform .5s var(--ease); }
+  .pm::before, .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; border-radius: 2px; background: currentColor; translate: -50% -50%; transition: transform .45s var(--ease); }
   .pm::after { transform: rotate(90deg); }
-  button[aria-expanded='true'] .pm { background: var(--gold); border-color: var(--gold); color: var(--navy); }
-  button[aria-expanded='true'] .pm::after { transform: rotate(0deg); }
-  .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+  button[aria-expanded='true'] .pm { background: var(--green); border-color: var(--green); color: #04120c; transform: rotate(180deg); }
+  button[aria-expanded='true'] .pm::after { transform: rotate(0); }
+  .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
   .panel.open { grid-template-rows: 1fr; }
   .inner { overflow: hidden; }
-  .inner p { padding: 0 58px 26px 48px; margin: 0; font-size: 16px; }
-  @media (max-width: 560px) { .inner p { padding: 0 0 24px 0; } button { gap: 14px; } }
-
-  :global(.dark) .acc, :global(.dark) .item { border-color: var(--line-dark); }
-  :global(.dark) button { color: var(--ivory); }
-  :global(.dark) .n { color: var(--gold); }
-  :global(.dark) .pm { border-color: var(--line-dark); }
+  .inner p { padding: 0 74px 30px 54px; margin: 0; color: var(--mut-2); font-size: 16.5px; max-width: 760px; }
+  @media (max-width: 560px) { .inner p { padding: 0 0 26px; } button { gap: 14px; } .pm { width: 40px; height: 40px; } }
 </style>
 
 <script>

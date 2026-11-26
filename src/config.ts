@@ -3,7 +3,7 @@ export const SITE = {
   name: 'Daily Vitality',
   tagline: 'Live longer. Live better.',
   description:
-    'Evidence-led health guides to help you understand your numbers and build better everyday habits.',
+    'Evidence-led health guides on blood work, metabolic health, fasting, protein and everyday eating. Instant PDF downloads.',
   // TODO: replace with the real Instagram profile URL.
   instagram: 'https://instagram.com/',
   // TODO: replace with a real contact address.
@@ -13,4 +13,9 @@ export const SITE = {
 /** Kit (ConvertKit) form that delivers the free guide. */
 export const KIT_FORM_ID = '10235182';
 export const KIT_FORM_ACTION = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
-export const THANK_YOU_PATH = '/thank-you';
+
+/** Hidden Instagram funnel (never linked from the public site). */
+export const IG_LANDING_PATH = '/ig/free-guide';
+export const IG_THANKS_PATH = '/ig/thanks';
+/** sessionStorage key set on sign-up; /ig/thanks only opens when it's present. */
+export const SIGNUP_FLAG = 'dv_signed_up';
