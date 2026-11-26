@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+<Base title="Blog" description="Articles from Daily Vitality on blood work, metabolic health, nutrition and longevity habits.">
+  <section class="intro dark grid-bg">
+    <div class="wrap">
+      <p class="eyebrow rv"><span class="dot" aria-hidden="true"></span>The journal</p>
+      <h1 class="rv" style="--i:1">Notes on living <em>longer and better.</em></h1>
+      <p class="lead rv" style="--i:2">Evidence-led articles on your numbers, your plate and your everyday habits.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      {posts.length > 0 ? (
+        <div class="posts">{posts.map((p, i) => <PostCard post={p} i={i % 3} />)}</div>
+      ) : (
+        <div class="empty">
+          <p class="eyebrow">Coming soon</p>
+          <h2>The first articles are <em>on their way.</em></h2>
+          <p>In the meantime, start with the free guide to understanding your blood work.</p>
+          <a class="btn" href="/free-guide">Get the free guide <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { position: relative; padding: 96px 0 88px; overflow: hidden; }
+  .intro .wrap { position: relative; }
+  .intro h1 { color: var(--ivory); max-width: 760px; }
+  .intro .lead { color: #cfd5df; }
+  .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .empty { max-width: 560px; margin: 0 auto; text-align: center; }
+  @media (max-width: 980px) { .posts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .posts { grid-template-columns: 1fr; } .intro { padding: 64px 0 56px; } }
+</style>

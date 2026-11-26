@@ -1,0 +1,50 @@
+---
+/** Bundle price table, computed entirely from src/data/ebooks.ts. */
+import { bundle, paidEbooks, formatPrice, separateTotal, bundleSavings } from '../data/ebooks';
+import BuyButton from './BuyButton.astro';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+}
+const { eyebrow = 'The complete bundle', heading = 'Four guides, <em>one price</em>' } = Astro.props;
+const total = separateTotal();
+const savings = bundleSavings();
+const show = (n: number | null) => (n === null ? 'Coming soon' : formatPrice(n));
+---
+<div class="offer">
+  <p class="eyebrow">{eyebrow}</p>
+  <h2 set:html={heading} />
+  <p class="name">{bundle.title}</p>
+  <table class="price">
+    <caption class="sr-only">Bundle pricing</caption>
+    <tbody>
+      {paidEbooks.map((b) => (
+        <tr><th scope="row">{b.title}</th><td>{show(b.price)}</td></tr>
+      ))}
+      <tr><th scope="row">Total if bought separately</th><td>{show(total)}</td></tr>
+      {savings !== null && savings > 0 && (
+        <tr class="save"><th scope="row">You save</th><td>{formatPrice(savings)}</td></tr>
+      )}
+      <tr class="big"><th scope="row">Bundle price</th><td>{show(bundle.price)}</td></tr>
+    </tbody>
+  </table>
+  <BuyButton item={bundle} label="Buy the complete bundle" />
+  <p class="fine">Instant PDF download. Secure checkout on an external page. Prices in USD.</p>
+</div>
+
+<style>
+  .offer { max-width: 640px; margin: 0 auto; background: var(--paper); border: 1px solid var(--navy); padding: 52px 44px; text-align: center; position: relative; color: var(--ink); }
+  .offer::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(196, 154, 96, .6); pointer-events: none; }
+  .offer .eyebrow { color: var(--gold-text); }
+  .offer h2 { margin-bottom: 8px; }
+  .offer :global(em) { color: var(--gold-text); }
+  .name { font: italic 400 18px var(--serif); color: var(--mut); margin-bottom: 0; }
+  .price { width: 100%; border-collapse: collapse; margin: 26px 0 30px; text-align: left; font-size: 15px; }
+  th, td { padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--mut); font-weight: 400; }
+  td { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; padding-left: 16px; }
+  .save th, .save td { color: var(--gold-text); font-weight: 600; }
+  .big th, .big td { font: 500 24px var(--serif); color: var(--ink); border-bottom: 0; padding-top: 20px; }
+  .fine { color: var(--mut); }
+  @media (max-width: 560px) { .offer { padding: 42px 22px; } .offer :global(.btn) { width: 100%; } }
+</style>

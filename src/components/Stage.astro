@@ -1,0 +1,41 @@
+---
+/** Spinning gold ring + floor shadow behind a featured 3D book. The book tilts toward the cursor on desktop. */
+import Book from './Book.astro';
+import type { Ebook } from '../data/ebooks';
+
+interface Props {
+  book: Ebook;
+  ry?: number;
+  eager?: boolean;
+  minHeight?: number;
+}
+const { book, ry = -28, eager = false, minHeight } = Astro.props;
+---
+<div class="stage" data-tilt data-ry={ry} style={minHeight ? `min-height:${minHeight}px` : undefined}>
+  <div class="ring"></div>
+  <div class="floor"></div>
+  <Book book={book} size="big" bob eager={eager} style={`--ry:${ry}deg`} />
+</div>
+
+<script>
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fine && !still) {
+    document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((stage) => {
+      const book = stage.querySelector<HTMLElement>('.book');
+      if (!book) return;
+      const base = Number(stage.dataset.ry ?? -28);
+      stage.addEventListener('mousemove', (e) => {
+        const r = stage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        book.style.setProperty('--ry', `${base + x * 18}deg`);
+        book.style.setProperty('--rx', `${5 - y * 10}deg`);
+      });
+      stage.addEventListener('mouseleave', () => {
+        book.style.setProperty('--ry', `${base}deg`);
+        book.style.setProperty('--rx', '5deg');
+      });
+    });
+  }
+</script>

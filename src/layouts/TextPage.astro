@@ -1,0 +1,46 @@
+---
+/** Simple long-form page (About, legal). Slot content is styled as prose. */
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  heading: string;
+  intro?: string;
+  updated?: string;
+}
+const { title, description, eyebrow, heading, intro, updated } = Astro.props;
+---
+<Base title={title} description={description}>
+  <section class="intro dark grid-bg">
+    <div class="wrap narrow">
+      <p class="eyebrow rv"><span class="dot" aria-hidden="true"></span>{eyebrow}</p>
+      <h1 class="rv" style="--i:1" set:html={heading} />
+      {intro && <p class="lead rv" style="--i:2">{intro}</p>}
+      {updated && <p class="upd rv" style="--i:3">Last updated: {updated}</p>}
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap narrow prose"><slot /></div>
+  </section>
+</Base>
+
+<style>
+  .intro { position: relative; padding: 96px 0 80px; overflow: hidden; }
+  .intro .wrap { position: relative; }
+  .intro h1 { color: var(--ivory); }
+  .intro .lead { color: #cfd5df; }
+  .upd { font-size: 14px; }
+  .prose { max-width: calc(68ch + 48px); font-size: 17px; line-height: 1.75; }
+  .prose :global(h2) { font-size: 28px; margin: 44px 0 14px; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(p), .prose :global(li) { color: #2f3a4b; }
+  .prose :global(ul) { padding-left: 1.3em; margin: 0 0 18px; }
+  .prose :global(li) { margin-bottom: 6px; }
+  .prose :global(a) { color: var(--gold-text); text-underline-offset: 3px; }
+  .prose :global(.todo) {
+    background: rgba(196, 154, 96, .16); border-left: 3px solid var(--gold-d); padding: 14px 18px; margin: 0 0 24px; font-size: 15px; color: var(--ink);
+  }
+  @media (max-width: 640px) { .intro { padding: 64px 0 56px; } }
+</style>

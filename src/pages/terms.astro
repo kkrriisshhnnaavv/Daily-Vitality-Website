@@ -1,0 +1,41 @@
+---
+import TextPage from '../layouts/TextPage.astro';
+import { SITE } from '../config';
+---
+<TextPage
+  title="Terms of Use"
+  description="The terms that apply when you use the Daily Vitality website and buy our guides."
+  eyebrow="Legal"
+  heading="Terms <em>of use</em>"
+  updated="TODO: date"
+>
+  <p class="todo"><strong>TODO:</strong> This is a starting template, not legal advice. Have it reviewed by a qualified professional, and align the refund section with your checkout provider’s policy and consumer law in the UK, EU and US.</p>
+
+  <h2>About these terms</h2>
+  <p>By using this website or buying a guide from {SITE.name}, you agree to these terms. TODO: add the legal name and address of the business.</p>
+
+  <h2>Educational content only</h2>
+  <p>All content on this website and in our guides is for general educational purposes. It is not medical advice and does not create a doctor–patient relationship. See our <a href="/disclaimer">medical disclaimer</a>.</p>
+
+  <h2>Digital products</h2>
+  <ul>
+    <li>Guides are delivered as downloadable PDF files after payment.</li>
+    <li>Prices are shown in US dollars (USD). Your bank may apply conversion fees.</li>
+    <li>Payments are processed by our external checkout provider (TODO: name it), whose terms also apply.</li>
+  </ul>
+
+  <h2>Refunds</h2>
+  <p>TODO: set your refund policy. Note that UK/EU consumers have a 14-day right to cancel for digital content unless they expressly agree to immediate download and acknowledge losing that right; your checkout provider can usually collect this consent.</p>
+
+  <h2>Licence</h2>
+  <p>When you buy a guide you receive a personal, non-transferable licence to read it. You may print it for your own use. You may not resell, share, upload or redistribute it.</p>
+
+  <h2>Intellectual property</h2>
+  <p>All text, design, images and guides on this site belong to {SITE.name} unless stated otherwise.</p>
+
+  <h2>Limitation of liability</h2>
+  <p>TODO: add a limitation of liability clause appropriate to your jurisdiction.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about these terms: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</TextPage>

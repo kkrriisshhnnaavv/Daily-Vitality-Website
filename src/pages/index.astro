@@ -1,0 +1,198 @@
+---
+import Base from '../layouts/Base.astro';
+import LanyardCard from '../components/LanyardCard.astro';
+import KitForm from '../components/KitForm.astro';
+import Book from '../components/Book.astro';
+import GuideStack from '../components/GuideStack.astro';
+import BundleOffer from '../components/BundleOffer.astro';
+import PostCard from '../components/PostCard.astro';
+import { SITE } from '../config';
+import { ebooks, freeGuide, paidEbooks, bundle } from '../data/ebooks';
+import { getPosts } from '../lib/posts';
+
+const latest = (await getPosts()).slice(0, 3);
+const stats = [
+  { v: String(ebooks.length), l: 'Guides', icon: 'book' },
+  { v: 'Free', l: 'Starter guide', icon: 'gift' },
+  { v: 'PDF', l: 'Instant download', icon: 'dl' },
+];
+---
+<Base title={SITE.name} description={SITE.description}>
+  <!-- HERO -->
+  <section class="hero dark grid-bg">
+    <div class="giant" aria-hidden="true">VITALITY</div>
+    <div class="wrap hero-grid">
+      <div class="copy">
+        <p class="eyebrow rv"><span class="dot" aria-hidden="true"></span>Evidence-led health guides</p>
+        <h1 class="headline rv" style="--i:1">
+          <span class="l1">Live longer.</span>
+          <span class="l2">Live better<span class="stop">.</span></span>
+        </h1>
+        <p class="lead rv" style="--i:2">
+          Practical guides to help you understand your numbers and build better everyday health habits.
+        </p>
+        <div class="ctas rv" style="--i:3">
+          <a class="btn" href="/free-guide">Get the free guide <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn-text" href="/shop"><span class="pip" aria-hidden="true"></span>Browse the guides</a>
+        </div>
+        <ul class="stats rv" style="--i:4">
+          {stats.map((s) => (
+            <li>
+              <span class="ic" aria-hidden="true">
+                {s.icon === 'book' && <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>}
+                {s.icon === 'gift' && <svg viewBox="0 0 24 24"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9S10.5 3.5 8 4.5 9.5 9 12 9zm0 0s1.5-5.5 4-4.5S14.5 9 12 9z"/></svg>}
+                {s.icon === 'dl' && <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg>}
+              </span>
+              <span><b>{s.v}</b><small>{s.l}</small></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="badge-col">
+        <LanyardCard book={freeGuide} />
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE GUIDE STRIP -->
+  <section class="sec tight alt strip">
+    <div class="wrap strip-grid">
+      <div class="strip-book rv"><Book book={freeGuide} size="sm" /></div>
+      <div class="rv" style="--i:1">
+        <p class="eyebrow">Free guide · Digital download</p>
+        <h2>Start with <em>your numbers.</em></h2>
+        <p>
+          The Longevity Blood Work Cheat Sheet explains eleven key blood markers, the language of lab reports, and the
+          questions worth taking to your doctor. Free, straight to your inbox.
+        </p>
+      </div>
+      <div class="rv" style="--i:2"><KitForm id="email-home" /></div>
+    </div>
+  </section>
+
+  <!-- THE GUIDES -->
+  <section class="sec dark grid-bg guides">
+    <div class="wrap">
+      <div class="guides-head">
+        <div class="rv">
+          <p class="eyebrow">The guides</p>
+          <h2>Four guides. <em>One practical library.</em></h2>
+        </div>
+        <a class="btn ghost rv" style="--i:1" href="/shop">View all guides <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <GuideStack />
+    </div>
+  </section>
+
+  <!-- BUNDLE -->
+  <section class="sec bundle">
+    <div class="wrap bundle-grid">
+      <div class="rv">
+        <p class="eyebrow">{bundle.title}</p>
+        <h2>Your numbers are the start. <em>These guides cover the habits around them.</em></h2>
+        <p class="lead">
+          Metabolic health, fasting, protein and meals: all {paidEbooks.length} guides together for one price, ready to download.
+        </p>
+        <div class="mini-fan" aria-hidden="true">
+          {paidEbooks.map((b) => <Book book={b} size="sm" />)}
+        </div>
+      </div>
+      <div class="rv" style="--i:1"><BundleOffer heading="All four, <em>one price</em>" /></div>
+    </div>
+  </section>
+
+  <!-- LATEST FROM THE BLOG -->
+  {latest.length > 0 && (
+    <section class="sec alt">
+      <div class="wrap">
+        <div class="guides-head">
+          <div class="rv">
+            <p class="eyebrow">From the journal</p>
+            <h2>Latest from <em>the blog</em></h2>
+          </div>
+          <a class="btn-text rv" href="/blog"><span class="pip" aria-hidden="true"></span>All articles</a>
+        </div>
+        <div class="posts">{latest.map((p, i) => <PostCard post={p} i={i} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: 0 0 96px; min-height: calc(100svh - var(--header-h)); display: flex; align-items: stretch; }
+  .hero::after { content: ''; position: absolute; right: -10%; top: 10%; width: 60vw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(196, 154, 96, .14), transparent 60%); pointer-events: none; }
+  .giant {
+    position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
+    font: 600 21vw/1 var(--serif); letter-spacing: -.02em; color: var(--ivory); opacity: .025;
+    white-space: nowrap; pointer-events: none; user-select: none;
+  }
+  .hero-grid { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: 1fr 360px; gap: 40px; align-items: start; }
+  .copy { padding-top: clamp(64px, 11vh, 120px); }
+  .headline { font-size: clamp(40px, min(calc((100vw - 450px) / 7.4), calc((var(--wrap) - 448px) / 7.4)), 100px); white-space: nowrap; font-weight: 600; line-height: .92; letter-spacing: -.02em; text-transform: uppercase; margin-bottom: 30px; }
+  .headline span { display: block; }
+  .l1 { color: var(--ivory); }
+  .l2 { color: transparent; -webkit-text-stroke: 1.5px var(--gold); }
+  .stop { color: var(--gold); -webkit-text-stroke: 0; display: inline !important; }
+  .hero .lead { color: #cfd5df; font-size: 19px; max-width: 480px; }
+  .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; margin: 34px 0 52px; }
+  .ctas .btn-text { color: var(--ivory); }
+  .ctas .btn-text:hover { color: var(--gold); }
+  .stats { list-style: none; padding: 26px 0 0; margin: 0; display: flex; flex-wrap: wrap; gap: 18px 30px; border-top: 1px solid var(--line-dark); max-width: 560px; }
+  .stats li { display: flex; align-items: center; gap: 14px; }
+  .ic { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(196, 154, 96, .4); display: grid; place-items: center; color: var(--gold); }
+  .ic svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .stats b { display: block; font: 500 22px/1 var(--serif); color: var(--ivory); }
+  .stats small { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mut-dark); margin-top: 6px; }
+  .badge-col { align-self: start; }
+  .badge-col :global(.lanyard) { --strap: clamp(110px, 16vh, 190px); }
+
+  /* ---------- free-guide strip ---------- */
+  .strip-grid { display: grid; grid-template-columns: auto 1fr 1.05fr; gap: 48px; align-items: center; }
+  .strip-book { perspective: 1200px; }
+  .strip h2 { font-size: clamp(28px, 3.2vw, 40px); margin-bottom: 14px; }
+  .strip p { margin: 0; }
+
+  /* ---------- guides ---------- */
+  .guides { overflow: hidden; }
+  .guides .wrap { position: relative; z-index: 1; }
+  .guides-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 64px; }
+  .guides-head h2 { margin: 0; }
+  .guides .btn.ghost { color: var(--ivory); border-color: rgba(196, 154, 96, .55); }
+
+  /* ---------- bundle ---------- */
+  .bundle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .mini-fan { display: flex; margin-top: 40px; perspective: 1400px; padding-left: 20px; }
+  .mini-fan :global(.book) { --w: 130px; --h: 184px; --d: 14px; margin-left: -34px; }
+  .mini-fan :global(.book:nth-child(1)) { --ry: -30deg; margin-left: 0; }
+  .mini-fan :global(.book:nth-child(2)) { --ry: -22deg; }
+  .mini-fan :global(.book:nth-child(3)) { --ry: -14deg; }
+  .mini-fan :global(.book:nth-child(4)) { --ry: -6deg; }
+
+  /* ---------- blog ---------- */
+  .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+  @media (max-width: 980px) {
+    .hero { min-height: 0; }
+    .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+    .headline { font-size: clamp(38px, calc((100vw - 48px) / 7.5), 92px); }
+    .copy { padding-top: 56px; }
+    .strip-grid { grid-template-columns: 1fr; gap: 28px; }
+    .strip-book { display: none; }
+    .bundle-grid { grid-template-columns: 1fr; gap: 48px; }
+    .posts { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 980px) {
+    .badge-col :global(.lanyard) { --strap: 70px; }
+  }
+  @media (max-width: 640px) {
+    .posts { grid-template-columns: 1fr; }
+    .hero { padding-bottom: 72px; }
+    .ctas { margin: 28px 0 40px; }
+    .ctas .btn { width: 100%; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .stats li { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .stats small { letter-spacing: .1em; font-size: 11px; }
+    .mini-fan :global(.book) { --w: 96px; --h: 136px; --d: 10px; margin-left: -22px; }
+  }
+</style>

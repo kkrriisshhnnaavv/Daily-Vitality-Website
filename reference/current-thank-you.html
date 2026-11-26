@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Thank You | Daily Vitality</title><script>document.documentElement.classList.add("js")</script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet"><style>/* DAILY VITALITY – shared styles (colours taken from the Pivot Health ebook covers + logo) */
+:root{--navy:#0E192B;--navy2:#16243B;--gold:#C49A60;--gold-d:#8F6B35;--ivory:#F7F4EC;--paper:#FFFDF8;--ink:#0E192B;--mut:#4B5566;--line:rgba(14,25,43,.14);
+--serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.sec{padding:96px 0}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);margin:0 0 18px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.01em;margin:0 0 20px}
+h1{font-size:clamp(38px,5.6vw,68px)} h2{font-size:clamp(30px,4vw,48px)} h3{font-size:24px}
+em{font-style:italic;color:var(--gold-d)}
+p{margin:0 0 16px;color:var(--mut)}
+.lead{font-size:19px;max-width:520px}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+/* header */
+.top{padding:22px 0;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:center;gap:14px}
+.top img{width:46px;height:46px;border-radius:50%}
+.top b{font:500 15px var(--serif);letter-spacing:.32em;text-transform:uppercase}
+/* buttons + form */
+.btn{display:inline-block;background:var(--gold);color:var(--navy);font:600 14px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:0;border-radius:2px;padding:20px 34px;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{background:#D3AA70;transform:translateY(-2px);box-shadow:0 12px 28px -12px rgba(14,25,43,.45)}
+.form{max-width:520px}
+.form label{display:block;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.form input{flex:1 1 230px;font:400 16px var(--sans);padding:18px;border:1px solid var(--navy);background:var(--paper);border-radius:2px;color:var(--ink)}
+.form input:focus{outline:2px solid var(--gold);outline-offset:2px}
+.fine{font-size:13px;margin:14px 0 0}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);padding:30px 26px;transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -26px rgba(14,25,43,.5)}
+.card .n{font:italic 400 34px var(--serif);color:var(--gold);display:block;margin-bottom:14px}
+.card h3{font-size:22px} .card p{font-size:15px;margin:0}
+/* hero stage */
+.hero{padding:72px 0 96px}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.stage{position:relative;display:grid;place-items:center;min-height:540px;perspective:1500px}
+.stage:before{content:"";position:absolute;inset:6%;background:radial-gradient(circle at 50% 45%,#fff 0,rgba(255,255,255,0) 66%)}
+.ring{position:absolute;width:min(600px,96%);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(rgba(196,154,96,.7) 0 .7deg,transparent .7deg 4deg);-webkit-mask:radial-gradient(circle,transparent 63%,#000 64%,#000 72%,transparent 73%);mask:radial-gradient(circle,transparent 63%,#000 64%,#000 72%,transparent 73%);animation:spin 120s linear infinite}
+.floor{position:absolute;bottom:7%;width:58%;height:34px;background:radial-gradient(ellipse,rgba(14,25,43,.38),transparent 70%);filter:blur(7px);animation:floor 7s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floor{50%{transform:scale(.88);opacity:.7}}
+@keyframes bob{50%{translate:0 -14px}}
+/* 3D BOOK (pure CSS) */
+.book{--w:300px;--h:424px;--d:30px;--ry:-28deg;--rx:5deg;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .6s cubic-bezier(.2,.7,.2,1);animation:bob 7s ease-in-out infinite}
+.book .f{position:absolute;display:block}
+.front{inset:0;background:var(--img) center/cover;transform:translateZ(calc(var(--d)/2));box-shadow:inset 6px 0 14px -6px rgba(0,0,0,.5)}
+.back{inset:0;background:var(--navy);transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.spine{top:0;height:100%;width:var(--d);left:calc(50% - var(--d)/2);background:linear-gradient(90deg,#08101d,var(--navy2));border-right:1px solid rgba(196,154,96,.45);transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.edge{top:3px;height:calc(100% - 6px);width:var(--d);left:calc(50% - var(--d)/2);background:repeating-linear-gradient(90deg,#efe8d6 0 2px,#d9d0ba 2px 3px);transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+.top3{left:3px;width:calc(100% - 6px);height:var(--d);top:calc(50% - var(--d)/2);background:#e6dec9;transform:rotateX(90deg) translateZ(calc(var(--h)/2))}
+.book.big{--w:320px;--h:452px;--d:34px}
+.book.sm{--w:150px;--h:212px;--d:16px;--ry:-24deg;animation:none}
+/* sections */
+.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.head{max-width:640px;margin-bottom:48px}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.defs div{border-top:2px solid var(--gold);padding-top:14px} .defs b{font:italic 500 24px var(--serif);display:block}
+.defs p{font-size:15px;margin:4px 0 0}
+.ticks{list-style:none;padding:0;margin:0 0 24px} .ticks li{padding:12px 0 12px 28px;border-bottom:1px solid var(--line);position:relative;color:var(--mut);font-size:16px}
+.ticks li:before{content:"";position:absolute;left:0;top:23px;width:14px;height:1px;background:var(--gold-d)}
+details{border-bottom:1px solid var(--line);padding:16px 0} summary{cursor:pointer;font:500 20px var(--serif);list-style:none} details p{margin:10px 0 0;font-size:15px}
+.center{text-align:center} .center .form{margin:0 auto} .center .lead{margin-left:auto;margin-right:auto}
+.cta{position:relative;overflow:hidden}
+.cta .wrap{position:relative;z-index:1}
+.cta .ring{left:50%;top:50%;translate:-50% -50%;width:min(900px,120%);opacity:.5}
+/* footer */
+footer{background:var(--navy);color:#cfd5df;text-align:center;padding:48px 0 40px;font-size:13px}
+footer img{width:64px;height:64px;border-radius:50%;margin-bottom:14px} footer p{color:#9aa4b5;max-width:640px;margin:8px auto 0;font-size:12.5px}
+footer a{color:var(--gold);text-decoration:none}
+/* page 2 */
+.check{width:76px;height:76px;margin:0 auto 24px;display:block}
+.check circle,.check path{fill:none;stroke:var(--gold-d);stroke-width:2.2;stroke-dasharray:200;stroke-dashoffset:200;animation:draw 1.6s .2s ease forwards}
+.check path{animation-delay:.9s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fan{display:flex;justify-content:center;gap:28px;perspective:1500px;padding:30px 0 10px;flex-wrap:wrap}
+.fan .book{--w:190px;--h:269px;--d:20px;animation:none}
+.fan .book:nth-child(1){--ry:-22deg}.fan .book:nth-child(2){--ry:-12deg}.fan .book:nth-child(3){--ry:-4deg}.fan .book:nth-child(4){--ry:6deg}
+.fan .book:hover{transform:rotateX(2deg) rotateY(-4deg) translateY(-14px) scale(1.04)}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bk{background:var(--paper);border:1px solid var(--line);padding:32px;display:grid;grid-template-columns:170px 1fr;gap:28px;align-items:center;perspective:1200px}
+.bk .tag{font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);margin:0 0 10px}
+.bk h3{font-size:25px} .bk p{font-size:15px}
+.bk ul{margin:10px 0 0;padding:0;list-style:none} .bk li{font-size:14px;color:var(--mut);padding:5px 0 5px 20px;position:relative} .bk li:before{content:"";position:absolute;left:0;top:15px;width:10px;height:1px;background:var(--gold-d)}
+.offer{max-width:640px;margin:0 auto;background:var(--paper);border:1px solid var(--navy);padding:48px 40px;text-align:center;position:relative}
+.offer:before{content:"";position:absolute;inset:7px;border:1px solid rgba(196,154,96,.6);pointer-events:none}
+.price{width:100%;border-collapse:collapse;margin:24px 0;text-align:left;font-size:15px}
+.price td{padding:11px 0;border-bottom:1px solid var(--line);color:var(--mut)} .price td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.price tr.big td{font:500 24px var(--serif);color:var(--ink);border-bottom:0;padding-top:18px} .price tr.save td{color:var(--gold-d);font-weight:600}
+.ph{background:rgba(196,154,96,.22);padding:0 6px;border-radius:2px;font-style:normal}
+/* motion */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:900px){.sec{padding:68px 0}.grid2,.split{grid-template-columns:1fr;gap:36px}.cards{grid-template-columns:1fr 1fr}.books{grid-template-columns:1fr}.stage{min-height:460px}.hero{padding-top:44px}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.book.big{--w:240px;--h:339px;--d:28px}.fan{gap:16px}.fan .book{--w:130px;--h:184px;--d:14px}.bk{grid-template-columns:1fr;justify-items:center;text-align:left}.offer{padding:40px 22px}.btn,.form input{width:100%;text-align:center}.top b{letter-spacing:.2em;font-size:13px}.defs{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+.i-blood{--img:url("images/cover-blood.jpg")}.i-meta{--img:url("images/cover-meta.jpg")}.i-fast{--img:url("images/cover-fast.jpg")}.i-protein{--img:url("images/cover-protein.jpg")}.i-meal{--img:url("images/cover-meal.jpg")}</style></head><body><header class="top"><div class="wrap"><img src="images/logo.png" alt="Daily Vitality logo"><b>Daily Vitality</b></div></header>
+
+<!-- 1. THANK YOU HERO -->
+<section class="hero center"><div class="wrap">
+ <svg class="check" viewBox="0 0 76 76"><circle cx="38" cy="38" r="34"/><path d="M23 39l11 11 20-22"/></svg>
+ <p class="eyebrow">Thank you</p>
+ <h1>Your free guide is on its way!</h1>
+ <p class="lead" style="margin:0 auto 16px">The Longevity Blood Work Cheat Sheet is heading to your inbox now. If you don’t see it in a few minutes, check your promotions or spam folder.</p>
+ <p class="lead" style="margin:0 auto">We’re glad you’re here. Understanding your health is a good first step, and you’ve just taken it.</p>
+ <div class="stage" style="min-height:480px;margin-top:70px"><div class="ring"></div><div class="floor"></div><div class="book big i-blood"></div></div>
+</div></section>
+
+<!-- 2. INTRODUCE THE BUNDLE -->
+<section class="sec alt"><div class="wrap center">
+ <div class="rv"><p class="eyebrow">The complete longevity collection</p>
+ <h2>Understand your health. <em>Make informed choices.</em></h2>
+ <p class="lead">Your blood work guide helps you read the numbers. These four guides cover the everyday habits around them: metabolic health, fasting, protein and meals. Together they make a practical library that builds on your free guide.</p></div>
+ <!-- 3. SHOWCASE (3D fan) -->
+ <div class="fan rv"><div class="book i-meta"></div><div class="book i-fast"></div><div class="book i-protein"></div><div class="book i-meal"></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="head rv"><p class="eyebrow">Inside the bundle</p><h2>Four guides. <em>One cohesive collection.</em></h2></div>
+ <div class="books">
+  <div class="bk rv"><div class="book sm i-meta"></div><div><p class="tag">Executive briefing · Metabolic series</p><h3>Early Metabolic Damage</h3><p>The hidden executive burnout behind silent diabetes, and the decade-long window to protect your energy, focus and metabolic edge.</p><ul><li>The insulin curve drawn out</li><li>Seven early markers</li><li>Four levers built for a 60-hour week</li><li>A 12-week protocol with run sheet</li></ul></div></div>
+  <div class="bk rv"><div class="book sm i-fast"></div><div><p class="tag">Nutrition · Fasting</p><h3>The Indian Fasting Guide</h3><p>Intermittent and religious fasting: what works, who should avoid it, and how to fast safely.</p><ul><li>Ramadan, Navratri, Ekadashi and Jain fasting</li><li>Who should not fast without medical advice</li><li>Indian meals for the eating period</li><li>Stop signs and a personal safety workbook</li></ul></div></div>
+  <div class="bk rv"><div class="book sm i-protein"></div><div><p class="tag">Nutrition · The Protein Playbook</p><h3>The Indian Protein Playbook</h3><p>Eat enough. Choose wisely. Build strength. A practical guide to protein for Indian vegetarian, vegan and mixed diets.</p><ul><li>How much you need for your situation</li><li>Portion guide and meal builder</li><li>Protein-powder safety, uric acid and gout</li><li>Four recipe modules and a 7-day workbook</li></ul></div></div>
+  <div class="bk rv"><div class="book sm i-meal"></div><div><p class="tag">Nutrition · The 30-Day Framework</p><h3>The 30-Day Meal Framework</h3><p>Three targets. No recipes required. Fibre, protein and plants, with the evidence behind each.</p><ul><li>The protein curve and plate template</li><li>A 30-day ramp with run sheet</li><li>A plant tally and shopping blueprint</li><li>An honest page on who should check with a clinician first</li></ul></div></div>
+ </div>
+</div></section>
+
+<!-- 4. BUNDLE OFFER -->
+<section class="sec alt"><div class="wrap"><div class="offer rv">
+ <p class="eyebrow">The complete bundle</p><h2>Four guides, <em>one price</em></h2>
+ <table class="price">
+  <tr><td>Early Metabolic Damage</td><td><span class="ph">₹[PRICE]</span></td></tr>
+  <tr><td>The Indian Fasting Guide</td><td><span class="ph">₹[PRICE]</span></td></tr>
+  <tr><td>The Indian Protein Playbook</td><td><span class="ph">₹[PRICE]</span></td></tr>
+  <tr><td>The 30-Day Meal Framework</td><td><span class="ph">₹[PRICE]</span></td></tr>
+  <tr><td>Total value if bought separately</td><td><span class="ph">₹[TOTAL VALUE]</span></td></tr>
+  <tr class="save"><td>You save</td><td><span class="ph">₹[SAVINGS]</span></td></tr>
+  <tr class="big"><td>Bundle price</td><td><span class="ph">₹[BUNDLE PRICE]</span></td></tr>
+ </table>
+ <a class="btn buy" href="#">Buy the complete bundle</a>
+ <p class="fine">Digital download. Secure checkout on an external page.</p>
+</div></div></section>
+
+<!-- 5. FINAL CTA -->
+<section class="sec cta"><div class="ring"></div><div class="wrap center rv">
+ <p class="eyebrow">The complete longevity collection</p><h2>Keep building on <em>what you’ve started.</em></h2>
+ <p class="lead">Four practical guides covering protein, nutrition, metabolic health and fasting, ready to download.</p>
+ <a class="btn buy" href="#">Buy the complete bundle</a>
+</div></section>
+
+<footer><img src="images/logo.png" alt=""><div><b>© Daily Vitality</b> · <a href="#">Instagram</a></div><p>Educational purposes only. Not medical advice. Consult a qualified healthcare professional about your individual health needs.</p></footer>
+<script>
+document.querySelectorAll('.book').forEach(function(b){b.innerHTML='<i class="f front"></i><i class="f back"></i><i class="f spine"></i><i class="f edge"></i><i class="f top3"></i>'});
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+document.querySelectorAll('.stage').forEach(function(s){var b=s.querySelector('.book'),r=b.style.getPropertyValue('--ry')||'-28deg',base=parseFloat(r);
+s.addEventListener('mousemove',function(e){var p=s.getBoundingClientRect(),x=(e.clientX-p.left)/p.width-.5,y=(e.clientY-p.top)/p.height-.5;b.style.setProperty('--ry',(base+x*18)+'deg');b.style.setProperty('--rx',(5-y*10)+'deg')});
+s.addEventListener('mouseleave',function(){b.style.setProperty('--ry',r);b.style.setProperty('--rx','5deg')})});
+function demo(e){e.preventDefault();alert('Prototype only. In Mailchimp the signup form block handles this.');return false}
+</script><script>
+/* ===== SETUP: paste your bundle checkout link (Razorpay Payment Page / Gumroad / Cosmofeed etc.) ===== */
+var CHECKOUT_URL = "PASTE_CHECKOUT_LINK";
+document.querySelectorAll('a.buy').forEach(function(a){a.href=CHECKOUT_URL});
+</script></body></html>

@@ -1,0 +1,129 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Stage from '../../components/Stage.astro';
+import Book from '../../components/Book.astro';
+import BuyButton from '../../components/BuyButton.astro';
+import Accordion from '../../components/Accordion.astro';
+import { paidEbooks, bundle, coverOf, formatPrice, separateTotal, type Ebook } from '../../data/ebooks';
+
+export const getStaticPaths = (() =>
+  paidEbooks.map((book) => ({ params: { slug: book.slug }, props: { book } }))) satisfies GetStaticPaths;
+
+interface Props { book: Ebook }
+const { book } = Astro.props;
+const others = paidEbooks.filter((b) => b.slug !== book.slug);
+const total = separateTotal();
+
+const faq = [
+  { q: 'What format is it?', a: 'A PDF ebook that you can read on your phone, tablet or computer, or print at home.' },
+  { q: 'How is it delivered?', a: 'Instantly. After checkout you’ll receive a download link by email. Checkout is handled securely on an external page.' },
+  { q: 'What currency are prices in?', a: 'All prices are in US dollars (USD). Your bank may convert this to your local currency.' },
+  { q: 'Is this medical advice?', a: 'No. This guide is for educational purposes only. It does not diagnose, treat or replace advice from a qualified healthcare professional. Always speak to your doctor before changing your diet, medication or exercise routine.' },
+];
+---
+<Base title={book.title} description={`${book.subtitle} ${book.pitch}`} image={coverOf(book)}>
+  <section class="hero dark grid-bg">
+    <div class="wrap grid2">
+      <Stage book={book} eager />
+      <div class="rv">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/shop">Shop</a> <span aria-hidden="true">/</span> <span>{book.title}</span></nav>
+        <p class="eyebrow">{book.tag}</p>
+        <h1>{book.title}</h1>
+        <p class="lead">{book.subtitle}</p>
+        <div class="buy">
+          <span class:list={['price-tag', { soon: book.price === null }]}>{formatPrice(book.price)}</span>
+          <BuyButton item={book} />
+        </div>
+        <p class="fine">Instant PDF download · Prices in USD · Secure external checkout</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="rv">
+        <p class="eyebrow">What’s inside</p>
+        <h2>Inside <em>the guide</em></h2>
+        <ul class="ticks">{book.inside.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="rv" style="--i:1">
+        <p class="eyebrow">Who it’s for</p>
+        <h2>Written <em>for you if…</em></h2>
+        <p class="who">{book.forWho}</p>
+        <p class="disclaimer-note">
+          Educational purposes only. This guide is not medical advice and does not diagnose or treat any condition.
+          Consult a qualified healthcare professional about your individual health needs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap narrow">
+      <div class="head rv">
+        <p class="eyebrow">Questions</p>
+        <h2>Good to <em>know</em></h2>
+      </div>
+      <Accordion id="product-faq" items={faq} />
+    </div>
+  </section>
+
+  <section class="sec dark grid-bg cross">
+    <div class="wrap cross-grid">
+      <div class="rv">
+        <p class="eyebrow">Save with the bundle</p>
+        <h2>Get all four in <em>{bundle.title}</em></h2>
+        <p>{book.title} plus {others.map((b) => b.title).join(', ').replace(/, ([^,]*)$/, ' and $1')}, together for one price.</p>
+        <table class="mini">
+          <tbody>
+            <tr><th scope="row">Bought separately</th><td>{total === null ? 'Coming soon' : formatPrice(total)}</td></tr>
+            <tr><th scope="row">Bundle price</th><td>{bundle.price === null ? 'Coming soon' : formatPrice(bundle.price)}</td></tr>
+          </tbody>
+        </table>
+        <div class="cross-btns">
+          <BuyButton item={bundle} label="Buy the bundle" />
+          <a class="btn-text" href="/shop"><span class="pip" aria-hidden="true"></span>See all guides</a>
+        </div>
+      </div>
+      <div class="fan" aria-hidden="true">{[book, ...others].map((b) => <Book book={b} size="sm" />)}</div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; padding: 48px 0 80px; overflow: hidden; }
+  .hero .wrap { position: relative; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 { color: var(--ivory); }
+  .hero .lead { color: #cfd5df; }
+  .crumbs { font-size: 13px; color: var(--mut-dark); margin-bottom: 22px; }
+  .crumbs a { color: var(--gold); text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  .buy { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin: 32px 0 0; padding-top: 28px; border-top: 1px solid var(--line-dark); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+  .who { font-size: 18px; margin-bottom: 28px; }
+  .cross { overflow: hidden; }
+  .cross .wrap { position: relative; }
+  .cross h2 { color: var(--ivory); }
+  .cross-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+  .mini { width: 100%; max-width: 440px; border-collapse: collapse; margin: 22px 0 30px; }
+  .mini th, .mini td { padding: 12px 0; border-bottom: 1px solid var(--line-dark); font-weight: 400; color: var(--mut-dark); text-align: left; }
+  .mini td { text-align: right; color: var(--ivory); font-variant-numeric: tabular-nums; }
+  .cross-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+  .cross-btns .btn-text { color: var(--ivory); }
+  .fan { display: flex; justify-content: center; perspective: 1400px; }
+  .fan :global(.book) { --w: 150px; --h: 212px; --d: 16px; margin-left: -46px; }
+  .fan :global(.book:nth-child(1)) { --ry: -30deg; margin-left: 0; }
+  .fan :global(.book:nth-child(2)) { --ry: -22deg; }
+  .fan :global(.book:nth-child(3)) { --ry: -14deg; }
+  .fan :global(.book:nth-child(4)) { --ry: -6deg; }
+  @media (max-width: 900px) {
+    .grid2, .split, .cross-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero { padding-top: 24px; }
+  }
+  @media (max-width: 560px) {
+    .fan :global(.book) { --w: 96px; --h: 136px; --d: 10px; margin-left: -26px; }
+    .hero :global(.stage) { min-height: 420px; }
+  }
+</style>

@@ -1,0 +1,147 @@
+---
+/**
+ * 3D stacked deck of the paid guides with a detail panel that swaps with the active card.
+ * Click the front card to send it to the back; click a card behind to pull it forward.
+ * Without JS every guide is still listed in the detail panel and linked.
+ */
+import { Image } from 'astro:assets';
+import { paidEbooks, coverOf, formatPrice } from '../data/ebooks';
+---
+<div class="deck" data-deck>
+  <div class="left">
+    <div class="stack" aria-label="Guide covers">
+      {paidEbooks.map((b, i) => (
+        <button
+          type="button"
+          class="card"
+          data-i={i}
+          style={`--diff:${i}`}
+          aria-label={i === 0 ? `Show next guide` : `Show ${b.title}`}
+          tabindex={i === 0 ? 0 : -1}
+        >
+          <Image
+            src={coverOf(b)}
+            alt=""
+            width={320}
+            widths={[320, 640]}
+            sizes="(max-width: 560px) 230px, 320px"
+            loading="lazy"
+            draggable="false"
+          />
+        </button>
+      ))}
+    </div>
+    <div class="dots" role="group" aria-label="Choose a guide">
+      {paidEbooks.map((b, i) => (
+        <button type="button" class="dot" data-i={i} aria-label={b.title} aria-pressed={i === 0 ? 'true' : 'false'}></button>
+      ))}
+    </div>
+  </div>
+
+  <div class="details" aria-live="polite">
+    {paidEbooks.map((b, i) => (
+      <article class:list={['detail', { on: i === 0 }]} data-i={i} aria-hidden={i === 0 ? undefined : 'true'}>
+        <p class="eyebrow"><span class="num">{String(i + 1).padStart(2, '0')} / {String(paidEbooks.length).padStart(2, '0')}</span> {b.tag}</p>
+        <h3>{b.title}</h3>
+        <p class="sub">{b.subtitle}</p>
+        <ul class="pills">{b.inside.slice(0, 3).map((x) => <li>{x}</li>)}</ul>
+        <div class="buy">
+          <span class:list={['price-tag', { soon: b.price === null }]}>{formatPrice(b.price)}</span>
+          <a class="btn" href={`/shop/${b.slug}`} tabindex={i === 0 ? undefined : -1}>
+            Explore the guide <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  .deck { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: start; }
+  .left { display: flex; flex-direction: column; align-items: center; }
+  .stack {
+    --cw: 320px; --gap: 34px;
+    position: relative; width: var(--cw); height: calc(var(--cw) * 1.414 + var(--gap) * 3);
+    perspective: 1400px;
+  }
+  .card {
+    position: absolute; left: 0; top: 0; width: var(--cw); padding: 0; border: 0; background: var(--navy-2); cursor: pointer;
+    border-radius: 6px; overflow: hidden;
+    transform-origin: 50% 100%;
+    transform: translateY(calc(var(--diff) * var(--gap))) scale(calc(1 - var(--diff) * .05)) rotateX(calc(var(--diff) * -2deg));
+    z-index: calc(10 - var(--diff));
+    filter: brightness(calc(1 - var(--diff) * .16));
+    box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .9), 0 0 0 1px rgba(196, 154, 96, .22);
+    transition: transform .8s var(--ease), filter .8s var(--ease), box-shadow .4s;
+  }
+  .card :global(img) { width: 100%; height: auto; pointer-events: none; }
+  .card:hover { box-shadow: 0 34px 70px -26px rgba(0, 0, 0, .95), 0 0 0 1px var(--gold); }
+  .card.front:hover { transform: translateY(-6px); }
+
+  .dots { display: flex; gap: 10px; margin-top: 34px; }
+  .dot { width: 9px; height: 9px; padding: 0; border-radius: 99px; border: 1px solid rgba(196, 154, 96, .6); background: transparent; cursor: pointer; transition: width .5s var(--ease), background .3s; }
+  .dot[aria-pressed='true'] { width: 34px; background: var(--gold); }
+
+  .details { display: grid; }
+  .detail {
+    grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(14px);
+    transition: opacity .45s ease, transform .6s var(--ease), visibility 0s .45s;
+  }
+  .detail.on { opacity: 1; visibility: visible; transform: none; transition: opacity .55s ease .1s, transform .7s var(--ease) .1s; }
+  .detail .eyebrow { flex-wrap: wrap; }
+  .num { color: var(--ivory); letter-spacing: .1em; }
+  .detail h3 { font-size: clamp(30px, 3.6vw, 44px); color: var(--ivory); }
+  .sub { font-size: 17px; }
+  .pills { list-style: none; padding: 0; margin: 26px 0 32px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .pills li { font-size: 13px; color: #cfd5df; border: 1px solid var(--line-dark); border-radius: 999px; padding: 8px 14px; transition: border-color .3s, color .3s, box-shadow .3s; }
+  .pills li:hover { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 18px rgba(196, 154, 96, .25); }
+  .buy { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding-top: 28px; border-top: 1px solid var(--line-dark); }
+
+  @media (max-width: 980px) {
+    .deck { grid-template-columns: 1fr; gap: 48px; }
+  }
+  @media (max-width: 560px) {
+    .stack { --cw: 230px; --gap: 26px; }
+  }
+  /* No JS: show every detail */
+  :global(html:not(.js)) .detail { position: static; opacity: 1; visibility: visible; transform: none; margin-bottom: 40px; }
+  :global(html:not(.js)) .details { display: block; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-deck]').forEach((deck) => {
+    const cards = [...deck.querySelectorAll<HTMLButtonElement>('.card')];
+    const dots = [...deck.querySelectorAll<HTMLButtonElement>('.dot')];
+    const details = [...deck.querySelectorAll<HTMLElement>('.detail')];
+    const n = cards.length;
+    let active = 0;
+
+    const titles = details.map((d) => d.querySelector('h3')?.textContent ?? '');
+
+    const render = () => {
+      cards.forEach((c, i) => {
+        const diff = (i - active + n) % n;
+        c.style.setProperty('--diff', String(diff));
+        c.tabIndex = diff === 0 ? 0 : -1;
+        c.classList.toggle('front', diff === 0);
+        c.setAttribute('aria-label', diff === 0 ? 'Show next guide' : `Show ${titles[i]}`);
+      });
+      dots.forEach((d, i) => d.setAttribute('aria-pressed', String(i === active)));
+      details.forEach((d, i) => {
+        const on = i === active;
+        d.classList.toggle('on', on);
+        if (on) d.removeAttribute('aria-hidden'); else d.setAttribute('aria-hidden', 'true');
+        d.querySelectorAll<HTMLElement>('a').forEach((a) => (on ? a.removeAttribute('tabindex') : (a.tabIndex = -1)));
+      });
+    };
+    const go = (i: number) => { active = (i + n) % n; render(); };
+
+    cards.forEach((c, i) => c.addEventListener('click', () => go(i === active ? active + 1 : i)));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    deck.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); go(active + 1); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(active - 1); }
+    });
+    render();
+  });
+</script>

@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import type { Post } from '../lib/posts';
+import { formatDate, readingTime } from '../lib/posts';
+
+interface Props { post: Post; i?: number }
+const { post, i = 0 } = Astro.props;
+const { title, description, pubDate, heroImage, draft } = post.data;
+---
+<article class="post rv" style={`--i:${i}`}>
+  <a href={`/blog/${post.id}`}>
+    {heroImage ? (
+      <Image src={heroImage} alt="" width={640} class="img" />
+    ) : (
+      <div class="img ph" aria-hidden="true"><span>DV</span></div>
+    )}
+    <div class="body">
+      <p class="meta">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time> · {readingTime(post.body)}
+        {draft && <span class="draft">Draft</span>}
+      </p>
+      <h3>{title}</h3>
+      <p class="ex">{description}</p>
+      <span class="more">Read more <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+
+<style>
+  .post a { display: flex; flex-direction: column; height: 100%; text-decoration: none; background: var(--paper); border: 1px solid var(--line); transition: transform .4s var(--ease), box-shadow .4s; }
+  .post a:hover { transform: translateY(-6px); box-shadow: 0 24px 44px -28px rgba(14, 25, 43, .55); }
+  .img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .ph { display: grid; place-items: center; background: var(--navy); position: relative; overflow: hidden; }
+  .ph::before { content: ''; position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(196, 154, 96, .35); }
+  .ph span { font: italic 500 40px var(--serif); color: var(--gold); }
+  .body { padding: 26px 26px 30px; display: flex; flex-direction: column; flex: 1; }
+  .meta { font-size: 13px; margin-bottom: 10px; }
+  .draft { margin-left: 8px; font: 600 10px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); border: 1px solid var(--gold-d); padding: 3px 6px; }
+  h3 { font-size: 23px; margin-bottom: 12px; }
+  .ex { font-size: 15px; flex: 1; }
+  .more { font: 600 12px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); }
+</style>

@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import Stage from '../components/Stage.astro';
+import Book from '../components/Book.astro';
+import BundleOffer from '../components/BundleOffer.astro';
+import BuyButton from '../components/BuyButton.astro';
+import { freeGuide, paidEbooks, bundle, formatPrice } from '../data/ebooks';
+---
+<Base
+  title="Thank you"
+  description="Your free guide is on its way. Meet the Complete Longevity Collection."
+  variant="minimal"
+  noindex
+>
+  <!-- 1. THANK YOU -->
+  <section class="hero center">
+    <div class="wrap">
+      <svg class="check" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34"></circle><path d="M23 39l11 11 20-22"></path></svg>
+      <p class="eyebrow">Thank you</p>
+      <h1>Your free guide is on its way!</h1>
+      <p class="lead">
+        The Longevity Blood Work Cheat Sheet is heading to your inbox now. If you don’t see it in a few minutes, check
+        your promotions or spam folder.
+      </p>
+      <p class="lead">We’re glad you’re here. Understanding your health is a good first step, and you’ve just taken it.</p>
+      <Stage book={freeGuide} minHeight={480} eager />
+    </div>
+  </section>
+
+  <!-- 2. INTRODUCE THE BUNDLE -->
+  <section class="sec alt">
+    <div class="wrap center">
+      <div class="rv">
+        <p class="eyebrow">{bundle.title}</p>
+        <h2>Understand your health. <em>Make informed choices.</em></h2>
+        <p class="lead">
+          Your blood work guide helps you read the numbers. These four guides cover the everyday habits around them:
+          metabolic health, fasting, protein and meals. Together they make a practical library that builds on your free guide.
+        </p>
+      </div>
+      <div class="fan rv">
+        {paidEbooks.map((b) => <Book book={b} class="fan-book" />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INSIDE THE BUNDLE -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">Inside the bundle</p>
+        <h2>Four guides. <em>One cohesive collection.</em></h2>
+      </div>
+      <div class="books">
+        {paidEbooks.map((b, i) => (
+          <article class="bk rv" style={`--i:${i % 2}`}>
+            <Book book={b} size="sm" />
+            <div>
+              <p class="tag">{b.tag}</p>
+              <h3>{b.title}</h3>
+              <p>{b.subtitle}</p>
+              <ul>{b.inside.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BUNDLE OFFER -->
+  <section class="sec alt">
+    <div class="wrap rv"><BundleOffer /></div>
+  </section>
+
+  <!-- 5. FINAL CTA -->
+  <section class="sec cta">
+    <div class="ring" aria-hidden="true"></div>
+    <div class="wrap center rv">
+      <p class="eyebrow">{bundle.title}</p>
+      <h2>Keep building on <em>what you’ve started.</em></h2>
+      <p class="lead">Four practical guides covering protein, nutrition, metabolic health and fasting, ready to download.</p>
+      <BuyButton item={bundle} label="Buy the complete bundle" />
+      <p class="fine">{bundle.price === null ? 'Price coming soon' : `${formatPrice(bundle.price)} · Instant PDF download`}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: 72px 0 40px; }
+  .hero .lead + .lead { margin-top: 0; }
+  .check { width: 76px; height: 76px; margin: 0 auto 24px; display: block; }
+  .check circle, .check path { fill: none; stroke: var(--gold-d); stroke-width: 2.2; stroke-dasharray: 200; stroke-dashoffset: 200; animation: draw 1.6s .2s ease forwards; }
+  .check path { animation-delay: .9s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .check circle, .check path { stroke-dashoffset: 0; } }
+  .hero :global(.stage) { margin-top: 40px; }
+
+  .fan { display: flex; justify-content: center; gap: 28px; perspective: 1500px; padding: 30px 0 10px; flex-wrap: wrap; }
+  .fan :global(.fan-book) { --w: 190px; --h: 269px; --d: 20px; }
+  .fan :global(.fan-book:nth-child(1)) { --ry: -22deg; }
+  .fan :global(.fan-book:nth-child(2)) { --ry: -12deg; }
+  .fan :global(.fan-book:nth-child(3)) { --ry: -4deg; }
+  .fan :global(.fan-book:nth-child(4)) { --ry: 6deg; }
+  .fan :global(.fan-book:hover) { transform: rotateX(2deg) rotateY(-4deg) translateY(-14px) scale(1.04); }
+
+  .books { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .bk { background: var(--paper); border: 1px solid var(--line); padding: 32px; display: grid; grid-template-columns: 170px 1fr; gap: 28px; align-items: center; perspective: 1200px; }
+  .tag { font: 600 11px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-text); margin: 0 0 10px; }
+  .bk h3 { font-size: 25px; }
+  .bk p { font-size: 15px; }
+  .bk ul { margin: 10px 0 0; padding: 0; list-style: none; }
+  .bk li { font-size: 14px; color: var(--mut); padding: 5px 0 5px 20px; position: relative; }
+  .bk li::before { content: ''; position: absolute; left: 0; top: 16px; width: 10px; height: 1px; background: var(--gold-d); }
+
+  .cta { overflow: hidden; }
+  .cta .wrap { position: relative; z-index: 1; }
+  .cta .ring { left: 50%; top: 50%; translate: -50% -50%; width: min(900px, 120%); opacity: .5; }
+
+  @media (max-width: 900px) { .books { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .fan { gap: 16px; }
+    .fan :global(.fan-book) { --w: 130px; --h: 184px; --d: 14px; }
+    .bk { grid-template-columns: 1fr; justify-items: center; padding: 28px 22px; }
+  }
+</style>
