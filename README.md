@@ -1,7 +1,7 @@
 # Daily Vitality website (v2)
 
 Static Astro site: home, an immersive 3D shop, product pages, blog, legal pages, plus a **hidden Instagram funnel**.
-Dark slate + neon green design. Hosted on Netlify. Prices in USD.
+Mid-dark navy + white design with a sky-blue accent. Hosted on Netlify. Prices in USD.
 
 The first (navy/gold) build is saved in git commit `13997d9`.
 
@@ -74,7 +74,7 @@ sell for ~$10–13, and independent specialist PDFs for ~$12–45. Bundle guidan
 
 ## Covers and logo
 
-`scripts/make-covers.mjs` generates the green/slate covers (with no "Indian" wording) and the recoloured logo from the
+`scripts/make-covers.mjs` generates the navy/sky-blue covers (with no "Indian" wording) and the recoloured logo from the
 originals in `assets/`. To change cover text, edit the `COVERS` array and run:
 
 ```bash
@@ -114,7 +114,7 @@ It appears on `/blog`, on the home page, and in `/rss.xml` after the next deploy
 - [ ] `src/data/ebooks.ts`: set `checkoutUrl` for the 4 guides, 2 pairs and the collection (all `'TODO'`).
 - [ ] `src/data/ebooks.ts`: confirm or adjust prices.
 - [ ] Decide the **surprise bonus ebook** and set up the collection product so it includes it.
-- [ ] Update the covers inside your actual PDF files to the new green design.
+- [ ] Update the covers inside your actual PDF files to the new navy and blue design.
 - [ ] `src/config.ts`: real Instagram URL and contact email.
 - [ ] `astro.config.mjs` + `public/robots.txt`: real domain.
 - [ ] Point the Instagram bot at `/ig/free-guide`.

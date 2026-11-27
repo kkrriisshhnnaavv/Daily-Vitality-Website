@@ -35,7 +35,7 @@ export function initShopScene(root: HTMLElement, getProgress: () => number) {
   renderer.toneMappingExposure = 1.15;
 
   const scene = new Scene();
-  scene.fog = new Fog(0x0d1116, 6, 15);
+  scene.fog = new Fog(0x16294a, 6, 15);
   const camera = new PerspectiveCamera(34, 1, 0.1, 50);
 
   // Lights: soft fill, white key, two green rims
@@ -43,10 +43,10 @@ export function initShopScene(root: HTMLElement, getProgress: () => number) {
   const key = new DirectionalLight(0xffffff, 2.2);
   key.position.set(-3, 4, 6);
   scene.add(key);
-  const rim1 = new PointLight(0x00df8f, 60, 14, 2);
+  const rim1 = new PointLight(0x7db2ff, 60, 14, 2);
   rim1.position.set(3.5, 1.5, -2);
   scene.add(rim1);
-  const rim2 = new PointLight(0x00df8f, 35, 12, 2);
+  const rim2 = new PointLight(0x7db2ff, 35, 12, 2);
   rim2.position.set(-3, -2.5, 1);
   scene.add(rim2);
 
@@ -54,7 +54,7 @@ export function initShopScene(root: HTMLElement, getProgress: () => number) {
   const glowTex = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 256;
     const g = c.getContext('2d')!; const grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-    grd.addColorStop(0, 'rgba(0,223,143,0.55)'); grd.addColorStop(0.4, 'rgba(0,223,143,0.12)'); grd.addColorStop(1, 'rgba(0,223,143,0)');
+    grd.addColorStop(0, 'rgba(125,178,255,0.55)'); grd.addColorStop(0.4, 'rgba(125,178,255,0.12)'); grd.addColorStop(1, 'rgba(125,178,255,0)');
     g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
     return new CanvasTexture(c);
   })();
@@ -69,10 +69,10 @@ export function initShopScene(root: HTMLElement, getProgress: () => number) {
     for (let x = 0; x < 64; x++) { g.fillStyle = x % 3 === 0 ? '#c9cec9' : '#eef1ee'; g.fillRect(x, 0, 1, 8); }
     const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; return t;
   })();
-  const spineMat = new MeshStandardMaterial({ color: 0x0b3326, roughness: 0.5, metalness: 0.1, emissive: 0x00df8f, emissiveIntensity: 0.06 });
+  const spineMat = new MeshStandardMaterial({ color: 0x1f3d70, roughness: 0.5, metalness: 0.1, emissive: 0x7db2ff, emissiveIntensity: 0.06 });
   const pagesMat = new MeshStandardMaterial({ map: pagesTex, roughness: 0.9 });
   const pagesTopMat = new MeshStandardMaterial({ color: 0xdfe3df, roughness: 0.9 });
-  const backMat = new MeshStandardMaterial({ color: 0x0a0d11, roughness: 0.6 });
+  const backMat = new MeshStandardMaterial({ color: 0x112040, roughness: 0.6 });
 
   const loader = new TextureLoader();
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
@@ -99,7 +99,7 @@ export function initShopScene(root: HTMLElement, getProgress: () => number) {
   for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - 0.5) * 14; pos[i * 3 + 1] = (Math.random() - 0.5) * 9; pos[i * 3 + 2] = (Math.random() - 0.5) * 8 - 1; }
   const pGeo = new BufferGeometry();
   pGeo.setAttribute('position', new BufferAttribute(pos, 3));
-  const dots = new Points(pGeo, new PointsMaterial({ color: 0x00df8f, size: 0.03, transparent: true, opacity: 0.7, depthWrite: false, blending: AdditiveBlending }));
+  const dots = new Points(pGeo, new PointsMaterial({ color: 0x7db2ff, size: 0.03, transparent: true, opacity: 0.7, depthWrite: false, blending: AdditiveBlending }));
   scene.add(dots);
 
   // Layouts

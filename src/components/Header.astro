@@ -40,7 +40,7 @@ const isFull = variant === 'full';
 <style>
   .site-header {
     position: sticky; top: 0; z-index: 60; height: var(--header-h);
-    background: rgba(15, 17, 21, .8);
+    background: rgba(22, 41, 74, .8);
     backdrop-filter: blur(16px) saturate(150%);
     -webkit-backdrop-filter: blur(16px) saturate(150%);
     border-bottom: 1px solid var(--line);
@@ -49,7 +49,7 @@ const isFull = variant === 'full';
   .solo .bar { justify-content: center; }
   .nav { display: flex; align-items: center; gap: 36px; }
   .nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; }
-  .nav ul a { font: 500 15px/1 var(--sans); text-decoration: none; color: #d1d5db; transition: color .25s; }
+  .nav ul a { font: 500 15px/1 var(--sans); text-decoration: none; color: #dbe4f3; transition: color .25s; }
   .nav ul a:hover, .nav ul a[aria-current='page'] { color: var(--green); }
   .cta {
     display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; text-decoration: none;
@@ -68,7 +68,7 @@ const isFull = variant === 'full';
     .nav {
       position: fixed; top: var(--header-h); left: 0; right: 0; height: calc(100dvh - var(--header-h));
       flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: 24px 24px 40px;
-      background: rgba(13, 17, 22, .97); backdrop-filter: blur(20px);
+      background: rgba(22, 41, 74, .97); backdrop-filter: blur(20px);
       visibility: hidden; opacity: 0; transition: opacity .35s, visibility 0s .35s;
     }
     .nav.open { visibility: visible; opacity: 1; transition: opacity .35s; }

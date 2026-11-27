@@ -8,8 +8,8 @@
 import sharp from 'sharp';
 import { mkdirSync } from 'node:fs';
 
-const BG = [13, 17, 22]; // #0d1116
-const GREEN = [0, 223, 143]; // #00df8f
+const BG = [22, 41, 74]; // #16294a
+const GREEN = [125, 178, 255]; // #7db2ff
 const W = 910, H = 1287;
 
 /* ---------- 1. Recolour the emblem: gold -> green, ivory -> white, navy -> slate ---------- */
@@ -126,7 +126,7 @@ function rays() {
     const x2 = cx + Math.cos(rad) * (long ? r2 + 12 : r2), y2 = cy + Math.sin(rad) * (long ? r2 + 12 : r2);
     s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
   }
-  return `<g stroke="#00df8f" stroke-opacity=".38" stroke-width="2" stroke-linecap="round">${s}</g>`;
+  return `<g stroke="#7db2ff" stroke-opacity=".38" stroke-width="2" stroke-linecap="round">${s}</g>`;
 }
 
 function coverSvg(c) {
@@ -141,36 +141,36 @@ function coverSvg(c) {
   const bodySvg = c.body.map((t, i) => `<text x="96" y="${ruleY + 46 + i * 26}" class="b">${esc(t)}</text>`).join('');
   const surprise = c.surprise
     ? `<g transform="translate(455 1010)">
-         <circle r="120" fill="none" stroke="#00df8f" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 10"/>
-         <circle r="84" fill="#00df8f" fill-opacity=".08" stroke="#00df8f" stroke-width="2"/>
+         <circle r="120" fill="none" stroke="#7db2ff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 10"/>
+         <circle r="84" fill="#7db2ff" fill-opacity=".08" stroke="#7db2ff" stroke-width="2"/>
          <text y="42" text-anchor="middle" class="q">?</text>
        </g>`
     : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs>
     <radialGradient id="glow" cx="80%" cy="14%" r="70%">
-      <stop offset="0" stop-color="#00df8f" stop-opacity=".22"/>
-      <stop offset=".45" stop-color="#00df8f" stop-opacity=".05"/>
-      <stop offset="1" stop-color="#00df8f" stop-opacity="0"/>
+      <stop offset="0" stop-color="#7db2ff" stop-opacity=".22"/>
+      <stop offset=".45" stop-color="#7db2ff" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#7db2ff" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#14181f"/><stop offset="1" stop-color="#0a0d11"/>
+      <stop offset="0" stop-color="#1d3560"/><stop offset="1" stop-color="#112040"/>
     </linearGradient>
     <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
       <path d="M44 0H0V44" fill="none" stroke="#ffffff" stroke-opacity=".035" stroke-width="1"/>
     </pattern>
     <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#00df8f"/><stop offset="1" stop-color="#00b373"/>
+      <stop offset="0" stop-color="#7db2ff"/><stop offset="1" stop-color="#4f8fea"/>
     </linearGradient>
   </defs>
   <style>
-    .l { font: 700 17px 'Segoe UI'; letter-spacing: 3.4px; fill: #00df8f; }
+    .l { font: 700 17px 'Segoe UI'; letter-spacing: 3.4px; fill: #7db2ff; }
     .t { font: 700 70px 'Bahnschrift'; fill: #ffffff; letter-spacing: -0.5px; }
-    .s { font: italic 400 22px 'Segoe UI'; fill: #8fe9c6; }
-    .b { font: 400 17px 'Segoe UI'; fill: #c3c9d2; }
-    .f { font: 600 14px 'Segoe UI'; letter-spacing: 3px; fill: #9ca3af; }
-    .fg { font: 600 14px 'Segoe UI'; letter-spacing: 3px; fill: #00df8f; }
-    .q { font: 700 120px 'Bahnschrift'; fill: #00df8f; }
+    .s { font: italic 400 22px 'Segoe UI'; fill: #b5d3ff; }
+    .b { font: 400 17px 'Segoe UI'; fill: #c9d6ec; }
+    .f { font: 600 14px 'Segoe UI'; letter-spacing: 3px; fill: #b9c7e0; }
+    .fg { font: 600 14px 'Segoe UI'; letter-spacing: 3px; fill: #7db2ff; }
+    .q { font: 700 120px 'Bahnschrift'; fill: #7db2ff; }
   </style>
   <rect width="${W}" height="${H}" fill="url(#fade)"/>
   <rect width="${W}" height="${H}" fill="url(#grid)"/>

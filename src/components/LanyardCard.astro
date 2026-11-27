@@ -53,25 +53,25 @@ const { book } = Astro.props;
     width: 30px; height: var(--strap);
     background:
       repeating-linear-gradient(0deg, rgba(0, 0, 0, .18) 0 2px, transparent 2px 6px),
-      linear-gradient(90deg, #00a86b, #00df8f 50%, #00a86b);
-    box-shadow: 0 0 30px -4px rgba(0, 223, 143, .55);
+      linear-gradient(90deg, #4f8fea, #7db2ff 50%, #4f8fea);
+    box-shadow: 0 0 30px -4px rgba(125, 178, 255, .55);
   }
   .clip { width: 34px; height: 30px; margin-top: -2px; display: grid; place-items: center; position: relative; z-index: 2; }
-  .clip::before { content: ''; position: absolute; inset: 0 2px 10px; border-radius: 5px 5px 3px 3px; background: linear-gradient(180deg, #e5e7eb, #6b7280); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8); }
-  .clip span { position: absolute; bottom: -6px; width: 12px; height: 18px; border: 2px solid #9ca3af; border-radius: 8px; }
+  .clip::before { content: ''; position: absolute; inset: 0 2px 10px; border-radius: 5px 5px 3px 3px; background: linear-gradient(180deg, #e5e7eb, #8fa3c6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8); }
+  .clip span { position: absolute; bottom: -6px; width: 12px; height: 18px; border: 2px solid #b9c7e0; border-radius: 8px; }
 
   .badge {
     position: relative; margin: 2px 0 0; width: 320px; padding: 14px; border-radius: 28px;
-    background: linear-gradient(160deg, #20252e, #14181f 55%);
+    background: linear-gradient(160deg, #26437a, #1d3560 55%);
     border: 1px solid rgba(255, 255, 255, .14);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .03), 0 50px 90px -30px rgba(0, 0, 0, .9), 0 0 90px -20px rgba(0, 223, 143, .35);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .03), 0 50px 90px -30px rgba(0, 0, 0, .9), 0 0 90px -20px rgba(125, 178, 255, .35);
     cursor: grab; touch-action: pan-y;
   }
   .badge:active { cursor: grabbing; }
-  .slot { position: absolute; top: 10px; left: 50%; translate: -50% 0; width: 52px; height: 7px; border-radius: 7px; background: #07090c; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .9); z-index: 2; }
+  .slot { position: absolute; top: 10px; left: 50%; translate: -50% 0; width: 52px; height: 7px; border-radius: 7px; background: #0d1a34; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .9); z-index: 2; }
   .tilt { transform-style: preserve-3d; transition: transform .5s var(--ease); margin-top: 12px; }
   .photo { border-radius: 18px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .1); position: relative; }
-  .photo::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 45%, rgba(13, 17, 22, .65) 70%, rgba(13, 17, 22, .97) 100%), linear-gradient(115deg, rgba(255, 255, 255, .12) 0%, transparent 30%); }
+  .photo::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 45%, rgba(22, 41, 74, .65) 70%, rgba(22, 41, 74, .97) 100%), linear-gradient(115deg, rgba(255, 255, 255, .12) 0%, transparent 30%); }
   .photo :global(img) { width: 100%; height: auto; pointer-events: none; }
   figcaption { position: absolute; left: 30px; right: 30px; bottom: 34px; display: grid; gap: 8px; z-index: 1; }
   .k { font: 700 26px/1 var(--display); color: var(--text); letter-spacing: -.02em; }
