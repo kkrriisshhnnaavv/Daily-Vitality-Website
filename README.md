@@ -56,18 +56,17 @@ It shows a "Check your inbox" message in place instead of redirecting.
 All in `src/data/ebooks.ts`. Starting prices came from market research (Nov 2026): mainstream fasting/nutrition ebooks
 sell for ~$10–13, and independent specialist PDFs for ~$12–45. Bundle guidance is ~15–20% off for a 2-pack and deeper for a full set.
 
+Since 28 Nov 2026 guides are **not sold one by one**, only in bundles:
+
 | Offer | Price | Notes |
 |---|---|---|
-| Early Metabolic Damage | $19 | |
-| The Fasting Guide | $17 | |
-| The Protein Playbook | $17 | |
-| The 30-Day Meal Framework | $17 | |
-| Metabolic Reset Pair (Metabolic + Meal) | $29 | was $36, saves 19% |
-| Strength & Fasting Pair (Fasting + Protein) | $27 | was $34, saves 21% |
-| Complete Longevity Collection | $39 | 4 guides ($70) + free Blood Work Cheat Sheet + surprise ebook, saves 44% |
+| Metabolic Reset Pair (Metabolic + Meal) | $15 | |
+| Strength & Fasting Pair (Fasting + Protein) | $15 | |
+| Complete Longevity Collection | $19 | 4 guides + free Blood Work Cheat Sheet + surprise ebook |
 | Blood Work Cheat Sheet | Free | via email sign-up |
+| Single guides | not sold | `price: null`; each guide page sells its pair |
 
-- Change any `price`. Totals, "was" prices and "save X%" badges recalculate automatically.
+- Change any `price` in `ebooks.ts`. "Was" prices and "save X%" badges only appear if single guides get a price again.
 - Set each `checkoutUrl` to the full `https://` link from Payhip / Gumroad / Lemon Squeezy. **Buy buttons stay greyed out ("· soon") until a link is set.**
 - `price: null` shows "Price coming soon".
 - The surprise bonus is `surprise` in `ebooks.ts`. Deliver whichever ebook you choose through your checkout provider's collection product.

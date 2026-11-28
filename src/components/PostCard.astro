@@ -31,11 +31,11 @@ const { title, description, pubDate, heroImage, draft, tag } = post.data;
 
 <style>
   .post a { display: flex; flex-direction: column; height: 100%; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; transition: border-color .4s; }
-  .post a:hover { border-color: rgba(125, 178, 255, .45); }
+  .post a:hover { border-color: rgba(184, 212, 255, .45); }
   .media { overflow: hidden; }
   .img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 1s var(--ease); }
   .post a:hover .img { transform: scale(1.05); }
-  .ph { display: grid; place-items: center; position: relative; background: radial-gradient(circle at 70% 20%, rgba(125, 178, 255, .25), transparent 55%), var(--bg-2); }
+  .ph { display: grid; place-items: center; position: relative; background: radial-gradient(circle at 70% 20%, rgba(184, 212, 255, .25), transparent 55%), var(--bg-2); }
   .ph::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 28px 28px; }
   .ph span { position: relative; font: 600 22px var(--display); color: var(--mut-2); letter-spacing: -.01em; }
   .body { padding: 28px 28px 32px; display: flex; flex-direction: column; flex: 1; }

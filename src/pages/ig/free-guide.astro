@@ -106,8 +106,8 @@ const faq = [
   h1 { font-size: clamp(42px, 6vw, 84px); line-height: .95; letter-spacing: -.05em; }
   .lead { margin-bottom: 30px; }
   .visual { position: relative; display: grid; place-items: center; min-height: 580px; perspective: 1600px; }
-  .ring { position: absolute; width: min(540px, 95%); aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(125, 178, 255, .35); animation: spin 60s linear infinite; }
-  .ring::before { content: ''; position: absolute; inset: 15%; border-radius: 50%; background: radial-gradient(circle, rgba(125, 178, 255, .25), transparent 65%); }
+  .ring { position: absolute; width: min(540px, 95%); aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(184, 212, 255, .35); animation: spin 60s linear infinite; }
+  .ring::before { content: ''; position: absolute; inset: 15%; border-radius: 50%; background: radial-gradient(circle, rgba(184, 212, 255, .25), transparent 65%); }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   .cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -121,7 +121,7 @@ const faq = [
   .def { padding: 34px; }
   .def .k { display: block; font: 600 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
   .def b { font: 700 clamp(26px, 3vw, 38px)/1.05 var(--display); color: var(--text); letter-spacing: -.03em; }
-  .def.best { border-color: rgba(125, 178, 255, .45); background: radial-gradient(100% 120% at 100% 0%, rgba(125, 178, 255, .16), transparent 60%), var(--surface); }
+  .def.best { border-color: rgba(184, 212, 255, .45); background: radial-gradient(100% 120% at 100% 0%, rgba(184, 212, 255, .16), transparent 60%), var(--surface); }
 
   .final { overflow: hidden; }
   .final-in { max-width: 720px; text-align: center; }

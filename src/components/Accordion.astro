@@ -32,12 +32,12 @@ const { items, id, numbered = true, big = false } = Astro.props;
   button { width: 100%; display: flex; align-items: center; gap: 26px; text-align: left; background: none; border: 0; padding: 28px 0; cursor: pointer; color: var(--text); }
   .n { font: 500 15px var(--sans); color: var(--green); min-width: 28px; }
   .t { flex: 1; font: 700 clamp(20px, 2.4vw, 26px)/1.2 var(--display); letter-spacing: -.02em; transition: color .3s; }
-  .big .t { font-size: clamp(26px, 4vw, 46px); text-transform: uppercase; letter-spacing: -.03em; }
+  .big .t { font-size: clamp(26px, 4vw, 46px); letter-spacing: -.015em; }
   button:hover .t { color: var(--green); }
   .pm { position: relative; width: 48px; height: 48px; flex: none; border: 1px solid var(--line-2); border-radius: 50%; transition: background .35s, border-color .35s, transform .5s var(--ease); }
   .pm::before, .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; border-radius: 2px; background: currentColor; translate: -50% -50%; transition: transform .45s var(--ease); }
   .pm::after { transform: rotate(90deg); }
-  button[aria-expanded='true'] .pm { background: var(--green); border-color: var(--green); color: #16294a; transform: rotate(180deg); }
+  button[aria-expanded='true'] .pm { background: var(--green); border-color: var(--green); color: #2c5291; transform: rotate(180deg); }
   button[aria-expanded='true'] .pm::after { transform: rotate(0); }
   .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
   .panel.open { grid-template-rows: 1fr; }

@@ -4,8 +4,7 @@
  * Click the front card to cycle it to the back; click a card behind to pull it forward.
  */
 import { Image } from 'astro:assets';
-import { paidEbooks, coverOf } from '../data/ebooks';
-import Price from './Price.astro';
+import { paidEbooks, coverOf, pairOf } from '../data/ebooks';
 const n = paidEbooks.length;
 ---
 <div class="deck" data-deck>
@@ -39,7 +38,7 @@ const n = paidEbooks.length;
         <p class="sub">{b.intro}</p>
         <ul class="tags">{b.inside.slice(0, 4).map((x) => <li class="chip">{x.t}</li>)}</ul>
         <div class="buy">
-          <Price price={b.price} />
+          <p class="in">In <a href={`/shop/${pairOf(b.slug)?.slug}`}>{pairOf(b.slug)?.title.replace('The ', '')}</a><br />and the Complete Collection</p>
           <a class="btn" href={`/shop/${b.slug}`} tabindex={i === 0 ? undefined : -1}>
             Explore the guide <span class="ic" aria-hidden="true">→</span>
           </a>
@@ -50,6 +49,8 @@ const n = paidEbooks.length;
 </div>
 
 <style>
+  .in { margin: 0; font-size: 14px; line-height: 1.5; color: var(--mut-2); }
+  .in a { color: var(--green); font-weight: 600; }
   .deck { display: grid; grid-template-columns: 7fr 5fr; gap: 72px; align-items: start; }
   .left { display: flex; flex-direction: column; align-items: center; }
   .stack { --cw: 340px; --gap: 36px; position: relative; width: var(--cw); height: calc(var(--cw) * 1.414 + var(--gap) * 3); perspective: 1400px; }
@@ -62,10 +63,10 @@ const n = paidEbooks.length;
     transition: transform .9s var(--ease), filter .9s var(--ease), box-shadow .4s;
   }
   .card :global(img) { width: 100%; height: auto; pointer-events: none; }
-  .card.front { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .95), 0 0 0 1px rgba(125, 178, 255, .35), 0 0 60px -20px var(--green-glow); }
+  .card.front { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .95), 0 0 0 1px rgba(184, 212, 255, .35), 0 0 60px -20px var(--green-glow); }
   .card.front:hover { transform: translateY(-8px) scale(1.01); }
   .dots { display: flex; gap: 10px; margin-top: 36px; }
-  .dot { width: 10px; height: 10px; padding: 0; border-radius: 99px; border: 1px solid rgba(125, 178, 255, .55); background: transparent; cursor: pointer; transition: width .6s var(--ease), background .3s; }
+  .dot { width: 10px; height: 10px; padding: 0; border-radius: 99px; border: 1px solid rgba(184, 212, 255, .55); background: transparent; cursor: pointer; transition: width .6s var(--ease), background .3s; }
   .dot[aria-pressed='true'] { width: 38px; background: var(--green); box-shadow: 0 0 14px var(--green-glow); }
 
   .details { display: grid; }

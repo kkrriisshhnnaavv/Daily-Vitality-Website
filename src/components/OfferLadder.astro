@@ -1,11 +1,10 @@
 ---
-/** The three ways to buy: single · pair · complete collection. All numbers come from ebooks.ts. */
+/** The three offers: free guide · pair · complete collection. All numbers come from ebooks.ts. */
 import Book from './Book.astro';
 import BuyButton from './BuyButton.astro';
 import Price from './Price.astro';
-import { paidEbooks, pairs, booksOf, collection, collectionSavings, cheapestPrice, savings, sumOf, freeGuide, surprise, formatPrice } from '../data/ebooks';
+import { paidEbooks, pairs, booksOf, collection, collectionSavings, savings, sumOf, freeGuide, surprise, formatPrice } from '../data/ebooks';
 
-const single = cheapestPrice();
 const pairDeals = pairs.map((p) => ({ p, s: savings(p.price, booksOf(p)) }));
 const pairFrom = pairs.map((p) => p.price).filter((x): x is number => x !== null);
 const bestPairPct = Math.max(0, ...pairDeals.map((d) => d.s?.pct ?? 0));
@@ -15,15 +14,15 @@ const total = sumOf(paidEbooks);
 <div class="ladder">
   <article class="tier card rv" style="--i:0">
     <p class="k">01</p>
-    <h3>One guide</h3>
-    <div class="fan one" aria-hidden="true"><Book book={paidEbooks[2]} size="xs" /></div>
-    <p class="from">{single === null ? <Price price={null} /> : <>from <Price price={single} /></>}</p>
+    <h3>Start free</h3>
+    <div class="fan one" aria-hidden="true"><Book book={freeGuide} size="xs" /></div>
+    <p class="from"><Price price={0} /></p>
     <ul class="ticks">
-      <li>Choose any of the {paidEbooks.length} guides</li>
-      <li>Instant PDF download</li>
-      <li>Read on phone, tablet or print</li>
+      <li>{freeGuide.title}</li>
+      <li>Sent straight to your inbox</li>
+      <li>No card needed</li>
     </ul>
-    <a class="btn ghost" href="/shop#guides">Browse the guides</a>
+    <a class="btn ghost" href="/#free-guide">Get the free guide</a>
   </article>
 
   <article class="tier card rv" style="--i:1">
@@ -81,12 +80,12 @@ const total = sumOf(paidEbooks);
   .tier .btn { align-self: flex-start; }
   .best {
     position: relative; border-radius: 24px; padding: 40px 36px;
-    background: radial-gradient(120% 80% at 100% 0%, rgba(125, 178, 255, .2), transparent 55%), linear-gradient(180deg, #20396a, var(--surface));
-    border: 1px solid rgba(125, 178, 255, .45);
-    box-shadow: 0 0 0 1px rgba(125, 178, 255, .08), 0 40px 90px -40px rgba(125, 178, 255, .45);
+    background: radial-gradient(120% 80% at 100% 0%, rgba(184, 212, 255, .2), transparent 55%), linear-gradient(180deg, #3a6ab0, var(--surface));
+    border: 1px solid rgba(184, 212, 255, .45);
+    box-shadow: 0 0 0 1px rgba(184, 212, 255, .08), 0 40px 90px -40px rgba(184, 212, 255, .45);
   }
   .best .k { color: var(--green); }
-  .ring { position: absolute; right: -120px; top: -120px; width: 320px; height: 320px; border-radius: 50%; border: 1px dashed rgba(125, 178, 255, .3); animation: spin 40s linear infinite; pointer-events: none; }
+  .ring { position: absolute; right: -120px; top: -120px; width: 320px; height: 320px; border-radius: 50%; border: 1px dashed rgba(184, 212, 255, .3); animation: spin 40s linear infinite; pointer-events: none; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
   @media (max-width: 1100px) { .ladder { grid-template-columns: 1fr 1fr; } .best { grid-column: 1 / -1; order: -1; } }
