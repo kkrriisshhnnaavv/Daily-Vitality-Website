@@ -59,14 +59,14 @@ const n = paidEbooks.length;
     border-radius: 14px; overflow: hidden; transform-origin: 50% 100%;
     transform: translateY(calc(var(--diff) * var(--gap))) scale(calc(1 - var(--diff) * .05)) rotateX(calc(var(--diff) * -2deg));
     z-index: calc(10 - var(--diff)); filter: brightness(calc(1 - var(--diff) * .2));
-    box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .95), 0 0 0 1px rgba(255, 255, 255, .1);
+    box-shadow: 0 40px 70px -30px rgba(44, 82, 145, .35), 0 0 0 1px rgba(22, 41, 74, .08);
     transition: transform .9s var(--ease), filter .9s var(--ease), box-shadow .4s;
   }
   .card :global(img) { width: 100%; height: auto; pointer-events: none; }
-  .card.front { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .95), 0 0 0 1px rgba(184, 212, 255, .35), 0 0 60px -20px var(--green-glow); }
+  .card.front { box-shadow: 0 40px 80px -30px rgba(44, 82, 145, .35), 0 0 0 1px rgba(79, 143, 234, .35), 0 0 60px -20px var(--green-glow); }
   .card.front:hover { transform: translateY(-8px) scale(1.01); }
   .dots { display: flex; gap: 10px; margin-top: 36px; }
-  .dot { width: 10px; height: 10px; padding: 0; border-radius: 99px; border: 1px solid rgba(184, 212, 255, .55); background: transparent; cursor: pointer; transition: width .6s var(--ease), background .3s; }
+  .dot { width: 10px; height: 10px; padding: 0; border-radius: 99px; border: 1px solid rgba(79, 143, 234, .55); background: transparent; cursor: pointer; transition: width .6s var(--ease), background .3s; }
   .dot[aria-pressed='true'] { width: 38px; background: var(--green); box-shadow: 0 0 14px var(--green-glow); }
 
   .details { display: grid; }

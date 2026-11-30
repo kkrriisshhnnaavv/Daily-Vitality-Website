@@ -7,7 +7,11 @@ export const SITE = {
   // TODO: replace with the real Instagram profile URL.
   instagram: 'https://instagram.com/',
   // TODO: replace with a real contact address.
-  email: 'hello@dailyvitality.com',
+  email: 'hello@getdailyvitality.com',
+  /** Google Search Console → "HTML tag" method: paste only the content="..." value. */
+  googleVerification: '',
+  /** Bing Webmaster Tools → "HTML Meta Tag" method: paste only the content="..." value. */
+  bingVerification: '',
 };
 
 /** Kit (ConvertKit) form that delivers the free guide. */

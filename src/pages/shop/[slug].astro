@@ -203,8 +203,8 @@ const faq = [
   .hero { position: relative; overflow: hidden; padding: 56px 0 110px; }
   .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
   .visual { position: relative; display: grid; place-items: center; min-height: 600px; perspective: 1800px; }
-  .halo { position: absolute; width: min(560px, 92%); aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(184, 212, 255, .35); animation: spin 60s linear infinite; }
-  .halo::before { content: ''; position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(184, 212, 255, .22), transparent 65%); }
+  .halo { position: absolute; width: min(560px, 92%); aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(79, 143, 234, .35); animation: spin 60s linear infinite; }
+  .halo::before { content: ''; position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(79, 143, 234, .22), transparent 65%); }
   @keyframes spin { to { transform: rotate(360deg); } }
   .books { position: relative; display: flex; align-items: center; justify-content: center; transform-style: preserve-3d; transition: transform .8s var(--ease); }
   .v-pair .books :global(.book) { --w: 250px; --h: 354px; --d: 24px; }
@@ -234,18 +234,18 @@ const faq = [
   .n { display: block; font: 700 15px var(--display); color: var(--green); margin-bottom: 18px; }
   .cell h4 { font-size: 21px; letter-spacing: -.02em; margin-bottom: 10px; }
   .cell p { font-size: 15px; margin: 0; }
-  .surprise-cell { max-width: 420px; border-color: rgba(184, 212, 255, .45); }
+  .surprise-cell { max-width: 420px; border-color: rgba(79, 143, 234, .45); }
   .surprise-cell .n { font-size: 30px; }
 
   .who-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
   .who { list-style: none; margin: 0; padding: 0; }
   .who li { display: flex; gap: 18px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); font: 600 clamp(19px, 2vw, 24px)/1.3 var(--display); color: var(--text); letter-spacing: -.01em; }
-  .chk { width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--green-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.6' fill='none' stroke='%23b8d4ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/26px no-repeat; border: 1px solid rgba(184, 212, 255, .35); }
+  .chk { width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--green-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.6' fill='none' stroke='%232c5291' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/26px no-repeat; border: 1px solid rgba(79, 143, 234, .35); }
 
   .up-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
   .up-grid:has(> :only-child) { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; }
   .up { display: grid; grid-template-columns: auto 1fr auto; gap: 26px; align-items: center; padding: 28px 30px; text-decoration: none; overflow: hidden; }
-  .up.best { border-radius: 24px; background: radial-gradient(100% 120% at 100% 0%, rgba(184, 212, 255, .18), transparent 60%), var(--surface); border: 1px solid rgba(184, 212, 255, .45); }
+  .up.best { border-radius: 24px; background: radial-gradient(100% 120% at 100% 0%, rgba(79, 143, 234, .18), transparent 60%), var(--surface); border: 1px solid rgba(79, 143, 234, .45); }
   .up-books { display: flex; perspective: 900px; }
   .up-books :global(.book) { --w: 64px; --h: 90px; --d: 7px; margin-left: -26px; }
   .up-books :global(.book:first-child) { margin-left: 0; }
@@ -266,8 +266,8 @@ const faq = [
     .up-grid { grid-template-columns: 1fr; }
     .bar {
       display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; align-items: center; justify-content: space-between; gap: 14px;
-      padding: 10px 10px 10px 20px; border-radius: 999px; background: rgba(51, 96, 163, .92); backdrop-filter: blur(14px); border: 1px solid var(--line-2);
-      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, .7); transform: translateY(140%); transition: transform .5s var(--ease);
+      padding: 10px 10px 10px 20px; border-radius: 999px; background: rgba(255, 255, 255, .92); backdrop-filter: blur(14px); border: 1px solid var(--line-2);
+      box-shadow: 0 20px 40px -10px rgba(44, 82, 145, .25); transform: translateY(140%); transition: transform .5s var(--ease);
     }
     .bar.show { transform: none; }
     .bar > div { display: grid; min-width: 0; }

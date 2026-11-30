@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /ig/
 Allow: /
 
-Sitemap: https://dailyvitality.com/sitemap-index.xml
+Sitemap: https://getdailyvitality.com/sitemap-index.xml

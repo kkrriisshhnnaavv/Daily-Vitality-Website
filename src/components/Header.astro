@@ -14,7 +14,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isFull = variant === 'full';
 ---
 <header class:list={['site-header', { solo: !isFull }]}>
-  <div class="wrap bar">
+  <div class="bar">
     <Logo link={isFull} />
     {isFull && (
       <>
@@ -39,25 +39,28 @@ const isFull = variant === 'full';
 
 <style>
   .site-header {
-    position: sticky; top: 0; z-index: 60; height: var(--header-h);
-    background: rgba(44, 82, 145, .8);
-    backdrop-filter: blur(16px) saturate(150%);
-    -webkit-backdrop-filter: blur(16px) saturate(150%);
-    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 60; height: var(--header-h); padding-top: 12px; pointer-events: none;
   }
-  .bar { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  /* floating frosted-glass bar */
+  .bar {
+    pointer-events: auto; width: min(1200px, calc(100% - 32px)); height: 64px; margin: 0 auto; padding: 0 12px 0 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .85); border-radius: 16px;
+    backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%);
+    box-shadow: 0 10px 30px -12px rgba(44, 82, 145, .28);
+  }
   .solo .bar { justify-content: center; }
   .nav { display: flex; align-items: center; gap: 36px; }
   .nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; }
-  .nav ul a { font: 500 15px/1 var(--sans); text-decoration: none; color: #e8eef9; transition: color .25s; }
+  .nav ul a { font: 500 15px/1 var(--sans); text-decoration: none; color: var(--mut-2); transition: color .25s; }
   .nav ul a:hover, .nav ul a[aria-current='page'] { color: var(--green); }
   .cta {
     display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; text-decoration: none;
-    font: 600 14px/1 var(--sans); color: var(--text); border: 1px solid var(--line-2); background: var(--surface);
-    transition: border-color .3s, box-shadow .3s;
+    font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--grad);
+    box-shadow: 0 10px 22px -10px rgba(44, 82, 145, .7); transition: transform .3s, box-shadow .3s;
   }
-  .cta:hover { border-color: rgba(255, 255, 255, .35); }
-  .toggle { display: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface); cursor: pointer; place-items: center; }
+  .cta:hover { transform: translateY(-1px); box-shadow: 0 14px 26px -10px rgba(44, 82, 145, .8); }
+  .toggle { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .6); cursor: pointer; place-items: center; }
   .bars { display: grid; gap: 6px; width: 18px; }
   .bars i { display: block; height: 1.5px; background: var(--text); transition: transform .3s var(--ease); }
   .toggle[aria-expanded='true'] .bars i:first-child { transform: translateY(3.75px) rotate(45deg); }
@@ -68,12 +71,12 @@ const isFull = variant === 'full';
     .nav {
       position: fixed; top: var(--header-h); left: 0; right: 0; height: calc(100dvh - var(--header-h));
       flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: 24px 24px 40px;
-      background: rgba(44, 82, 145, .97); backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, .97); backdrop-filter: blur(20px);
       visibility: hidden; opacity: 0; transition: opacity .35s, visibility 0s .35s;
     }
     .nav.open { visibility: visible; opacity: 1; transition: opacity .35s; }
     .nav ul { flex-direction: column; gap: 0; }
-    .nav ul a { display: block; padding: 22px 0; font: 700 34px/1 var(--display); letter-spacing: -.02em; text-transform: none; border-bottom: 1px solid var(--line); color: var(--text); }
+    .nav ul a { display: block; padding: 22px 0; font: 300 32px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; border-bottom: 1px solid var(--line); color: var(--text); }
     .nav .cta { margin-top: 28px; justify-content: center; padding: 18px; font-size: 16px; }
     .nav li { opacity: 0; transform: translateY(16px); transition: opacity .5s, transform .6s var(--ease); }
     .nav.open li { opacity: 1; transform: none; }

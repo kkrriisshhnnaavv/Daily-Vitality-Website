@@ -110,15 +110,21 @@ It appears on `/blog`, on the home page, and in `/rss.xml` after the next deploy
 ## Remaining TODOs
 
 **Before launch**
-- [ ] `src/data/ebooks.ts`: set `checkoutUrl` for the 4 guides, 2 pairs and the collection (all `'TODO'`).
+- [ ] `src/data/ebooks.ts`: set the Payhip `checkoutUrl` for the 2 pairs and the collection (guides aren't sold singly).
 - [ ] `src/data/ebooks.ts`: confirm or adjust prices.
 - [ ] Decide the **surprise bonus ebook** and set up the collection product so it includes it.
 - [ ] Update the covers inside your actual PDF files to the new navy and blue design.
 - [ ] `src/config.ts`: real Instagram URL and contact email.
-- [ ] `astro.config.mjs` + `public/robots.txt`: real domain.
+- [x] Domain `getdailyvitality.com` connected (GoDaddy DNS → Netlify, HTTPS).
 - [ ] Point the Instagram bot at `/ig/free-guide`.
 - [ ] Check the Kit automation sends the PDF, and the welcome email's "See the bundle" button links to `/shop/complete-collection`.
 - [ ] The welcome email still uses the old navy/gold style. Restyle it in Kit to match.
+
+**Search & discovery**
+- [x] XML sitemap (`/sitemap-index.xml`), `robots.txt`, `/llms.txt`, Open Graph + Twitter tags, Organization/WebSite structured data.
+- [ ] Google Search Console: add `getdailyvitality.com` (HTML tag method), paste the code into `googleVerification` in `src/config.ts`, deploy, Verify, then submit `sitemap-index.xml`.
+- [ ] Bing Webmaster Tools: "Import from Google Search Console" (or HTML meta tag → `bingVerification`), then submit the sitemap.
+- [ ] Check share previews with the Facebook Sharing Debugger / LinkedIn Post Inspector after the first deploy.
 
 **Content**
 - [ ] `/about`: write the real brand story (4 `TODO` markers).

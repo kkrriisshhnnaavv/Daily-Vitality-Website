@@ -1,0 +1,47 @@
+---
+/** Frosted glass discs + glowing rods in the brand blues. Purely decorative; sits behind content. */
+---
+<div class="glass-bd" aria-hidden="true">
+  <span class="rod r3"></span>
+  <span class="disc d1"></span>
+  <span class="disc d4"></span>
+  <span class="disc d2"></span>
+  <span class="rod r1"></span><span class="rod r2"></span>
+  <span class="disc d3"></span>
+  <span class="veil"></span>
+</div>
+
+<style>
+  .glass-bd { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+    background: radial-gradient(90% 70% at 50% 40%, #fff 0%, #f4f8ff 55%, #e6effd 100%); }
+  .disc { position: absolute; border-radius: 50%;
+    background:
+      radial-gradient(55% 50% at 64% 60%, rgba(44, 82, 145, .75), rgba(79, 143, 234, .45) 55%, transparent 78%),
+      linear-gradient(140deg, rgba(184, 212, 255, .75), rgba(143, 186, 255, .45) 55%, rgba(79, 143, 234, .55));
+    border: 1px solid rgba(255, 255, 255, .6);
+    box-shadow: inset 6px 8px 22px rgba(255, 255, 255, .4), inset -18px -24px 60px rgba(44, 82, 145, .35), 0 40px 80px -30px rgba(44, 82, 145, .35);
+    animation: drift 14s ease-in-out infinite; }
+  /* the disc's thickness: an offset rim behind it */
+  .disc::after { content: ''; position: absolute; inset: 0; border-radius: 50%; translate: 26px 20px; z-index: -1;
+    background: linear-gradient(140deg, rgba(143, 186, 255, .8), rgba(79, 143, 234, .7) 60%, rgba(44, 82, 145, .6)); border: 1px solid rgba(255, 255, 255, .5); }
+  .d1 { width: 46vw; height: 64vw; max-width: 720px; max-height: 1000px; left: -14vw; top: -10vw; rotate: -28deg; }
+  .d2 { width: 30vw; height: 42vw; max-width: 470px; max-height: 660px; left: 33vw; top: 12vh; rotate: -32deg; opacity: .9; animation-delay: -4s; }
+  .d3 { width: 28vw; height: 40vw; max-width: 440px; max-height: 620px; right: -9vw; top: 4vh; rotate: -36deg; opacity: .85; animation-delay: -8s; }
+  .d4 { width: 14vw; height: 20vw; max-width: 220px; max-height: 310px; left: -4vw; bottom: 6vh; rotate: -30deg; opacity: .8; animation-delay: -2s; }
+  .rod { position: absolute; width: 2px; height: 150%; top: -25%; border-radius: 2px;
+    background: linear-gradient(180deg, transparent, rgba(79, 143, 234, .8) 30%, rgba(44, 82, 145, .9) 50%, rgba(79, 143, 234, .8) 70%, transparent);
+    box-shadow: 0 0 10px rgba(79, 143, 234, .5); }
+  .r1 { left: 56%; rotate: -24deg; }
+  .r2 { left: 61%; rotate: -24deg; opacity: .45; width: 1px; }
+  .r3 { left: 24%; rotate: -34deg; opacity: .35; width: 1px; }
+  /* white haze behind the text so it always reads */
+  .veil { position: absolute; inset: 0; background: radial-gradient(50% 42% at 50% 52%, rgba(255, 255, 255, .8), rgba(255, 255, 255, .35) 60%, transparent 80%); }
+  @keyframes drift { 50% { translate: 0 -16px; } }
+
+  @media (max-width: 860px) {
+    .d1 { width: 90vw; height: 120vw; left: -40vw; }
+    .d2 { width: 60vw; height: 84vw; left: 40vw; top: 58%; }
+    .d3 { width: 55vw; height: 78vw; right: -30vw; top: 4vh; }
+    .d4 { display: none; }
+  }
+</style>
