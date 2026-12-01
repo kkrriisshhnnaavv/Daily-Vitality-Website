@@ -59,7 +59,8 @@ const { id, mode = 'inline', button = 'Send me the guide', label = 'Your email',
       const btn = form.querySelector<HTMLButtonElement>('button')!;
       btn.disabled = true;
       btn.firstChild!.textContent = 'Sending… ';
-      fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' })
+      // Accept: JSON makes Kit answer directly instead of redirecting to its bot-check page (which drops the sign-up)
+      fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors', headers: { Accept: 'application/json' } })
         .then(() => {
           try { sessionStorage.setItem(SIGNUP_FLAG, '1'); } catch { /* private mode */ }
           if (mode === 'redirect') {
