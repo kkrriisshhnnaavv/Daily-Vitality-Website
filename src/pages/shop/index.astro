@@ -1,4 +1,5 @@
 ---
+import ShadowBg from '../../components/ShadowBg.astro';
 import Base from '../../layouts/Base.astro';
 import ShopScene from '../../components/ShopScene.astro';
 import Book from '../../components/Book.astro';
@@ -78,7 +79,8 @@ const faq = [
   </section>
 
   <!-- ============ PAIRS ============ -->
-  <section class="sec surface" id="bundles">
+  <section class="sec surface shady" id="bundles">
+    <ShadowBg clip="leaves" opacity={0.3} />
     <div class="wrap">
       <div class="head-row">
         <div>

@@ -16,3 +16,9 @@ export function readingTime(body = ''): string {
 export function formatDate(d: Date): string {
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
+
+/** Line icon used for a post's tag on cards and article headers. */
+export function tagIcon(tag?: string): 'drop' | 'dumbbell' | 'pulse' | 'moon' | 'people' | 'leaf' {
+  const map = { 'Blood work': 'drop', Protein: 'dumbbell', Fitness: 'pulse', Sleep: 'moon', Connection: 'people' } as const;
+  return map[tag as keyof typeof map] ?? 'leaf';
+}

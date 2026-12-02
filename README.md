@@ -122,6 +122,9 @@ It appears on `/blog`, on the home page, and in `/rss.xml` after the next deploy
 - [ ] Check the Kit automation sends the PDF, and the welcome email's "See the bundle" button links to `/shop/complete-collection`.
 - [ ] The welcome email still uses the old navy/gold style. Restyle it in Kit to match.
 
+**Background video**
+- Clips in `public/video/` are from Pexels (free for commercial use, no attribution required): water light 3963420 (home hero), leaf shadows 7815411 and palm shadow 5732088 (soft section backgrounds via `ShadowBg.astro`: home “why”, home offers, shop pairs, guide/pair “who it's for”).
+
 **Search & discovery**
 - [x] XML sitemap (`/sitemap-index.xml`), `robots.txt`, `/llms.txt`, Open Graph + Twitter tags, Organization/WebSite structured data.
 - [ ] Google Search Console: add `getdailyvitality.com` (HTML tag method), paste the code into `googleVerification` in `src/config.ts`, deploy, Verify, then submit `sitemap-index.xml`.

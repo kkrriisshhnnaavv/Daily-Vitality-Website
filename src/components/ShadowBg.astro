@@ -1,0 +1,24 @@
+---
+/**
+ * Soft light-and-shadow video behind a section: desaturated to blue-grey, very low opacity and faded at
+ * the edges, so it reads as daylight through a window rather than footage.
+ * Put it as the first child of a section with class="shady".
+ */
+import BgVideo from './BgVideo.astro';
+interface Props { clip: 'leaves' | 'palm'; opacity?: number }
+const { clip, opacity = 0.2 } = Astro.props;
+---
+<div class="shadow-bg" aria-hidden="true">
+  <BgVideo src={`/video/${clip}.mp4`} tint="grayscale(1) sepia(.35) hue-rotate(180deg) saturate(1.6) brightness(1.12)" opacity={opacity} />
+</div>
+
+<style>
+  /* fades out on all four edges, so it never meets the next section on a hard line */
+  .shadow-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    mask-composite: intersect; }
+  :global(.shady) { position: relative; overflow: hidden; }
+  :global(.shady > :not(.shadow-bg)) { position: relative; z-index: 1; }
+</style>

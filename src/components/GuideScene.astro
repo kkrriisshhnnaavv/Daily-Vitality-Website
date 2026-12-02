@@ -1,7 +1,8 @@
 ---
 /**
- * Free-guide showcase: the real cover as a 3D book that tilts toward the pointer (with a light sheen),
- * and two real pages from inside the guide fanned behind it. Pages spread on hover.
+ * Free-guide product shot: the real cover as a 3D book (tilts toward the pointer, light sheen),
+ * with two real pages from inside tucked behind it like inserts, each labelled by a small chip.
+ * No box, no photo background: a soft halo, a thin orbit ring and a floor shadow.
  */
 import { Image } from 'astro:assets';
 import Book from './Book.astro';
@@ -10,79 +11,86 @@ import silentDecade from '../assets/inside/silent-decade.png';
 import normalVsTarget from '../assets/inside/normal-vs-target.png';
 ---
 <div class="gs" data-tilt>
-  <div class="aurora" aria-hidden="true"></div>
-  <figure class="page p1">
-    <Image src={silentDecade} alt="Diagram from the guide: the silent decade, when early markers change years before a diagnosis" width={520} />
-    <figcaption><span class="dot"></span>Inside: the silent decade</figcaption>
-  </figure>
-  <figure class="page p2">
-    <Image src={normalVsTarget} alt="Chart from the guide: lab report 'normal' ranges compared with preventive targets" width={520} />
-    <figcaption><span class="dot"></span>Inside: “normal” vs target</figcaption>
-  </figure>
-  <div class="hold" data-tilt-target>
-    <Book book={freeGuide} size="md" eager />
-    <span class="sheen" aria-hidden="true"></span>
+  <div class="scene">
+    <span class="halo" aria-hidden="true"></span>
+    <span class="orbit" aria-hidden="true"></span>
+
+    <figure class="page p1">
+      <Image src={silentDecade} alt="Diagram from the guide: the silent decade, when early markers change years before a diagnosis" width={480} />
+    </figure>
+    <figure class="page p2">
+      <Image src={normalVsTarget} alt="Chart from the guide: lab report 'normal' ranges compared with preventive targets" width={480} />
+    </figure>
+
+    <div class="hold" data-tilt-target>
+      <Book book={freeGuide} size="md" eager />
+      <span class="sheen" aria-hidden="true"></span>
+      <span class="sticker" aria-hidden="true"><b>Free</b><small>PDF</small></span>
+    </div>
+    <span class="floor" aria-hidden="true"></span>
+
+    <span class="chip c1"><span class="dot"></span>Inside: the silent decade</span>
+    <span class="chip c2"><span class="dot"></span>Inside: “normal” vs target</span>
   </div>
-  <span class="badge-free">Free · PDF</span>
 </div>
 
 <style>
-  .gs { position: relative; height: 560px; border-radius: 32px; overflow: hidden; isolation: isolate; perspective: 1400px;
-    border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 30px 70px -40px rgba(44, 82, 145, .45); }
-  .aurora { position: absolute; inset: -20%; z-index: -1;
-    background:
-      radial-gradient(40% 50% at 20% 30%, rgba(143, 186, 255, .75), transparent 70%),
-      radial-gradient(45% 55% at 80% 75%, rgba(79, 143, 234, .5), transparent 70%),
-      radial-gradient(35% 45% at 70% 15%, rgba(184, 212, 255, .9), transparent 70%),
-      linear-gradient(120deg, #eaf2ff, #d3e3fc 45%, #f4f8ff);
-    filter: blur(18px); animation: aurora 18s ease-in-out infinite alternate; }
-  @keyframes aurora { 50% { transform: translate(-4%, 3%) rotate(6deg) scale(1.08); } 100% { transform: translate(3%, -3%) rotate(-4deg); } }
+  .gs { position: relative; height: 100%; min-height: 560px; perspective: 1600px; }
+  /* fixed-size composition, scaled down on small screens so the layout never shifts */
+  .scene { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 600px; height: 540px; }
 
-  /* real pages from inside the guide, fanned behind the cover */
-  .page { position: absolute; z-index: 1; top: 50%; left: 50%; width: 270px; margin: 0; padding: 10px 10px 12px; border-radius: 14px;
-    background: #fff; box-shadow: 0 24px 50px -24px rgba(22, 41, 74, .45), 0 0 0 1px rgba(22, 41, 74, .06);
-    transition: transform .8s cubic-bezier(.22, 1, .36, 1); animation: float 8s ease-in-out infinite; }
-  .page :global(img) { width: 100%; height: auto; border-radius: 6px; }
-  figcaption { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
-  .page .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-2); }
-  .p1 { transform: translate(-96%, -88%) rotate(-7deg); }
-  .p2 { transform: translate(-4%, 8%) rotate(6deg); animation-delay: -4s; }
-  .gs:hover .p1 { transform: translate(-104%, -96%) rotate(-9deg); }
-  .gs:hover .p2 { transform: translate(4%, 14%) rotate(8deg); }
-  @keyframes float { 50% { translate: 0 -10px; } }
+  .halo { position: absolute; left: 50%; top: 48%; width: 520px; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+    background: radial-gradient(circle, #e3edff 0%, rgba(227, 237, 255, .7) 38%, rgba(244, 248, 255, 0) 70%); }
+  .orbit { position: absolute; left: 50%; top: 48%; width: 430px; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+    border: 1px dashed rgba(44, 82, 145, .22); animation: spin 80s linear infinite; }
+  .orbit::after { content: ''; position: absolute; top: 14%; right: 9%; width: 9px; height: 9px; border-radius: 50%; background: var(--green-2); box-shadow: 0 0 0 5px var(--green-soft); }
+  @keyframes spin { to { rotate: 360deg; } }
 
-  .hold { position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; transform-style: preserve-3d;
-    transform: rotateY(var(--ry, -16deg)) rotateX(var(--rx, 4deg)); transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
-  .hold :global(.book) { --ry: 0deg; --rx: 0deg; }
-  .hold::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: -34px; height: 30px; border-radius: 50%; background: radial-gradient(ellipse, rgba(22, 41, 74, .35), transparent 70%); filter: blur(8px); transform: translateZ(-40px); }
-  /* light sheen that follows the pointer across the cover */
-  .sheen { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: 2px 4px 4px 2px; transform: translateZ(12px);
-    background: radial-gradient(circle at var(--sx, 30%) var(--sy, 20%), rgba(255, 255, 255, .28), transparent 45%); mix-blend-mode: screen; }
+  /* inside pages: tucked behind the cover, a little more of each shows on hover */
+  .page { position: absolute; z-index: 1; width: 240px; margin: 0; padding: 8px; border-radius: 12px; background: #fff;
+    box-shadow: 0 18px 40px -20px rgba(22, 41, 74, .4), 0 0 0 1px rgba(22, 41, 74, .06);
+    transition: transform .9s cubic-bezier(.22, 1, .36, 1); }
+  .page :global(img) { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .p1 { left: 50%; top: 50%; transform: translate(-128%, -112%) rotate(-9deg); }
+  .p2 { left: 50%; top: 50%; transform: translate(28%, 18%) rotate(7deg); }
+  .gs:hover .p1 { transform: translate(-138%, -120%) rotate(-12deg); }
+  .gs:hover .p2 { transform: translate(38%, 24%) rotate(10deg); }
 
-  .badge-free { position: absolute; z-index: 3; right: 22px; top: 22px; padding: 8px 14px; border-radius: 999px; font: 700 11px var(--sans); letter-spacing: .14em; text-transform: uppercase;
-    color: #fff; background: var(--grad); box-shadow: 0 10px 20px -10px rgba(44, 82, 145, .7); }
+  .hold { position: absolute; z-index: 2; left: 50%; top: 48%; translate: -50% -50%; transform-style: preserve-3d;
+    transform: rotateY(var(--ry, -14deg)) rotateX(var(--rx, 3deg)); transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+  .hold :global(.book) { --ry: 0deg; --rx: 0deg; --w: 250px; --h: 354px; --d: 22px; }
+  .sheen { position: absolute; inset: 0; z-index: 3; pointer-events: none; transform: translateZ(12px); border-radius: 2px 4px 4px 2px;
+    background: radial-gradient(circle at var(--sx, 30%) var(--sy, 20%), rgba(255, 255, 255, .26), transparent 45%); mix-blend-mode: screen; }
+  .sticker { position: absolute; z-index: 4; right: -26px; top: -22px; width: 74px; height: 74px; border-radius: 50%; display: grid; place-content: center; text-align: center;
+    transform: translateZ(30px) rotate(12deg); color: #fff; background: var(--grad); box-shadow: 0 12px 24px -10px rgba(44, 82, 145, .7), inset 0 1px 0 rgba(255, 255, 255, .3); }
+  .sticker b { font: 400 20px/1 var(--display); letter-spacing: .02em; }
+  .sticker small { font: 700 9.5px var(--sans); letter-spacing: .18em; margin-top: 3px; }
+  .floor { position: absolute; z-index: 0; left: 50%; top: 86%; width: 300px; height: 34px; translate: -50% 0; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(22, 41, 74, .28), transparent 70%); filter: blur(6px); }
 
-  @media (max-width: 900px) {
-    .gs { height: 460px; }
-    .page { width: 165px; padding: 6px 6px 8px; }
-    .p1 { transform: translate(-86%, -104%) rotate(-6deg); }
-    .p2 { transform: translate(-14%, 22%) rotate(5deg); }
-    figcaption { font-size: 9.5px; }
-    .hold :global(.book) { --w: 190px; --h: 269px; --d: 18px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .aurora, .page { animation: none; } .page, .hold { transition: none; } }
+  .chip { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+    font: 600 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--green);
+    background: rgba(255, 255, 255, .9); border: 1px solid rgba(44, 82, 145, .14); box-shadow: 0 10px 24px -14px rgba(22, 41, 74, .4); backdrop-filter: blur(8px); }
+  .chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-2); }
+  .c1 { left: 2%; top: 4%; }
+  .c2 { right: 0; bottom: 6%; }
+
+  @media (max-width: 1100px) { .scene { scale: .86; } }
+  @media (max-width: 900px) { .gs { min-height: 470px; } .scene { scale: .78; } }
+  @media (max-width: 520px) { .gs { min-height: 340px; } .scene { scale: .54; } }
+  @media (prefers-reduced-motion: reduce) { .orbit { animation: none; } .page, .hold { transition: none; } }
 </style>
 
 <script>
-  // tilt the cover toward the pointer (fine pointers only, and not for reduced motion)
+  // tilt the cover toward the pointer (fine pointers only, not for reduced motion)
   const root = document.querySelector<HTMLElement>('[data-tilt]');
   const target = root?.querySelector<HTMLElement>('[data-tilt-target]');
   if (root && target && matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     root.addEventListener('pointermove', (e) => {
       const r = root.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      target.style.setProperty('--ry', `${(-16 + x * 30).toFixed(1)}deg`);
-      target.style.setProperty('--rx', `${(4 - y * 16).toFixed(1)}deg`);
+      target.style.setProperty('--ry', `${(-14 + x * 26).toFixed(1)}deg`);
+      target.style.setProperty('--rx', `${(3 - y * 14).toFixed(1)}deg`);
       target.style.setProperty('--sx', `${(50 + x * 90).toFixed(0)}%`);
       target.style.setProperty('--sy', `${(40 + y * 90).toFixed(0)}%`);
     });

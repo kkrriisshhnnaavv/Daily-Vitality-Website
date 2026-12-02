@@ -73,7 +73,14 @@ const ogUrl = new URL(og.src, Astro.site);
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Josefin+Sans:wght@300;400;600&display=swap"
     />
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // arriving with #anchor from another page: re-align once fonts/images have settled the layout
+      addEventListener('load', () => {
+        const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (t) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => t.scrollIntoView({ behavior: 'instant' }));
+      });
+    </script>
     <slot name="head" />
   </head>
   <body class={`v-${variant}`}>

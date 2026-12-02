@@ -6,8 +6,10 @@ import Base from '../../layouts/Base.astro';
 import SignupForm from '../../components/SignupForm.astro';
 import Book from '../../components/Book.astro';
 import PostCard from '../../components/PostCard.astro';
+import GlassBackdrop from '../../components/GlassBackdrop.astro';
+import Icon from '../../components/Icon.astro';
 import { freeGuide } from '../../data/ebooks';
-import { getPosts, formatDate, readingTime, type Post } from '../../lib/posts';
+import { getPosts, formatDate, readingTime, tagIcon, type Post } from '../../lib/posts';
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
@@ -22,16 +24,24 @@ const { Content } = await render(post);
 <Base title={title} description={description} image={heroImage} type="article" noindex={draft}>
   <article>
     <header class="post-head">
-      <div class="wrap narrow rel">
-        <a class="back" href="/blog">← All articles</a>
-        <p class="meta">
-          {tag && <span class="tg">{tag}</span>}
-          <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-          <span aria-hidden="true">·</span> {readingTime(post.body)}
-          {updatedDate && <><span aria-hidden="true">·</span> Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></>}
-        </p>
-        <h1>{title}</h1>
-        <p class="lead">{description}</p>
+      <GlassBackdrop />
+      <div class="wrap head-grid rel">
+        <div class="head-copy">
+          <a class="back" href="/blog"><span aria-hidden="true">←</span> All articles</a>
+          <p class="meta">
+            {tag && <span class="tg">{tag}</span>}
+            <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+            <span class="sep" aria-hidden="true"></span>{readingTime(post.body)}
+            {updatedDate && <><span class="sep" aria-hidden="true"></span>Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></>}
+          </p>
+          <h1>{title}</h1>
+          <p class="lead">{description}</p>
+        </div>
+        <div class="art" aria-hidden="true">
+          <span class="ring r1"></span><span class="ring r2"></span>
+          <span class="disc"><Icon name={tagIcon(tag)} size={54} /></span>
+          <span class="art-lbl">{tag ?? 'Journal'} · {readingTime(post.body)}</span>
+        </div>
       </div>
     </header>
 
@@ -63,18 +73,36 @@ const { Content } = await render(post);
 </Base>
 
 <style>
-  .post-head { position: relative; overflow: hidden; padding: 80px 0 72px; border-bottom: 1px solid var(--line); }
-  .post-head h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1; }
-  .back { display: inline-block; color: var(--green); text-decoration: none; font-size: 14px; margin-bottom: 30px; }
-  .meta { font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 20px; }
-  .tg { color: var(--green); font-weight: 600; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; margin-right: 6px; }
+  /* header: glass backdrop under the floating nav, copy left, illustrated topic panel right */
+  .post-head { position: relative; overflow: hidden; margin-top: calc(-1 * var(--header-h)); padding: calc(var(--header-h) + 64px) 0 72px; }
+  .head-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 56px; align-items: center; }
+  .post-head h1 { font-size: clamp(34px, 4.2vw, 56px); font-weight: 400; line-height: 1.12; letter-spacing: -.01em; text-transform: none; margin-bottom: 20px; text-wrap: balance; }
+  .post-head .lead { max-width: 620px; color: var(--mut-2); }
+  .back { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px; margin-bottom: 28px; text-decoration: none;
+    font: 600 13px var(--sans); color: var(--green); background: rgba(255, 255, 255, .7); border: 1px solid var(--line-2); backdrop-filter: blur(8px); transition: background .2s, border-color .2s; }
+  .back:hover { background: #fff; border-color: rgba(44, 82, 145, .4); }
+  .meta { font-size: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; color: var(--mut); }
+  .tg { color: #fff; background: var(--grad); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 10.5px; padding: 6px 10px; border-radius: 999px; }
+  .sep { width: 4px; height: 4px; border-radius: 50%; background: var(--line-2); }
+  .art { position: relative; aspect-ratio: 1; max-width: 340px; width: 100%; justify-self: end; display: grid; place-items: center; border-radius: 32px; overflow: hidden;
+    background: radial-gradient(45% 55% at 25% 20%, rgba(143, 186, 255, .85), transparent 70%), radial-gradient(50% 60% at 85% 85%, rgba(79, 143, 234, .6), transparent 70%), linear-gradient(130deg, #eaf2ff, #cfe0fb);
+    border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 30px 60px -34px rgba(44, 82, 145, .55); }
+  .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .7); }
+  .r1 { width: 74%; aspect-ratio: 1; } .r2 { width: 50%; aspect-ratio: 1; border-style: dashed; border-color: rgba(44, 82, 145, .25); animation: spin 50s linear infinite; }
+  @keyframes spin { to { rotate: 360deg; } }
+  .art .disc { position: relative; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; color: var(--green);
+    background: rgba(255, 255, 255, .75); border: 1px solid #fff; backdrop-filter: blur(10px); box-shadow: 0 20px 40px -18px rgba(44, 82, 145, .6); }
+  .art-lbl { position: absolute; bottom: 22px; font: 700 11px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--green); }
+  @media (max-width: 860px) { .head-grid { grid-template-columns: 1fr; } .art { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .r2 { animation: none; } }
   .hero-img { margin-top: 40px; }
   .hero-img :global(img) { width: 100%; border-radius: 24px; }
 
-  .body-wrap { max-width: calc(68ch + 48px); padding-top: 64px; padding-bottom: 110px; }
+  .body-wrap { max-width: calc(68ch + 48px); padding-top: 56px; padding-bottom: 110px; }
   .prose { font-size: 18px; line-height: 1.8; color: var(--mut-2); }
   .prose :global(p) { margin: 0 0 22px; }
-  .prose :global(h2) { font-size: clamp(28px, 3.4vw, 38px); margin: 60px 0 18px; line-height: 1.05; }
+  .prose > :global(p:first-child) { font-size: 20px; line-height: 1.7; color: var(--text); }
+  .prose :global(h2) { font-size: clamp(26px, 3vw, 34px); margin: 56px 0 16px; line-height: 1.15; letter-spacing: 0; padding-top: 22px; border-top: 1px solid var(--line); }
   .prose :global(h3) { font-size: 24px; margin: 40px 0 14px; }
   .prose :global(a) { color: var(--green); text-underline-offset: 3px; }
   .prose :global(strong) { color: var(--text); }
@@ -87,10 +115,11 @@ const { Content } = await render(post);
   .prose :global(th), .prose :global(td) { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); }
   .prose :global(th) { color: var(--text); font-family: var(--display); background: var(--surface); }
   .prose :global(em) { color: var(--mut); }
+  .prose :global(p:last-child em) { display: block; font-size: 14px; line-height: 1.6; padding: 16px 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-style: normal; }
   .prose :global(hr) { border: 0; height: 1px; background: var(--line); margin: 48px 0; }
 
   .signup { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; margin-top: 64px; padding: 40px; border-color: rgba(79, 143, 234, .4); background: radial-gradient(100% 100% at 100% 0%, rgba(79, 143, 234, .14), transparent 60%), var(--surface); }
-  .signup h2 { font-size: 30px; }
+  .signup h2 { font-size: 28px; line-height: 1.15; }
   .sb { perspective: 1200px; }
   .more-h { margin-bottom: 40px; }
   .posts { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }

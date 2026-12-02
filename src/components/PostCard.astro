@@ -1,13 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import type { Post } from '../lib/posts';
-import { formatDate, readingTime } from '../lib/posts';
+import { formatDate, readingTime, tagIcon } from '../lib/posts';
 import Icon from './Icon.astro';
 
 interface Props { post: Post; i?: number }
 const { post, i = 0 } = Astro.props;
 const { title, description, pubDate, heroImage, draft, tag } = post.data;
-const icons: Record<string, 'drop' | 'dumbbell' | 'pulse' | 'moon' | 'people' | 'leaf'> = { 'Blood work': 'drop', Protein: 'dumbbell', Fitness: 'pulse', Sleep: 'moon', Connection: 'people' };
 ---
 <article class="post rv" style={`--i:${i}`}>
   <a href={`/blog/${post.id}`}>
@@ -15,7 +14,7 @@ const icons: Record<string, 'drop' | 'dumbbell' | 'pulse' | 'moon' | 'people' | 
       {heroImage ? (
         <Image src={heroImage} alt="" width={720} class="img" />
       ) : (
-        <div class="img ph" aria-hidden="true"><span class="disc"><Icon name={icons[tag ?? ''] ?? 'leaf'} size={34} /></span><span class="lbl">{tag ?? 'Journal'}</span></div>
+        <div class="img ph" aria-hidden="true"><span class="disc"><Icon name={tagIcon(tag)} size={34} /></span><span class="lbl">{tag ?? 'Journal'}</span></div>
       )}
     </div>
     <div class="body">
