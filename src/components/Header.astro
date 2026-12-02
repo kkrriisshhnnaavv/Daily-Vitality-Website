@@ -1,16 +1,23 @@
 ---
+/**
+ * Floating smoked-glass nav: icon + label tabs, with a raised glass "lens" that sits on the
+ * current page and glides to whichever tab is hovered or focused.
+ */
 import Logo from './Logo.astro';
+import Icon from './Icon.astro';
 
 interface Props { variant?: 'full' | 'funnel' }
 const { variant = 'full' } = Astro.props;
 
 const nav = [
-  { href: '/shop', label: 'Shop' },
-  { href: '/shop#bundles', label: 'Bundles' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/about', label: 'About' },
-];
+  { href: '/', label: 'Home', icon: 'home' },
+  { href: '/shop', label: 'Shop', icon: 'bag' },
+  { href: '/shop#bundles', label: 'Bundles', icon: 'layers' },
+  { href: '/blog', label: 'Blog', icon: 'book' },
+  { href: '/about', label: 'About', icon: 'info' },
+] as const;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = (href: string) => href === path || (href === '/blog' && path.startsWith('/blog/'));
 const isFull = variant === 'full';
 ---
 <header class:list={['site-header', { solo: !isFull }]}>
@@ -19,14 +26,17 @@ const isFull = variant === 'full';
     {isFull && (
       <>
         <nav id="site-nav" class="nav" aria-label="Main">
-          <ul>
+          <ul data-tabs>
+            <span class="lens" aria-hidden="true"></span>
             {nav.map((n) => (
               <li>
-                <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>
+                <a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>
+                  <Icon name={n.icon} size={17} /><span>{n.label}</span>
+                </a>
               </li>
             ))}
           </ul>
-          <a class="cta" href="/#free-guide">Free guide</a>
+          <a class="cta" href="/#free-guide"><span class="ping" aria-hidden="true"></span>Free guide</a>
         </nav>
         <button class="toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="sr-only">Menu</span>
@@ -38,52 +48,66 @@ const isFull = variant === 'full';
 </header>
 
 <style>
-  .site-header {
-    position: sticky; top: 0; z-index: 60; height: var(--header-h); padding-top: 12px; pointer-events: none;
-  }
-  /* floating frosted-glass bar */
+  .site-header { position: sticky; top: 0; z-index: 60; height: var(--header-h); padding-top: 12px; pointer-events: none; }
+  /* smoked navy glass, with a light rim on top like real glass */
   .bar {
-    pointer-events: auto; width: min(1200px, calc(100% - 32px)); height: 64px; margin: 0 auto; padding: 0 12px 0 16px;
-    display: flex; align-items: center; justify-content: space-between; gap: 24px;
-    background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .85); border-radius: 16px;
-    backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%);
-    box-shadow: 0 10px 30px -12px rgba(44, 82, 145, .28);
+    pointer-events: auto; width: min(1180px, calc(100% - 32px)); height: 64px; margin: 0 auto; padding: 0 10px 0 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px; border-radius: 999px;
+    background: linear-gradient(180deg, rgba(36, 58, 98, .82), rgba(16, 30, 56, .86));
+    border: 1px solid rgba(255, 255, 255, .14);
+    backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(0, 0, 0, .25), 0 16px 40px -16px rgba(16, 30, 56, .55);
   }
-  .solo .bar { justify-content: center; }
-  .nav { display: flex; align-items: center; gap: 36px; }
-  .nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; }
-  .nav ul a { font: 500 15px/1 var(--sans); text-decoration: none; color: var(--mut-2); transition: color .25s; }
-  .nav ul a:hover, .nav ul a[aria-current='page'] { color: var(--green); }
-  .cta {
-    display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; text-decoration: none;
-    font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--grad);
-    box-shadow: 0 10px 22px -10px rgba(44, 82, 145, .7); transition: transform .3s, box-shadow .3s;
-  }
-  .cta:hover { transform: translateY(-1px); box-shadow: 0 14px 26px -10px rgba(44, 82, 145, .8); }
-  .toggle { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .6); cursor: pointer; place-items: center; }
+  .solo .bar { justify-content: center; width: auto; max-width: max-content; padding: 0 24px; }
+  .bar :global(.logo) { color: #fff; }
+  .bar :global(.logo .em) { background: #fff; }
+  .nav { display: flex; align-items: center; gap: 14px; }
+
+  ul { position: relative; display: flex; gap: 2px; list-style: none; margin: 0; padding: 4px; }
+  ul a { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px;
+    font: 500 14.5px/1 var(--sans); color: rgba(226, 234, 248, .78); text-decoration: none; transition: color .3s; }
+  ul a :global(svg) { opacity: .85; }
+  ul a:hover, ul a:focus-visible, ul a[aria-current='page'] { color: #fff; }
+  /* the glass lens: raised pill with a bright gradient rim */
+  .lens { position: absolute; z-index: 0; top: 4px; left: 0; height: 44px; width: 0; border-radius: 999px; opacity: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .06));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 0 0 1px rgba(255, 255, 255, .18), 0 6px 16px -6px rgba(0, 0, 0, .5);
+    transition: transform .5s cubic-bezier(.34, 1.4, .64, 1), width .5s cubic-bezier(.34, 1.4, .64, 1), opacity .3s; }
+  .lens::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+    background: linear-gradient(120deg, rgba(255, 255, 255, .9), rgba(184, 212, 255, .2) 40%, rgba(255, 255, 255, .05) 60%, rgba(184, 212, 255, .7));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  /* without JS, the current tab still gets a plain glass pill */
+  ul:not(.live) a[aria-current='page'] { background: rgba(255, 255, 255, .12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
+
+  .cta { position: relative; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px; border-radius: 999px; text-decoration: none;
+    font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #16294a;
+    background: linear-gradient(180deg, #fff, #dbe7ff); box-shadow: inset 0 -1px 0 rgba(44, 82, 145, .25), 0 8px 20px -10px rgba(0, 0, 0, .5); transition: transform .3s, box-shadow .3s; }
+  .cta:hover { transform: translateY(-1px); box-shadow: inset 0 -1px 0 rgba(44, 82, 145, .25), 0 12px 24px -10px rgba(0, 0, 0, .55); }
+  .ping { width: 7px; height: 7px; border-radius: 50%; background: #4f8fea; box-shadow: 0 0 0 0 rgba(79, 143, 234, .6); animation: ping 2.4s infinite; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 7px rgba(79, 143, 234, 0); } 100% { box-shadow: 0 0 0 0 rgba(79, 143, 234, 0); } }
+
+  .toggle { display: none; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .08); cursor: pointer; place-items: center; }
   .bars { display: grid; gap: 6px; width: 18px; }
-  .bars i { display: block; height: 1.5px; background: var(--text); transition: transform .3s var(--ease); }
+  .bars i { display: block; height: 1.5px; background: #fff; transition: transform .3s var(--ease); }
   .toggle[aria-expanded='true'] .bars i:first-child { transform: translateY(3.75px) rotate(45deg); }
   .toggle[aria-expanded='true'] .bars i:last-child { transform: translateY(-3.75px) rotate(-45deg); }
 
-  @media (max-width: 880px) {
+  @media (max-width: 960px) {
     .toggle { display: grid; }
     .nav {
-      position: fixed; top: var(--header-h); left: 0; right: 0; height: calc(100dvh - var(--header-h));
-      flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: 24px 24px 40px;
-      background: rgba(255, 255, 255, .97); backdrop-filter: blur(20px);
-      visibility: hidden; opacity: 0; transition: opacity .35s, visibility 0s .35s;
+      position: fixed; top: calc(var(--header-h) + 4px); left: 16px; right: 16px; flex-direction: column; align-items: stretch; gap: 12px; padding: 14px;
+      border-radius: 28px; background: linear-gradient(180deg, rgba(36, 58, 98, .94), rgba(16, 30, 56, .96));
+      border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(22px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 30px 60px -20px rgba(16, 30, 56, .6);
+      visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .3s, transform .3s var(--ease), visibility 0s .3s;
     }
-    .nav.open { visibility: visible; opacity: 1; transition: opacity .35s; }
-    .nav ul { flex-direction: column; gap: 0; }
-    .nav ul a { display: block; padding: 22px 0; font: 300 32px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; border-bottom: 1px solid var(--line); color: var(--text); }
-    .nav .cta { margin-top: 28px; justify-content: center; padding: 18px; font-size: 16px; }
-    .nav li { opacity: 0; transform: translateY(16px); transition: opacity .5s, transform .6s var(--ease); }
-    .nav.open li { opacity: 1; transform: none; }
-    .nav.open li:nth-child(2) { transition-delay: .05s; }
-    .nav.open li:nth-child(3) { transition-delay: .1s; }
-    .nav.open li:nth-child(4) { transition-delay: .15s; }
+    .nav.open { visibility: visible; opacity: 1; transform: none; transition: opacity .3s, transform .3s var(--ease); }
+    ul { flex-direction: column; gap: 4px; }
+    ul a { height: 52px; font-size: 17px; padding: 0 18px; }
+    .lens { display: none; }
+    ul a[aria-current='page'] { background: rgba(255, 255, 255, .12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
+    .cta { justify-content: center; height: 52px; }
   }
+  @media (prefers-reduced-motion: reduce) { .lens { transition: none; } .ping { animation: none; } }
 </style>
 
 <script>
@@ -93,10 +117,31 @@ const isFull = variant === 'full';
     const set = (open: boolean) => {
       btn.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('open', open);
-      document.documentElement.style.overflow = open ? 'hidden' : '';
     };
     btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
     nav.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+  }
+
+  // glass lens: rests on the current tab, glides to the hovered/focused one
+  const tabs = document.querySelector<HTMLElement>('[data-tabs]');
+  const lens = tabs?.querySelector<HTMLElement>('.lens');
+  if (tabs && lens) {
+    const links = [...tabs.querySelectorAll<HTMLAnchorElement>('a')];
+    const home = links.find((a) => a.getAttribute('aria-current') === 'page');
+    const moveTo = (a?: HTMLElement) => {
+      if (!a) { lens.style.opacity = '0'; return; }
+      lens.style.width = `${a.offsetWidth}px`;
+      lens.style.transform = `translateX(${a.offsetLeft}px)`;
+      lens.style.opacity = '1';
+    };
+    tabs.classList.add('live');
+    links.forEach((a) => { a.addEventListener('mouseenter', () => moveTo(a)); a.addEventListener('focus', () => moveTo(a)); });
+    tabs.addEventListener('mouseleave', () => moveTo(home));
+    tabs.addEventListener('focusout', () => moveTo(home));
+    // place it without the slide on first paint
+    lens.style.transition = 'none'; moveTo(home); lens.offsetWidth; lens.style.transition = '';
+    addEventListener('resize', () => moveTo(home));
+    document.fonts?.ready.then(() => moveTo(home));
   }
 </script>

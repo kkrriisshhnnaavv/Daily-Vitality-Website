@@ -1,0 +1,171 @@
+---
+/**
+ * "Not sure which bundle?" — three quick questions score the four guides; the pair whose two guides
+ * score highest is recommended, with the Complete Collection as the upgrade. Result panels are
+ * rendered here; the script only picks which one to show.
+ */
+import Book from './Book.astro';
+import BuyButton from './BuyButton.astro';
+import Price from './Price.astro';
+import Icon from './Icon.astro';
+import { pairs, booksOf, collection, formatPrice } from '../data/ebooks';
+
+const M = 'early-metabolic-damage', F = 'fasting-guide', P = 'protein-playbook', S = 'supplement-framework';
+const questions = [
+  {
+    q: 'What would you most like to improve?',
+    o: [
+      { t: 'Energy dips and blood sugar', icon: 'pulse', w: { [M]: 3 } },
+      { t: 'Trying fasting safely', icon: 'clock', w: { [F]: 3 } },
+      { t: 'Strength and muscle as I age', icon: 'dumbbell', w: { [P]: 3 } },
+      { t: 'Knowing which supplements are worth it', icon: 'shield', w: { [S]: 3 } },
+    ],
+  },
+  {
+    q: 'Which sounds most like you?',
+    o: [
+      { t: 'A check-up said “borderline”, or diabetes runs in my family', icon: 'drop', w: { [M]: 2, [F]: 1 } },
+      { t: 'I already skip meals, or fast for religious reasons', icon: 'clock', w: { [F]: 2, [P]: 1 } },
+      { t: 'I train, or I want to stay strong and independent', icon: 'dumbbell', w: { [P]: 2, [M]: 1 } },
+      { t: 'I have bottles in the cupboard I’m not sure about', icon: 'shield', w: { [S]: 2, [P]: 1 } },
+    ],
+  },
+  {
+    q: 'How do you eat right now?',
+    o: [
+      { t: 'Busy: lots of eating out, travel or late dinners', icon: 'pulse', w: { [M]: 2, [F]: 1 } },
+      { t: 'Mostly vegetarian or plant-based', icon: 'leaf', w: { [P]: 2, [S]: 1 } },
+      { t: 'I like a set eating window', icon: 'clock', w: { [F]: 2, [M]: 1 } },
+      { t: 'Food first, supplements only if needed', icon: 'leaf', w: { [S]: 2, [P]: 1 } },
+    ],
+  },
+] as const;
+const extra = collection.price !== null && pairs[0].price !== null ? collection.price - pairs[0].price : null;
+---
+<section class="finder card" data-finder aria-labelledby="finder-h" id="bundle-finder">
+  <div class="intro">
+    <p class="eyebrow"><span class="dot"></span>Bundle finder</p>
+    <h2 id="finder-h">Not sure which pair to pick?</h2>
+    <p class="lead">Three quick questions. We’ll point you to the pair that fits.</p>
+    <div class="bar" aria-hidden="true"><span data-progress></span></div>
+  </div>
+
+  <div class="stage">
+    {questions.map((q, i) => (
+      <fieldset class="step" data-step={i} hidden={i > 0}>
+        <legend><small>Question {i + 1} of {questions.length}</small>{q.q}</legend>
+        <div class="opts">
+          {q.o.map((o) => (
+            <button type="button" class="opt" data-w={JSON.stringify(o.w)}>
+              <span class="ico"><Icon name={o.icon} size={20} /></span><span>{o.t}</span>
+            </button>
+          ))}
+        </div>
+        {i > 0 && <button type="button" class="back" data-back>← Back</button>}
+      </fieldset>
+    ))}
+
+    {pairs.map((p) => (
+      <div class="result" data-result={p.books.join('|')} hidden aria-live="polite">
+        <p class="k">Your match</p>
+        <div class="res-grid">
+          <div class="res-books" aria-hidden="true">{booksOf(p).map((b) => <Book book={b} size="sm" />)}</div>
+          <div>
+            <h3>{p.title}</h3>
+            <p class="tag">{p.tagline}</p>
+            <p>{p.intro}</p>
+            <div class="res-buy">
+              <Price price={p.price} />
+              <BuyButton item={p} label="Get this pair" />
+              <a class="link-arrow" href={`/shop/${p.slug}`}>Details <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+        <a class="upsell" href={`/shop/${collection.slug}`}>
+          <span class="up-badge">Best value</span>
+          <span><b>Want everything?</b> Get all four guides plus a surprise bonus ebook in the Complete Collection{extra !== null && extra > 0 ? <> for just <b>{formatPrice(extra)} more</b></> : null}.</span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+        <button type="button" class="back" data-restart>↺ Start again</button>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .finder { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; padding: 48px; align-items: start; }
+  .intro h2 { font-size: clamp(28px, 3.2vw, 42px); }
+  .intro .lead { font-size: 17px; }
+  .bar { height: 4px; border-radius: 4px; background: var(--line); margin-top: 28px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--grad); transition: width .5s var(--ease); }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { font: 400 clamp(22px, 2.2vw, 28px)/1.2 var(--display); color: var(--text); margin-bottom: 20px; padding: 0; }
+  legend:focus, h3:focus { outline: none; }
+  legend small { display: block; font: 600 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--green-2); margin-bottom: 8px; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .opt { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 14px 16px; text-align: left; border-radius: 16px; cursor: pointer;
+    background: rgba(255, 255, 255, .8); border: 1px solid var(--line-2); color: var(--text); font: 500 15px/1.35 var(--sans); transition: border-color .2s, box-shadow .2s, transform .2s; }
+  .opt:hover { border-color: var(--green-2); box-shadow: 0 12px 26px -16px rgba(44, 82, 145, .5); transform: translateY(-1px); }
+  .opt .ico { flex: none; width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; color: var(--green); background: var(--green-soft); }
+  .back { margin-top: 18px; background: none; border: 0; color: var(--mut); font: 600 14px var(--sans); cursor: pointer; padding: 8px 0; }
+  .back:hover { color: var(--green); }
+  .step:not([hidden]), .result:not([hidden]) { animation: in .45s var(--ease); }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } }
+  .k { font: 600 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--green-2); margin-bottom: 14px; }
+  .res-grid { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; }
+  .res-books { display: flex; perspective: 900px; }
+  .res-books :global(.book + .book) { margin-left: -70px; translate: 0 14px; }
+  .result h3 { font-size: 26px; margin-bottom: 6px; }
+  .tag { color: var(--green); font-weight: 600; margin-bottom: 10px; }
+  .res-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 18px; }
+  .upsell { display: flex; align-items: center; gap: 14px; margin-top: 26px; padding: 16px 18px; border-radius: 16px; text-decoration: none; color: var(--mut-2);
+    background: linear-gradient(120deg, #eaf2ff, #fff); border: 1px solid rgba(79, 143, 234, .4); transition: box-shadow .2s; }
+  .upsell:hover { box-shadow: 0 14px 30px -18px rgba(44, 82, 145, .6); }
+  .upsell b { color: var(--text); }
+  .up-badge { flex: none; font: 700 10.5px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--grad); padding: 6px 10px; border-radius: 999px; }
+  .go { margin-left: auto; color: var(--green); font-size: 18px; }
+  @media (max-width: 900px) {
+    .finder { grid-template-columns: 1fr; gap: 24px; padding: 28px 20px; }
+    .opts { grid-template-columns: 1fr; }
+    .res-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .res-buy { justify-content: center; }
+    .upsell { flex-wrap: wrap; }
+  }
+  @media (prefers-reduced-motion: reduce) { .step, .result { animation: none !important; } }
+</style>
+
+<script>
+  /** Best pair = the one whose two guides score highest; ties go to the earlier pair. */
+  function pick(scores: Record<string, number>, keys: string[]) {
+    let best = keys[0], top = -1;
+    for (const k of keys) { const v = k.split('|').reduce((n, b) => n + (scores[b] ?? 0), 0); if (v > top) { top = v; best = k; } }
+    return best;
+  }
+  // self-check: a pure supplement + protein answer set must land on the pair holding both
+  console.assert(pick({ 'protein-playbook': 4, 'supplement-framework': 5 }, ['early-metabolic-damage|fasting-guide', 'protein-playbook|supplement-framework']) === 'protein-playbook|supplement-framework', 'bundle finder pick()');
+
+  document.querySelectorAll<HTMLElement>('[data-finder]').forEach((root) => {
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
+    const results = [...root.querySelectorAll<HTMLElement>('[data-result]')];
+    const bar = root.querySelector<HTMLElement>('[data-progress]')!;
+    const chosen: Record<string, number>[] = [];
+    const show = (el: HTMLElement) => {
+      [...steps, ...results].forEach((x) => (x.hidden = x !== el));
+      bar.style.width = `${(chosen.length / steps.length) * 100}%`;
+      // move focus to the new question/result title so keyboard and screen-reader users follow along
+      const title = el.querySelector<HTMLElement>('legend, h3')!;
+      title.tabIndex = -1; title.focus({ preventScroll: true });
+    };
+    steps.forEach((step, i) => {
+      step.querySelectorAll<HTMLButtonElement>('.opt').forEach((b) => b.addEventListener('click', () => {
+        chosen[i] = JSON.parse(b.dataset.w!); chosen.length = i + 1;
+        if (i + 1 < steps.length) return show(steps[i + 1]);
+        const scores: Record<string, number> = {};
+        chosen.forEach((w) => Object.entries(w).forEach(([k, v]) => (scores[k] = (scores[k] ?? 0) + v)));
+        show(results.find((r) => r.dataset.result === pick(scores, results.map((r) => r.dataset.result!)))!);
+      }));
+      step.querySelector('[data-back]')?.addEventListener('click', () => { chosen.length = i - 1; show(steps[i - 1]); });
+    });
+    root.querySelectorAll('[data-restart]').forEach((b) => b.addEventListener('click', () => { chosen.length = 0; show(steps[0]); }));
+  });
+</script>

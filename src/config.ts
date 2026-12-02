@@ -3,7 +3,7 @@ export const SITE = {
   name: 'Daily Vitality',
   tagline: 'Live longer. Live better.',
   description:
-    'Evidence-led health guides on blood work, metabolic health, fasting, protein and everyday eating. Instant PDF downloads.',
+    'Evidence-led health guides on blood work, metabolic health, fasting, protein and supplements. Instant PDF downloads.',
   // TODO: replace with the real Instagram profile URL.
   instagram: 'https://instagram.com/',
   // TODO: replace with a real contact address.

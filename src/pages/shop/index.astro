@@ -6,6 +6,7 @@ import BuyButton from '../../components/BuyButton.astro';
 import Price from '../../components/Price.astro';
 import SignupForm from '../../components/SignupForm.astro';
 import Accordion from '../../components/Accordion.astro';
+import BundleFinder from '../../components/BundleFinder.astro';
 import {
   paidEbooks, pairs, booksOf, savings, sumOf, collection, collectionSavings, freeGuide, surprise, formatPrice, pairOf,
 } from '../../data/ebooks';
@@ -18,15 +19,14 @@ const fromPrice = (items: { price: number | null }[]) => {
 };
 
 const compare: { f: string; v: [string, string] }[] = [
-  { f: 'Guides included', v: ['2', `${paidEbooks.length} + 2 bonuses`] },
-  { f: 'Free Blood Work Cheat Sheet', v: ['Sign up separately', 'Included'] },
+  { f: 'Guides included', v: ['2', `All ${paidEbooks.length} + a bonus`] },
   { f: 'Surprise bonus ebook', v: ['—', 'Included'] },
   { f: 'Instant PDF download', v: ['Yes', 'Yes'] },
 ];
 
 const faq = [
   { q: 'How do I receive my guides?', a: 'Instantly. After checkout you get a download link by email. The guides are PDFs you can read on any phone, tablet or computer, or print.' },
-  { q: 'What’s the surprise bonus ebook?', a: 'A bonus guide that is only available in the Complete Longevity Collection. It’s revealed when you buy, and it’s yours to keep alongside the other five.' },
+  { q: 'What’s the surprise bonus ebook?', a: 'A bonus guide that is only available in the Complete Longevity Collection. It’s revealed when you buy, and it’s yours to keep alongside the four guides.' },
   { q: 'What currency are the prices in?', a: 'US dollars (USD). If you pay in another currency, your bank converts it at checkout.' },
   { q: 'Can I upgrade to the collection later?', a: 'Yes. You can buy the collection at any time. If you’ve already bought a pair, email us and we’ll help.' },
   { q: 'Is this medical advice?', a: 'No. Our guides are educational. They don’t diagnose or treat any condition and never replace advice from a qualified healthcare professional.' },
@@ -34,7 +34,7 @@ const faq = [
 ---
 <Base
   title="Shop the guides"
-  description="Evidence-led health ebooks on blood work, metabolic health, fasting, protein and meals. Choose a curated pair or get the Complete Collection with two bonuses."
+  description="Evidence-led health ebooks on blood work, metabolic health, fasting, protein and supplements. Choose one of four curated pairs or get the Complete Collection with a surprise bonus."
 >
   <ShopScene />
 
@@ -50,7 +50,6 @@ const faq = [
             {paidEbooks.map((b) => (
               <li><span>{b.title}</span><span class="v">Included</span></li>
             ))}
-            <li class="bonus"><span><b>Bonus</b> {freeGuide.title}</span><span class="v">Free</span></li>
             <li class="bonus"><span><b>Bonus</b> Surprise ebook (collection only)</span><span class="v">Free</span></li>
           </ul>
           <div class="pay">
@@ -65,12 +64,17 @@ const faq = [
           </div>
         </div>
         <div class="col-shelf" aria-hidden="true">
-          {[...paidEbooks, freeGuide, surprise].map((b, i) => (
+          {[...paidEbooks, surprise].map((b, i) => (
             <Book book={b} size="sm" style={`--i:${i}`} />
           ))}
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- ============ BUNDLE FINDER ============ -->
+  <section class="sec tight">
+    <div class="wrap rv"><BundleFinder /></div>
   </section>
 
   <!-- ============ PAIRS ============ -->
@@ -137,7 +141,7 @@ const faq = [
               <h3><a href={`/shop/${b.slug}`}>{b.title}</a></h3>
               <p>{b.pitch}</p>
               <div class="si-buy">
-                <p class="in">In <a href={`/shop/${pairOf(b.slug)?.slug}`}>{pairOf(b.slug)?.title.replace('The ', '')}</a> and the Collection</p>
+                <p class="in-pair">In <a href={`/shop/${pairOf(b.slug)?.slug}`}>{pairOf(b.slug)?.title.replace('The ', '')}</a> and the Collection</p>
                 <a class="link-arrow" href={`/shop/${b.slug}`}>Details <span aria-hidden="true">→</span></a>
               </div>
             </div>
@@ -201,8 +205,8 @@ const faq = [
 </Base>
 
 <style>
-  .in { margin: 0; font-size: 14px; line-height: 1.5; color: var(--mut-2); }
-  .in a { color: var(--green); font-weight: 600; }
+  .in-pair { margin: 0; font-size: 14px; line-height: 1.5; color: var(--mut-2); }
+  .in-pair a { color: var(--green); font-weight: 600; }
   /* collection */
   #collection { overflow: hidden; }
   .col-card {

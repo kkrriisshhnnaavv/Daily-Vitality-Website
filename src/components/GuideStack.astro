@@ -38,7 +38,7 @@ const n = paidEbooks.length;
         <p class="sub">{b.intro}</p>
         <ul class="tags">{b.inside.slice(0, 4).map((x) => <li class="chip">{x.t}</li>)}</ul>
         <div class="buy">
-          <p class="in">In <a href={`/shop/${pairOf(b.slug)?.slug}`}>{pairOf(b.slug)?.title.replace('The ', '')}</a><br />and the Complete Collection</p>
+          <p class="in-pair">In <a href={`/shop/${pairOf(b.slug)?.slug}`}>{pairOf(b.slug)?.title.replace('The ', '')}</a><br />and the Complete Collection</p>
           <a class="btn" href={`/shop/${b.slug}`} tabindex={i === 0 ? undefined : -1}>
             Explore the guide <span class="ic" aria-hidden="true">→</span>
           </a>
@@ -49,8 +49,8 @@ const n = paidEbooks.length;
 </div>
 
 <style>
-  .in { margin: 0; font-size: 14px; line-height: 1.5; color: var(--mut-2); }
-  .in a { color: var(--green); font-weight: 600; }
+  .in-pair { margin: 0; font-size: 14px; line-height: 1.5; color: var(--mut-2); }
+  .in-pair a { color: var(--green); font-weight: 600; }
   .deck { display: grid; grid-template-columns: 7fr 5fr; gap: 72px; align-items: start; }
   .left { display: flex; flex-direction: column; align-items: center; }
   .stack { --cw: 340px; --gap: 36px; position: relative; width: var(--cw); height: calc(var(--cw) * 1.414 + var(--gap) * 3); perspective: 1400px; }

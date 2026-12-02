@@ -1,7 +1,7 @@
 ---
 /**
  * Immersive shop hero. A sticky, scroll-driven Three.js scene:
- *  - six real 3D books (cover textures, spine, page edges) orbit in green-lit fog with drifting particles
+ *  - five real 3D books (cover textures, spine, page edges) orbit in green-lit fog with drifting particles
  *  - as you scroll, they fly into a lined-up "collection" row while the camera pushes in
  *  - pointer parallax on desktop
  * Three.js is loaded lazily after first paint. A CSS 3D poster shows until it is ready, and stays
@@ -11,9 +11,9 @@ import { getImage } from 'astro:assets';
 import Book from './Book.astro';
 import BuyButton from './BuyButton.astro';
 import Price from './Price.astro';
-import { paidEbooks, freeGuide, surprise, coverOf, collection, sumOf, collectionSavings, formatPrice } from '../data/ebooks';
+import { paidEbooks, surprise, coverOf, collection, sumOf, collectionSavings, formatPrice } from '../data/ebooks';
 
-const shelf = [paidEbooks[0], paidEbooks[1], freeGuide, surprise, paidEbooks[2], paidEbooks[3]];
+const shelf = [paidEbooks[0], paidEbooks[1], surprise, paidEbooks[2], paidEbooks[3]];
 const textures = await Promise.all(shelf.map((b) => getImage({ src: coverOf(b), width: 640, format: 'webp' })));
 const urls = textures.map((t) => t.src);
 const total = sumOf(paidEbooks);
@@ -41,7 +41,7 @@ const cs = collectionSavings();
 
       <div class="stage b" inert>
         <p class="eyebrow">{collection.title}</p>
-        <h2>All six books<br />for one price</h2>
+        <h2>Every guide<br />for one price</h2>
         <div class="deal">
           <Price price={collection.price} was={total} />
           {cs && <span class="badge">Save {cs.pct}%</span>}

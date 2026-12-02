@@ -60,9 +60,11 @@ Since 28 Nov 2026 guides are **not sold one by one**, only in bundles:
 
 | Offer | Price | Notes |
 |---|---|---|
-| Metabolic Reset Pair (Metabolic + Meal) | $15 | |
+| Metabolic Reset Pair (Metabolic + Fasting) | $15 | |
 | Strength & Fasting Pair (Fasting + Protein) | $15 | |
-| Complete Longevity Collection | $19 | 4 guides + free Blood Work Cheat Sheet + surprise ebook |
+| Muscle & Metabolism Pair (Metabolic + Protein) | $15 | |
+| Nutrition Essentials Pair (Protein + Supplement) | $15 | |
+| Complete Longevity Collection | $19 | 4 guides + surprise ebook |
 | Blood Work Cheat Sheet | Free | via email sign-up |
 | Single guides | not sold | `price: null`; each guide page sells its pair |
 
@@ -110,10 +112,10 @@ It appears on `/blog`, on the home page, and in `/rss.xml` after the next deploy
 ## Remaining TODOs
 
 **Before launch**
-- [ ] `src/data/ebooks.ts`: set the Payhip `checkoutUrl` for the 2 pairs and the collection (guides aren't sold singly).
+- [ ] `src/data/ebooks.ts`: set the Payhip `checkoutUrl` for the 4 pairs and the collection (guides aren't sold singly).
+- [ ] Kit: paste the blocks from `brand/email-blocks.html` into the welcome email, and set the download link.
 - [ ] `src/data/ebooks.ts`: confirm or adjust prices.
 - [ ] Decide the **surprise bonus ebook** and set up the collection product so it includes it.
-- [ ] Update the covers inside your actual PDF files to the new navy and blue design.
 - [ ] `src/config.ts`: real Instagram URL and contact email.
 - [x] Domain `getdailyvitality.com` connected (GoDaddy DNS → Netlify, HTTPS).
 - [ ] Point the Instagram bot at `/ig/free-guide`.

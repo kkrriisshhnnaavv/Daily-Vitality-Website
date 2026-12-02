@@ -1,4 +1,5 @@
 ---
+import GlassBackdrop from '../../components/GlassBackdrop.astro';
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
 import { getPosts } from '../../lib/posts';
@@ -7,6 +8,7 @@ const posts = await getPosts();
 ---
 <Base title="Blog" description="Evidence-led articles from Daily Vitality on blood work, metabolic health, protein, fasting and longevity habits.">
   <section class="intro">
+    <GlassBackdrop />
     <div class="wrap rel">
       <p class="eyebrow rv">Articles</p>
       <h1 class="rv" style="--i:1">Blog</h1>
@@ -29,8 +31,9 @@ const posts = await getPosts();
 </Base>
 
 <style>
-  .intro { position: relative; overflow: hidden; padding: 110px 0 90px; }
+  /* glass header slides up under the floating nav */
+  .intro { position: relative; overflow: hidden; margin-top: calc(-1 * var(--header-h)); padding: calc(var(--header-h) + 90px) 0 90px; }
   .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
   @media (max-width: 980px) { .posts { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 640px) { .posts { grid-template-columns: 1fr; } .intro { padding: 72px 0 56px; } }
+  @media (max-width: 640px) { .posts { grid-template-columns: 1fr; } .intro { padding: calc(var(--header-h) + 48px) 0 56px; } }
 </style>

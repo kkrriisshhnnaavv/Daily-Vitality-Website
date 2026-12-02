@@ -43,6 +43,6 @@ Many people eat very little protein at breakfast and most of it at dinner. Eveni
 
 ## Want a plan, not just a number?
 
-**The Protein Playbook** works out your number for your age, activity and goals, then shows you how to hit it on vegetarian, vegan or mixed diets, with a portion guide, meal builder, recipe modules and a 7-day workbook. [See the Protein Playbook](/shop/protein-playbook).
+**The Protein Playbook** works out your number for your age, activity and goals, then shows you how to hit it on vegetarian, vegan or mixed diets, with a portion guide, safety rules, a protein-powder checklist and a 7-day workbook. [See the Protein Playbook](/shop/protein-playbook).
 
 *This article is for education only and isn’t medical advice. Speak to a qualified healthcare professional before making significant changes to your diet, especially if you have a medical condition.*

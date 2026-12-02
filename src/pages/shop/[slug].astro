@@ -6,7 +6,7 @@ import BuyButton from '../../components/BuyButton.astro';
 import Price from '../../components/Price.astro';
 import Accordion from '../../components/Accordion.astro';
 import {
-  paidEbooks, pairs, booksOf, collection, coverOf, savings, sumOf, collectionSavings, freeGuide, surprise, pairOf,
+  paidEbooks, pairs, booksOf, collection, coverOf, savings, sumOf, collectionSavings, surprise, pairOf,
   type Ebook, type Pair,
 } from '../../data/ebooks';
 
@@ -49,8 +49,8 @@ if (p.kind === 'book') {
   title = collection.title; tag = 'Best value · Everything'; subtitle = collection.tagline; intro = collection.intro;
   price = collection.price; checkout = collection.checkoutUrl;
   const s = collectionSavings(); was = sumOf(paidEbooks); pct = s?.pct ?? null;
-  books = [...paidEbooks, freeGuide, surprise];
-  insideGroups = [...paidEbooks, freeGuide].map((b) => ({ book: b.title, items: b.inside.slice(0, 4) }));
+  books = [...paidEbooks, surprise];
+  insideGroups = paidEbooks.map((b) => ({ book: b.title, items: b.inside.slice(0, 4) }));
   forWho = ['You want the full picture, not one piece of it', 'You like to read first and decide later', 'You want the best price per guide'];
   og = coverOf(paidEbooks[0]);
 }
@@ -166,7 +166,7 @@ const faq = [
           <div class="up-books" aria-hidden="true">{[...paidEbooks.slice(0, 3), surprise].map((b) => <Book book={b} size="xs" />)}</div>
           <div>
             <p class="k">Best value {cs && <>· save {cs.pct}%</>}</p>
-            <h3>Get all six in the Complete Collection</h3>
+            <h3>Get every guide in the Complete Collection</h3>
             <p class="up-p"><Price price={collection.price} was={sumOf(paidEbooks)} /></p>
           </div>
           <span class="go" aria-hidden="true">→</span>

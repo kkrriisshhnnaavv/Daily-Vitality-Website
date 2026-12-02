@@ -43,13 +43,12 @@ const total = sumOf(paidEbooks);
     <p class="k">03 <span class="badge">Best value</span></p>
     <h3>The Complete Collection</h3>
     <div class="fan all" aria-hidden="true">
-      {[...paidEbooks, freeGuide, surprise].map((b) => <Book book={b} size="xs" />)}
+      {[...paidEbooks, surprise].map((b) => <Book book={b} size="xs" />)}
     </div>
     <p class="from"><Price price={collection.price} was={total} /></p>
     {cs && <p class="save">You save {formatPrice(cs.amount)} ({cs.pct}% off the four guides)</p>}
     <ul class="ticks">
       <li>All {paidEbooks.length} paid guides</li>
-      <li><strong>Bonus:</strong> {freeGuide.title}</li>
       <li><strong>Bonus:</strong> a surprise ebook, only in the collection</li>
     </ul>
     <div class="acts">

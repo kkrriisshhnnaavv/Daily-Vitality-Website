@@ -9,7 +9,7 @@ import BuyButton from '../../components/BuyButton.astro';
 import Price from '../../components/Price.astro';
 import { SIGNUP_FLAG } from '../../config';
 import {
-  paidEbooks, pairs, booksOf, sumOf, savings, collection, collectionSavings, freeGuide, surprise, formatPrice,
+  paidEbooks, pairs, booksOf, sumOf, savings, collection, collectionSavings, surprise, formatPrice,
 } from '../../data/ebooks';
 
 const total = sumOf(paidEbooks);
@@ -41,7 +41,7 @@ const cs = collectionSavings();
       <div class="head center">
         <p class="eyebrow rv">While you wait</p>
         <h2 class="rv" style="--i:1">Your numbers are the start</h2>
-        <p class="lead rv" style="--i:2">The cheat sheet shows you where you stand. The Complete Collection covers the habits that move those numbers: metabolic health, fasting, protein and everyday meals.</p>
+        <p class="lead rv" style="--i:2">The cheat sheet shows you where you stand. The Complete Collection covers the habits that move those numbers: metabolic health, fasting, protein and supplements.</p>
       </div>
 
       <div class="offer rv-scale">
@@ -54,7 +54,6 @@ const cs = collectionSavings();
           <ul class="ticks">
             {paidEbooks.map((b) => <li>{b.title}</li>)}
             <li><strong>Bonus:</strong> a surprise ebook, only in the collection</li>
-            <li><strong>Already yours:</strong> {freeGuide.title}</li>
           </ul>
           <div class="o-buy">
             <div>
