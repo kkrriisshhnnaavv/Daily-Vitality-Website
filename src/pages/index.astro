@@ -200,7 +200,7 @@ const recs = [
   .btn.clear:hover { background: rgba(255, 255, 255, .65); }
   .play { width: 26px; height: 26px; border-radius: 50%; background: var(--char); display: grid; place-items: center; }
   .play::after { content: ''; border-left: 8px solid #fff; border-top: 5px solid transparent; border-bottom: 5px solid transparent; margin-left: 2px; }
-  .scrollcue { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; font: 600 11px var(--sans); letter-spacing: .3em; color: #2f2c27; opacity: var(--hfade, 1); }
+  .scrollcue { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); font: 600 11px var(--sans); letter-spacing: .3em; color: #2f2c27; opacity: var(--hfade, 1); }
   .scrollcue::after { content: ''; display: block; width: 1px; height: 40px; margin: 10px auto 0; background: currentColor; animation: cue 2s ease-in-out infinite; transform-origin: top; }
   @keyframes cue { 0%, 100% { transform: scaleY(.2); } 50% { transform: scaleY(1); } }
   .line { opacity: 0; transform: translateY(30px); filter: blur(10px); animation: rise 1.4s var(--ease) forwards; }
@@ -217,8 +217,8 @@ const recs = [
 
   .story { position: relative; height: 420vh; color: #fff; }
   .story .stage { position: sticky; top: 0; height: 100vh; }
-  .chap { position: absolute; left: 7vw; top: 50%; width: min(580px, 86vw); translate: 0 -50%; opacity: 0; transform: translateY(40px); filter: blur(8px); transition: opacity 1s, transform 1s var(--ease), filter 1s; pointer-events: none; }
-  .chap.on { opacity: 1; transform: none; filter: none; pointer-events: auto; }
+  .chap { position: absolute; left: 7vw; top: 50%; width: min(580px, 86vw); opacity: 0; transform: translateY(calc(-50% + 40px)); filter: blur(8px); transition: opacity 1s, transform 1s var(--ease), filter 1s; pointer-events: none; }
+  .chap.on { opacity: 1; transform: translateY(-50%); filter: none; pointer-events: auto; }
   .chap h2 { font-size: clamp(38px, min(4.6vw, 8.5vh), 72px); margin: 14px 0 18px; color: inherit; }
   .chap .script { color: var(--glow); font-size: 1.2em; }
   .chap p { margin: 0; font-size: 18px; color: rgba(255, 255, 255, .86); }
@@ -230,7 +230,7 @@ const recs = [
   .big b { font: 300 clamp(48px, min(6vw, 10vh), 88px)/1 var(--display); white-space: nowrap; color: var(--char); }
   .big span { max-width: 270px; font-size: 15px; }
   .big small { display: block; opacity: .6; font-size: 11px; margin-top: 6px; }
-  .rail { position: absolute; right: 3vw; top: 50%; translate: 0 -50%; display: grid; gap: 18px; }
+  .rail { position: absolute; right: 3vw; top: 50%; transform: translateY(-50%); display: grid; gap: 18px; }
   .rail i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .4); transition: all .5s; }
   .rail i.on { background: #fff; box-shadow: 0 0 0 6px rgba(255, 255, 255, .18); }
   .timeline { list-style: none; padding: 0; margin: 28px 0 0; border-left: 1px solid rgba(255, 255, 255, .3); }
@@ -303,7 +303,7 @@ const recs = [
     .words .stage, .story .stage { position: relative; height: auto; padding: 100px 0; }
     .line { opacity: 1; transform: none; filter: none; }
     .words p span { opacity: 1; filter: none; transform: none; }
-    .chap { position: relative; translate: none; left: auto; right: auto; margin: 0 auto; padding: 60px 0; opacity: 1; transform: none; filter: none; }
+    .chap { position: relative; left: auto; right: auto; margin: 0 auto; padding: 60px 0; opacity: 1; transform: none; filter: none; }
   }
 </style>
 
