@@ -51,7 +51,7 @@ const recs = [
     <section class="words" id="words" aria-label="Why it matters">
       <div class="stage">
         <svg class="ecg" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="eg"><stop offset="0" stop-color="#f3d9a8" stop-opacity="0" /><stop offset=".5" stop-color="#fff2d8" /><stop offset="1" stop-color="#ff8a7a" /></linearGradient></defs><path pathLength="1" d="M0 45 H300 l20 -4 l14 8 l12 -40 l16 76 l12 -50 l14 10 H640 l18 -3 l12 6 l12 -38 l16 72 l12 -48 l14 11 H1200" /></svg>
-        <p data-words>Your body has been keeping *score* for years. Every meal, every night of sleep, every workout you skipped. It doesn’t forget. The only question is whether you are *reading* it.</p>
+        <p data-words>Your body keeps *score.* / Are you *reading* it?</p>
       </div>
     </section>
 
@@ -361,7 +361,7 @@ const recs = [
   };
 
   const wp = $('[data-words]');
-  wp.innerHTML = wp.textContent.split(' ').map((w) => (w.startsWith('*') ? `<span class="key">${w.replace(/\*/g, '')}</span>` : `<span>${w}</span>`)).join(' ');
+  wp.innerHTML = wp.textContent.split(' ').map((w) => w === "/" ? "<br>" : (w.startsWith("*") ? `<span class="key">${w.replace(/\*/g, '')}</span>` : `<span>${w}</span>`)).join(' ');
   const words = $$('span', wp);
 
   const prog = (el) => { const r = el.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
