@@ -5,9 +5,9 @@ import { SITE } from '../config';
 const year = new Date().getFullYear();
 const menu = [
   { href: '/shop', label: 'Shop' },
-  { href: '/shop#bundles', label: 'Bundles' },
+  { href: '/shop#pairs', label: 'Guide pairs' },
   { href: '/shop/complete-collection', label: 'Complete Collection' },
-  { href: '/blog', label: 'Blog' },
+  { href: '/blog', label: 'Journal' },
   { href: '/about', label: 'About' },
 ];
 const legal = [
@@ -20,9 +20,9 @@ const legal = [
   <div class="wrap rel">
     <div class="top">
       <div>
-        <h2>Live longer.<br />Live better.</h2>
+        <h2>Live longer.<br /><span class="script">Live better.</span></h2>
         <p class="bio">Practical, evidence-led guides to help you understand your numbers and build better everyday habits.</p>
-        <a class="btn" href="/#free-guide">Get the free guide <span class="ic" aria-hidden="true">→</span></a>
+        <a class="btn light" href="/#free-guide">Get the free guide <span class="ic" aria-hidden="true">→</span></a>
       </div>
       <nav class="cols" aria-label="Footer">
         <div>
@@ -50,19 +50,21 @@ const legal = [
 </footer>
 
 <style>
-  .site-footer { position: relative; overflow: hidden; padding: 128px 0 40px; border-top: 1px solid var(--line); background: var(--bg-2); }
+  /* charcoal close: the one dark band on every page */
+  .site-footer { position: relative; overflow: hidden; padding: 110px 0 40px; background: var(--char); color: rgba(246, 241, 232, .72); }
   .top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; }
-  h2 { font-size: clamp(36px, 4.6vw, 60px); }
+  h2 { font-size: clamp(40px, 4.8vw, 66px); color: var(--ivory); }
+  h2 .script { color: #d9c08a; }
   .bio { max-width: 440px; margin-bottom: 30px; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-content: start; }
-  .h { font: 600 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--green); margin: 8px 0 22px; }
+  .h { font: 600 11px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: #d9c08a; margin: 8px 0 22px; }
   .h2 { margin-top: 36px; }
   ul { list-style: none; margin: 0; padding: 0; }
   li { margin-bottom: 14px; }
-  .cols a { color: var(--mut-2); text-decoration: none; transition: color .25s; }
-  .cols a:hover { color: var(--green); }
-  .med { margin: 96px 0 0; padding-top: 28px; border-top: 1px solid var(--line); font-size: 13px; max-width: 760px; }
+  .cols a { color: rgba(246, 241, 232, .78); text-decoration: none; transition: color .25s; }
+  .cols a:hover { color: #fff; }
+  .med { margin: 90px 0 0; padding-top: 28px; border-top: 1px solid rgba(246, 241, 232, .14); font-size: 13px; max-width: 760px; }
   .bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 22px; font-size: 13px; }
-  .big { bottom: -.12em; font-size: 25vw; opacity: .05; }
-  @media (max-width: 860px) { .top { grid-template-columns: 1fr; gap: 56px; } .site-footer { padding-top: 96px; } }
+  .bottom :global(.logo) { color: var(--ivory); }
+  @media (max-width: 860px) { .top { grid-template-columns: 1fr; gap: 56px; } .site-footer { padding-top: 88px; } }
 </style>

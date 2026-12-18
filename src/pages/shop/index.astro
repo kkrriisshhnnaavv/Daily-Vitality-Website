@@ -1,30 +1,17 @@
 ---
-import ShadowBg from '../../components/ShadowBg.astro';
 import Base from '../../layouts/Base.astro';
-import ShopScene from '../../components/ShopScene.astro';
-import Book from '../../components/Book.astro';
+import { Image } from 'astro:assets';
+import Cover from '../../components/Cover.astro';
 import BuyButton from '../../components/BuyButton.astro';
-import Price from '../../components/Price.astro';
-import SignupForm from '../../components/SignupForm.astro';
+import FreeBand from '../../components/FreeBand.astro';
 import Accordion from '../../components/Accordion.astro';
 import BundleFinder from '../../components/BundleFinder.astro';
-import {
-  paidEbooks, pairs, booksOf, savings, sumOf, collection, collectionSavings, freeGuide, surprise, formatPrice, pairOf,
-} from '../../data/ebooks';
+import hero from '../../assets/shop-hero.jpg';
+import { paidEbooks, pairs, booksOf, collection, surprise, formatPrice } from '../../data/ebooks';
 
-const total = sumOf(paidEbooks);
-const cs = collectionSavings();
-const fromPrice = (items: { price: number | null }[]) => {
-  const ps = items.map((x) => x.price).filter((p): p is number => p !== null);
-  return ps.length ? `from ${formatPrice(Math.min(...ps))}` : 'Coming soon';
-};
-
-const compare: { f: string; v: [string, string] }[] = [
-  { f: 'Guides included', v: ['2', `All ${paidEbooks.length} + a bonus`] },
-  { f: 'Surprise bonus ebook', v: ['—', 'Included'] },
-  { f: 'Instant PDF download', v: ['Yes', 'Yes'] },
-];
-
+// the boxed set: surprise bonus in the middle
+const set = [paidEbooks[0], paidEbooks[1], surprise, paidEbooks[2], paidEbooks[3]];
+const pairPrice = pairs[0].price;
 const faq = [
   { q: 'How do I receive my guides?', a: 'Instantly. After checkout you get a download link by email. The guides are PDFs you can read on any phone, tablet or computer, or print.' },
   { q: 'What’s the surprise bonus ebook?', a: 'A bonus guide that is only available in the Complete Longevity Collection. It’s revealed when you buy, and it’s yours to keep alongside the four guides.' },
@@ -36,169 +23,89 @@ const faq = [
 <Base
   title="Shop the guides"
   description="Evidence-led health ebooks on blood work, metabolic health, fasting, protein and supplements. Choose one of four curated pairs or get the Complete Collection with a surprise bonus."
+  bleed
 >
-  <ShopScene />
-
-  <!-- ============ COMPLETE COLLECTION ============ -->
-  <section class="sec" id="collection">
+  <section class="hero">
+    <Image class="photo" src={hero} alt="" widths={[900, 1754]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="wrap rel">
-      <div class="col-card rv-scale">
-        <div class="col-copy">
-          <span class="badge">Best value</span>
-          <h2>{collection.title}</h2>
-          <p class="lead">{collection.intro}</p>
-          <ul class="incl">
-            {paidEbooks.map((b) => (
-              <li><span>{b.title}</span><span class="v">Included</span></li>
-            ))}
-            <li class="bonus"><span><b>Bonus</b> Surprise ebook (collection only)</span><span class="v">Free</span></li>
-          </ul>
-          <div class="pay">
-            <div>
-              <Price price={collection.price} was={total} class="big" />
-              {cs && <p class="save">You save {formatPrice(cs.amount)}, that’s {cs.pct}% off the four guides.</p>}
-            </div>
-            <div class="pay-btns">
-              <BuyButton item={collection} label="Get the collection" />
-              <a class="link-arrow" href={`/shop/${collection.slug}`}>Full details <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
+      <span class="eyebrow rv">The shop</span>
+      <h1 class="rv" style="--i:1">Choose where to <span class="script">begin</span></h1>
+      <p class="intro rv" style="--i:2">Every guide is evidence-based, written in plain language, and ends with a plan you can start this week. Pick a pair, or take everything.</p>
+      <div class="chips rv" style="--i:3">
+        <a class="chip" href="#collection">The Complete Collection · {formatPrice(collection.price)}</a>
+        <a class="chip" href="#pairs">Guide pairs · {formatPrice(pairPrice)}</a>
+        <a class="chip" href="#pair-finder">Help me choose</a>
+        <a class="chip" href="#free">Free cheat sheet</a>
+      </div>
+      <div class="marks rv" style="--i:4"><span>Evidence-based</span><span>Plain language</span><span>Instant PDF</span></div>
+    </div>
+  </section>
+
+  <section class="collection grain" id="collection">
+    <div class="wrap cgrid rel">
+      <div>
+        <span class="eyebrow rv">Best value</span>
+        <h2 class="rv" style="--i:1">Everything, in <span class="script">one</span> place</h2>
+        <p class="lead rv" style="--i:2">All four guides, read in the order that makes sense: understand what’s happening, then fix the timing, the protein and the supplements.</p>
+        <div class="price-row rv" style="--i:3"><b>{formatPrice(collection.price)}</b><span>Instant PDF download. One payment, yours to keep.</span></div>
+        <ul class="inc rv" style="--i:3">
+          {paidEbooks.map((b) => <li><a href={`/shop/${b.slug}`}>{b.title.includes(b.short) ? b.title : `${b.short}: ${b.title}`}</a></li>)}
+          <li class="bonus">+ a surprise bonus ebook, revealed when you buy</li>
+        </ul>
+        <div class="buy rv" style="--i:4">
+          <BuyButton item={collection} label="Get the collection" />
+          <a class="link-arrow" href={`/shop/${collection.slug}`}>See what’s inside <span aria-hidden="true">→</span></a>
         </div>
-        <div class="col-shelf" aria-hidden="true">
-          {[...paidEbooks, surprise].map((b, i) => (
-            <Book book={b} size="sm" style={`--i:${i}`} />
-          ))}
-        </div>
+      </div>
+      <div class="set rv-scale" role="img" aria-label="The four guide covers with the surprise bonus in the middle">
+        <span class="tag">The Longevity Collection</span>
+        {set.map((b, i) => <Cover book={b} w={i === 2 ? 190 : 170} class={`s${i}`} />)}
       </div>
     </div>
   </section>
 
-  <!-- ============ BUNDLE FINDER ============ -->
-  <section class="sec tight">
-    <div class="wrap rv"><BundleFinder /></div>
-  </section>
-
-  <!-- ============ PAIRS ============ -->
-  <section class="sec surface shady" id="bundles">
-    <ShadowBg clip="leaves" opacity={0.3} />
-    <div class="wrap">
-      <div class="head-row">
-        <div>
-          <p class="eyebrow rv">Pair &amp; save</p>
-          <h2 class="rv" style="--i:1">Pairs</h2>
-        </div>
-        <p class="rv side" style="--i:2">Each pair is curated so one guide explains the why and the other gives you the how.</p>
+  <section class="pairs grain" id="pairs">
+    <div class="wrap rel">
+      <div class="head center">
+        <span class="eyebrow rv">Guide pairs</span>
+        <h2 class="rv" style="--i:1">Two guides that <span class="script">belong</span> together</h2>
+        <p class="lead rv" style="--i:2">Each pair answers one question properly. {formatPrice(pairPrice)} for both.</p>
       </div>
-      <div class="pairs">
-        {pairs.map((p, i) => {
-          const bs = booksOf(p);
-          const s = savings(p.price, bs);
-          return (
-            <article class="pair card rv" style={`--i:${i}`}>
-              <div class="pair-books" aria-hidden="true">
-                {bs.map((b) => <Book book={b} size="md" />)}
-                <span class="plus">+</span>
-              </div>
-              <div class="pair-body">
-                <p class="k">{p.tagline}</p>
-                <h3>{p.title}</h3>
-                <p>{p.intro}</p>
-                <ul class="mini-list">{bs.map((b) => <li>{b.title}</li>)}</ul>
-                <div class="pair-buy">
-                  <div>
-                    <Price price={p.price} was={sumOf(bs)} />
-                    {s && <span class="badge soft">Save {s.pct}%</span>}
-                  </div>
-                  <div class="pair-btns">
-                    <BuyButton item={p} label="Buy the pair" />
-                    <a class="link-arrow" href={`/shop/${p.slug}`}>Details <span aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SINGLES ============ -->
-  <section class="sec" id="guides">
-    <div class="wrap">
-      <div class="head-row">
-        <div>
-          <p class="eyebrow rv">Inside the bundles</p>
-          <h2 class="rv" style="--i:1">The guides</h2>
-        </div>
-      </div>
-      <div class="singles">
-        {paidEbooks.map((b, i) => (
-          <article class="single card rv" style={`--i:${i % 2}`}>
-            <a class="sb" href={`/shop/${b.slug}`} tabindex="-1" aria-hidden="true">
-              <Book book={b} size="md" />
-              <span class="book-shadow"></span>
-            </a>
-            <div class="si">
-              <p class="k">{b.tag}</p>
-              <h3><a href={`/shop/${b.slug}`}>{b.title}</a></h3>
-              <p>{b.pitch}</p>
-              <div class="si-buy">
-                <p class="in-pair">In <a href={`/shop/${pairOf(b.slug)?.slug}`}>{pairOf(b.slug)?.title.replace('The ', '')}</a> and the Collection</p>
-                <a class="link-arrow" href={`/shop/${b.slug}`}>Details <span aria-hidden="true">→</span></a>
-              </div>
-            </div>
+      <div class="pgrid">
+        {pairs.map((p, i) => (
+          <article class="pc rv" style={`--i:${i}`}>
+            <a class="duo" href={`/shop/${p.slug}`} tabindex="-1" aria-hidden="true">{booksOf(p).map((b) => <Cover book={b} w={104} />)}</a>
+            <h3><a href={`/shop/${p.slug}`}>{p.title.replace(/^The | Pair$/g, '')}</a></h3>
+            <p class="tag">{p.tagline}</p>
+            <div class="row"><b>{formatPrice(p.price)}</b><BuyButton item={p} label="Get the pair" class="sm" /></div>
           </article>
         ))}
       </div>
+      <p class="upsell rv">Two pairs would cost {formatPrice((pairPrice ?? 0) * 2)}. <a href="#collection">The Complete Collection is {formatPrice(collection.price)} and includes all four, plus the bonus →</a></p>
     </div>
   </section>
 
-  <!-- ============ FREE ============ -->
+  <section class="sec tight" id="pair-finder">
+    <div class="wrap"><BundleFinder /></div>
+  </section>
+
+  <section class="free" id="free">
+    <div class="wrap">
+      <FreeBand id="email-shop" />
+      <div class="trust">
+        <div class="rv"><b>Instant download</b><span>PDF, straight to your inbox</span></div>
+        <div class="rv" style="--i:1"><b>Evidence-based</b><span>Built on published research</span></div>
+        <div class="rv" style="--i:2"><b>Plain language</b><span>No jargon, no fluff</span></div>
+        <div class="rv" style="--i:3"><b>Yours to keep</b><span>One payment, no subscription</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec tight surface">
-    <div class="wrap free card rv">
-      <div class="free-book" aria-hidden="true"><Book book={freeGuide} size="md" /></div>
-      <div>
-        <p class="eyebrow">Free · No card needed</p>
-        <h2>Not sure where to start?</h2>
-        <p>Get {freeGuide.title} free. It explains eleven key blood markers and helps you work out which guide fits you.</p>
-        <SignupForm id="email-shop" />
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ COMPARE ============ -->
-  <section class="sec">
     <div class="wrap narrow">
       <div class="head center">
-        <p class="eyebrow rv">Compare</p>
-        <h2 class="rv" style="--i:1">Compare the options</h2>
-      </div>
-      <div class="table-wrap rv">
-        <table class="cmp">
-          <thead>
-            <tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Pair</th><th scope="col" class="hi">Collection</th></tr>
-          </thead>
-          <tbody>
-            {compare.map((r) => (
-              <tr><th scope="row">{r.f}</th>{r.v.map((v, i) => <td class:list={{ hi: i === 1 }}>{v}</td>)}</tr>
-            ))}
-            <tr class="pr">
-              <th scope="row">Price</th>
-              <td>{fromPrice(pairs)}</td>
-              <td class="hi">{formatPrice(collection.price)}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FAQ ============ -->
-  <section class="sec surface">
-    <div class="wrap narrow">
-      <div class="head center">
-        <p class="eyebrow rv">Questions</p>
-        <h2 class="rv" style="--i:1">FAQ</h2>
+        <span class="eyebrow rv">Questions</span>
+        <h2 class="rv" style="--i:1">Before you <span class="script">buy</span></h2>
       </div>
       <Accordion id="shop-faq" items={faq} />
       <p class="disclaimer-note" style="margin-top:40px">Educational purposes only. Not medical advice. Consult a qualified healthcare professional about your individual health needs.</p>
@@ -207,95 +114,78 @@ const faq = [
 </Base>
 
 <style>
-  .in-pair { margin: 0; font-size: 14px; line-height: 1.5; color: var(--mut-2); }
-  .in-pair a { color: var(--green); font-weight: 600; }
-  /* collection */
-  #collection { overflow: hidden; }
-  .col-card {
-    display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding: 64px; border-radius: 32px; overflow: hidden;
-    background: radial-gradient(90% 90% at 100% 0%, rgba(79, 143, 234, .18), transparent 55%), linear-gradient(180deg, #eaf2ff, var(--surface));
-    border: 1px solid rgba(79, 143, 234, .4);
-    box-shadow: 0 60px 120px -50px rgba(79, 143, 234, .45);
+  /* HERO: the photo sits full-bleed; soft ivory light carries the copy on the left */
+  .hero { position: relative; min-height: min(100vh, 940px); display: flex; align-items: center; padding: 130px 0 70px; overflow: hidden; }
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 55%; transform-origin: 85% 55%; animation: drift 30s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: scale(1.03); } }
+  .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(246, 241, 232, .42) 0%, rgba(246, 241, 232, .37) 18%, rgba(246, 241, 232, .22) 38%, rgba(246, 241, 232, .06) 56%, rgba(246, 241, 232, 0) 70%), linear-gradient(0deg, var(--ivory), rgba(246, 241, 232, 0) 14%); }
+  .hero .wrap { width: 100%; }
+  h1 { font-size: clamp(46px, min(5.6vw, 10.5vh), 96px); max-width: 8.5ch; }
+  .intro { max-width: 440px; margin: 4px 0 32px; font-size: 18px; color: var(--mut-2); }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; max-width: 600px; }
+  .marks { display: flex; gap: 28px; margin-top: 40px; font-size: 13px; color: var(--mut-2); }
+  .marks span { display: flex; align-items: center; gap: 8px; }
+  .marks span::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+
+  /* COLLECTION: warm cream, the covers stand like a boxed set */
+  .collection { padding: 120px 0; background: radial-gradient(70% 60% at 75% 50%, #fbf7ef, var(--cream)); }
+  .cgrid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+  .collection h2 { font-size: clamp(40px, min(4.6vw, 8.5vh), 72px); margin-bottom: 16px; }
+  .price-row { display: flex; align-items: baseline; gap: 16px; margin: 26px 0 6px; }
+  .price-row b { font: 300 clamp(60px, 6.4vw, 88px)/1 var(--display); color: var(--char); }
+  .price-row span { color: var(--mut); font-size: 14px; max-width: 210px; }
+  .inc { list-style: none; padding: 0; margin: 20px 0 30px; display: grid; gap: 9px; }
+  .inc li { display: flex; gap: 12px; align-items: center; }
+  .inc li::before { content: ''; width: 18px; height: 1px; background: var(--gold); flex: none; }
+  .inc a { text-decoration: none; }
+  .inc a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
+  .inc .bonus { color: var(--olive); font: italic 400 19px var(--display); }
+  .buy { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .set { position: relative; height: min(60vh, 500px); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 40px; }
+  .set::after { content: ''; position: absolute; left: 6%; right: 6%; bottom: 28px; height: 26px; background: radial-gradient(closest-side, rgba(41, 42, 39, .28), transparent); filter: blur(6px); }
+  .set :global(.cv) { z-index: 1; width: min(12.5vw, 170px); margin: 0 -14px; transform: translateY(var(--y, 0)) rotate(var(--r, 0)); transition: transform .9s var(--ease); }
+  .set :global(.s0) { --r: -5deg; --y: 14px; } .set :global(.s1) { --r: -2deg; --y: 4px; } .set :global(.s2) { --y: -6px; z-index: 2; width: min(14vw, 190px); } .set :global(.s3) { --r: 2deg; --y: 4px; } .set :global(.s4) { --r: 5deg; --y: 14px; }
+  .set :global(.cv:hover) { --y: -18px; }
+  .tag { position: absolute; top: 6%; right: 4%; font: italic 400 17px var(--display); color: var(--gold-d); border: 1px solid rgba(182, 154, 101, .5); padding: 8px 16px; border-radius: 999px; background: rgba(246, 241, 232, .7); }
+
+  /* PAIRS: ivory editorial cards */
+  .pairs { padding: 120px 0 70px; }
+  .pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .pc { padding: 24px 22px; border-radius: 24px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 18px 40px -34px rgba(41, 42, 39, .45); display: flex; flex-direction: column; transition: transform .5s var(--ease), box-shadow .5s, border-color .5s; }
+  .pc:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -34px rgba(41, 42, 39, .55); border-color: rgba(182, 154, 101, .45); }
+  .duo { position: relative; display: block; height: 206px; margin: 0 -6px 24px; border-radius: 16px; background: linear-gradient(180deg, var(--cream), #f3ede3); overflow: hidden; }
+  .duo :global(.cv) { position: absolute; bottom: 18px; width: 104px; transition: transform .7s var(--ease); }
+  .duo :global(.cv:first-child) { left: calc(50% - 96px); transform: rotate(-4deg); z-index: 1; }
+  .duo :global(.cv:last-child) { left: calc(50% - 10px); transform: rotate(3deg) translateY(-6px); }
+  .pc:hover .duo :global(.cv:first-child) { transform: rotate(-6deg) translateX(-8px); }
+  .pc:hover .duo :global(.cv:last-child) { transform: rotate(5deg) translate(8px, -8px); }
+  .pc h3 { font-size: 25px; margin: 0; }
+  .pc h3 a { text-decoration: none; }
+  .pc h3 a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+  .pc .tag { position: static; border: 0; background: none; padding: 0; font: 400 14px/1.5 var(--sans); color: var(--mut); margin: 8px 0 18px; flex: 1; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .row b { font: 300 36px/1 var(--display); color: var(--char); }
+  .upsell { margin-top: 28px; text-align: center; color: var(--mut); font-size: 15px; }
+  .upsell a { color: var(--olive); font-weight: 600; }
+
+  .free { padding: 30px 0 40px; }
+  .trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 44px 0 30px; text-align: center; }
+  .trust b { display: block; font: 400 22px var(--display); color: var(--char); }
+  .trust span { font-size: 14px; color: var(--mut); }
+
+  @media (max-width: 1100px) { .pgrid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 900px) {
+    .hero { min-height: auto; flex-direction: column; align-items: stretch; padding: 0 0 40px; }
+    .photo { position: relative; inset: auto; animation: none; height: 86vw; margin-bottom: -30vw; object-position: 80% 60%; -webkit-mask-image: linear-gradient(0deg, transparent, #000 22%); mask-image: linear-gradient(0deg, transparent, #000 22%); }
+    .hero::after { display: none; }
+    .marks { flex-wrap: wrap; gap: 12px 20px; }
+    .cgrid { grid-template-columns: 1fr; }
+    .set { height: 300px; order: -1; }
+    .set :global(.cv) { width: 96px; margin: 0 -10px; } .set :global(.s2) { width: 110px; }
+    .trust { grid-template-columns: 1fr 1fr; }
   }
-  .col-card h2 { font-size: clamp(36px, 4.2vw, 56px); margin-top: 22px; }
-  .incl { list-style: none; padding: 0; margin: 30px 0; }
-  .incl li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--mut-2); }
-  .incl .v { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .incl .bonus b { color: var(--green); text-transform: uppercase; font-size: 11px; letter-spacing: .14em; margin-right: 8px; }
-  .incl .bonus .v { color: var(--green); }
-  .pay { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
-  .pay :global(.big) { font-size: 64px; }
-  .save { color: var(--green); font-weight: 600; margin: 10px 0 0; font-size: 15px; }
-  .pay-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
-  .col-shelf { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 30px 18px; perspective: 1600px; }
-  .col-shelf :global(.book) { --ry: -18deg; animation: float 6s ease-in-out infinite; animation-delay: calc(var(--i) * -.9s); }
-  .col-card:hover .col-shelf :global(.book) { --ry: -4deg; }
-  @keyframes float { 50% { translate: 0 -12px; } }
-
-  /* pairs */
-  .side { max-width: 380px; margin: 0; }
-  .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .pair { padding: 40px; overflow: hidden; }
-  .pair-books { position: relative; display: flex; justify-content: center; perspective: 1400px; height: 360px; align-items: center; margin-bottom: 10px; }
-  .pair-books :global(.book:first-child) { --ry: -32deg; translate: 30px 0; }
-  .pair-books :global(.book:nth-child(2)) { --ry: -14deg; translate: -30px 18px; }
-  .pair:hover .pair-books :global(.book:first-child) { --ry: -18deg; translate: 0 -8px; }
-  .pair:hover .pair-books :global(.book:nth-child(2)) { --ry: -6deg; translate: 0 10px; }
-  .plus { position: absolute; left: 50%; top: 86%; translate: -50% -50%; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; font: 700 26px var(--display); box-shadow: 0 0 30px var(--green-glow); z-index: 5; }
-  .k { font: 600 12px/1.3 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--green); margin-bottom: 14px; }
-  .pair h3 { font-size: 34px; }
-  .mini-list { list-style: none; padding: 0; margin: 20px 0 26px; }
-  .mini-list li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--mut-2); }
-  .mini-list span { text-decoration: line-through; color: var(--mut); }
-  .pair-buy { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
-  .pair-buy > div:first-child { display: flex; align-items: center; gap: 14px; }
-  .pair-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
-
-  /* singles */
-  .singles { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .single { display: grid; grid-template-columns: 230px 1fr; gap: 34px; align-items: center; padding: 40px 36px; overflow: hidden; }
-  .sb { position: relative; display: grid; place-items: center; perspective: 1200px; }
-  .single:hover .sb :global(.book) { --ry: -6deg; translate: 0 -8px; }
-  .single h3 a { text-decoration: none; }
-  .single h3 a:hover { color: var(--green); }
-  .si p { font-size: 15.5px; }
-  .si-buy { display: grid; gap: 18px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
-  .si-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
-
-  /* free */
-  .free { display: grid; grid-template-columns: auto 1fr; gap: 56px; align-items: center; padding: 52px; max-width: 1060px; }
-  .free-book { perspective: 1200px; }
-  .free h2 { font-size: clamp(30px, 3.6vw, 46px); }
-
-  /* compare */
-  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); }
-  .cmp { width: 100%; border-collapse: collapse; min-width: 560px; }
-  .cmp th, .cmp td { padding: 18px 22px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15px; }
-  .cmp thead th { font: 700 18px var(--display); color: var(--text); }
-  .cmp tbody th { font-weight: 500; color: var(--mut-2); }
-  .cmp td { color: var(--mut-2); }
-  .cmp .hi { background: rgba(79, 143, 234, .07); color: var(--text); }
-  .cmp thead .hi { color: var(--green); }
-  .cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
-  .cmp .pr td { font: 700 20px var(--display); color: var(--text); }
-
-  @media (max-width: 1080px) {
-    .col-card { grid-template-columns: 1fr; padding: 44px; }
-    .col-shelf { order: -1; grid-template-columns: repeat(6, auto); gap: 0; }
-    .col-shelf :global(.book) { --w: 100px; --h: 141px; --d: 11px; margin-left: -28px; }
-    .pairs, .singles { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
-    .col-card { padding: 32px 22px; border-radius: 24px; }
-    .col-shelf :global(.book) { --w: 64px; --h: 90px; --d: 8px; margin-left: -16px; }
-    .pay :global(.big) { font-size: 48px; }
-    .pay-btns .btn { width: 100%; }
-    .pair { padding: 30px 22px; }
-    .pair-books { height: 270px; }
-    .pair-books :global(.book) { --w: 150px; --h: 212px; --d: 16px; }
-    .single { grid-template-columns: 1fr; justify-items: center; padding: 34px 22px; }
-    .si { width: 100%; }
-    .free { grid-template-columns: 1fr; padding: 34px 22px; }
-    .free-book { display: none; }
+  @media (max-width: 560px) {
+    .pgrid { grid-template-columns: 1fr; }
+    .set { height: 230px; } .set :global(.cv) { width: 68px; margin: 0 -6px; } .set :global(.s2) { width: 80px; }
   }
 </style>

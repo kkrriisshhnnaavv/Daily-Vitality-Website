@@ -3,13 +3,10 @@ import type { GetStaticPaths } from 'astro';
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import SignupForm from '../../components/SignupForm.astro';
-import Book from '../../components/Book.astro';
-import PostCard from '../../components/PostCard.astro';
-import GlassBackdrop from '../../components/GlassBackdrop.astro';
-import Icon from '../../components/Icon.astro';
-import { freeGuide } from '../../data/ebooks';
-import { getPosts, formatDate, readingTime, tagIcon, type Post } from '../../lib/posts';
+import Cover from '../../components/Cover.astro';
+import FreeBand from '../../components/FreeBand.astro';
+import { bySlug, pairs, collection, freeGuide, paidEbooks, formatPrice } from '../../data/ebooks';
+import { getPosts, formatDate, readingTime, photoPos, type Post } from '../../lib/posts';
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
@@ -19,114 +16,156 @@ export const getStaticPaths = (async () => {
 interface Props { post: Post; more: Post[] }
 const { post, more } = Astro.props;
 const { title, description, pubDate, updatedDate, heroImage, draft, tag } = post.data;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+
+/* the guide that goes deeper on this topic */
+const pairName = (slug: string) => pairs.find((p) => p.slug === slug)!.title.replace(/^The /, '');
+const protein = bySlug('protein-playbook');
+const offer =
+  tag === 'Protein'
+    ? { books: [protein], title: protein.title, text: `In the ${pairs.filter((p) => p.books.includes(protein.slug)).map((p) => p.title.replace(/^The | Pair$/g, '')).join(' and ')} pairs, ${formatPrice(pairs[0].price)} each.`, href: `/shop/${protein.slug}`, cta: 'See the guide' }
+    : tag === 'Blood work'
+      ? { books: [freeGuide], title: freeGuide.title, text: 'Eleven markers explained, plus the questions to ask your doctor. Free.', href: '#free', cta: 'Get it free' }
+      : tag === 'Fitness'
+        ? { books: [bySlug('early-metabolic-damage'), protein], title: pairName('muscle-and-metabolism-pair'), text: `Build the muscle that manages your blood sugar. ${formatPrice(pairs[0].price)} for both guides.`, href: '/shop/muscle-and-metabolism-pair', cta: 'See the pair' }
+        : { books: paidEbooks.slice(0, 2), title: collection.title, text: `All four guides plus a surprise bonus, ${formatPrice(collection.price)}.`, href: `/shop/${collection.slug}`, cta: 'See the collection' };
 ---
-<Base title={title} description={description} image={heroImage} type="article" noindex={draft}>
+<Base title={title} description={description} image={heroImage} type="article" noindex={draft} bleed>
+  <div class="progress" aria-hidden="true" data-progress></div>
   <article>
-    <header class="post-head">
-      <GlassBackdrop />
-      <div class="wrap head-grid rel">
-        <div class="head-copy">
-          <a class="back" href="/blog"><span aria-hidden="true">←</span> All articles</a>
-          <p class="meta">
-            {tag && <span class="tg">{tag}</span>}
-            <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-            <span class="sep" aria-hidden="true"></span>{readingTime(post.body)}
-            {updatedDate && <><span class="sep" aria-hidden="true"></span>Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></>}
-          </p>
-          <h1>{title}</h1>
-          <p class="lead">{description}</p>
-        </div>
-        <div class="art" aria-hidden="true">
-          <span class="ring r1"></span><span class="ring r2"></span>
-          <span class="disc"><Icon name={tagIcon(tag)} size={54} /></span>
-          <span class="art-lbl">{tag ?? 'Journal'} · {readingTime(post.body)}</span>
-        </div>
+    <header class="ahead wrap">
+      <div>
+        <nav class="crumb rv" aria-label="Breadcrumb"><a href="/blog">Journal</a> <span aria-hidden="true">/</span> {tag ?? 'Article'}</nav>
+        <h1 class="rv" style="--i:1">{title}</h1>
+        <p class="dek rv" style="--i:2">{description}</p>
+        <p class="meta rv" style="--i:3">
+          {tag && <><span class="t">{tag}</span><span class="dot" aria-hidden="true"></span></>}
+          <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time><span class="dot" aria-hidden="true"></span>{readingTime(post.body)}
+          {updatedDate && <><span class="dot" aria-hidden="true"></span>Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></>}
+        </p>
       </div>
+      {heroImage && <div class="cover rv-scale"><Image src={heroImage} alt="" width={460} widths={[380, 460]} sizes="(max-width: 900px) 92vw, 420px" loading="eager" style={`object-position:${photoPos(tag)}`} /></div>}
     </header>
 
-    {heroImage && <div class="wrap hero-img"><Image src={heroImage} alt="" width={1200} loading="eager" /></div>}
-
-    <div class="wrap body-wrap">
-      <div class="prose"><Content /></div>
-
-      <aside class="signup card" aria-labelledby="signup-h">
-        <div class="sb"><Book book={freeGuide} size="sm" /></div>
-        <div>
-          <p class="eyebrow">Free guide</p>
-          <h2 id="signup-h">Read your blood work <span class="hl">with confidence.</span></h2>
-          <p>Eleven key markers explained, plus the questions worth taking to your doctor. Free, straight to your inbox.</p>
-          <SignupForm id="email-post" />
+    <div class="body">
+      {toc.length > 1 && (
+        <nav class="toc" aria-label="In this article">
+          <b>In this article</b>
+          {toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+        </nav>
+      )}
+      <div class="prose" data-prose><Content /></div>
+      <aside class="r">
+        <div class="side">
+          <div class="sc">{offer.books.map((b, i) => <Cover book={b} w={96} class={`k${i}`} />)}</div>
+          <h3>{offer.title}</h3>
+          <p>{offer.text}</p>
+          <a class="btn sm" href={offer.href}>{offer.cta}</a>
         </div>
       </aside>
     </div>
   </article>
 
+  <section class="wrap" id="free"><FreeBand id="email-post" title="Get the free cheat sheet" /></section>
+
   {more.length > 0 && (
-    <section class="sec surface">
-      <div class="wrap">
-        <h2 class="more-h">More articles</h2>
-        <div class="posts">{more.map((p, i) => <PostCard post={p} i={i} />)}</div>
+    <section class="keep wrap">
+      <h2 class="rv">Keep <span class="script">reading</span></h2>
+      <div class="kgrid">
+        {more.map((m, i) => (
+          <a class="kc rv" style={`--i:${i}`} href={`/blog/${m.id}`}>
+            <div class="img">{m.data.heroImage && <Image src={m.data.heroImage} alt="" width={300} loading="lazy" style={`object-position:${photoPos(m.data.tag)}`} />}</div>
+            <div>{m.data.tag && <span class="t">{m.data.tag}</span>}<h3>{m.data.title}</h3></div>
+          </a>
+        ))}
       </div>
     </section>
   )}
 </Base>
 
 <style>
-  /* header: glass backdrop under the floating nav, copy left, illustrated topic panel right */
-  .post-head { position: relative; overflow: hidden; margin-top: calc(-1 * var(--header-h)); padding: calc(var(--header-h) + 64px) 0 72px; }
-  .head-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 56px; align-items: center; }
-  .post-head h1 { font-size: clamp(34px, 4.2vw, 56px); font-weight: 400; line-height: 1.12; letter-spacing: -.01em; text-transform: none; margin-bottom: 20px; text-wrap: balance; }
-  .post-head .lead { max-width: 620px; color: var(--mut-2); }
-  .back { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px; margin-bottom: 28px; text-decoration: none;
-    font: 600 13px var(--sans); color: var(--green); background: rgba(255, 255, 255, .7); border: 1px solid var(--line-2); backdrop-filter: blur(8px); transition: background .2s, border-color .2s; }
-  .back:hover { background: #fff; border-color: rgba(44, 82, 145, .4); }
-  .meta { font-size: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; color: var(--mut); }
-  .tg { color: #fff; background: var(--grad); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 10.5px; padding: 6px 10px; border-radius: 999px; }
-  .sep { width: 4px; height: 4px; border-radius: 50%; background: var(--line-2); }
-  .art { position: relative; aspect-ratio: 1; max-width: 340px; width: 100%; justify-self: end; display: grid; place-items: center; border-radius: 32px; overflow: hidden;
-    background: radial-gradient(45% 55% at 25% 20%, rgba(143, 186, 255, .85), transparent 70%), radial-gradient(50% 60% at 85% 85%, rgba(79, 143, 234, .6), transparent 70%), linear-gradient(130deg, #eaf2ff, #cfe0fb);
-    border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 30px 60px -34px rgba(44, 82, 145, .55); }
-  .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .7); }
-  .r1 { width: 74%; aspect-ratio: 1; } .r2 { width: 50%; aspect-ratio: 1; border-style: dashed; border-color: rgba(44, 82, 145, .25); animation: spin 50s linear infinite; }
-  @keyframes spin { to { rotate: 360deg; } }
-  .art .disc { position: relative; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; color: var(--green);
-    background: rgba(255, 255, 255, .75); border: 1px solid #fff; backdrop-filter: blur(10px); box-shadow: 0 20px 40px -18px rgba(44, 82, 145, .6); }
-  .art-lbl { position: absolute; bottom: 22px; font: 700 11px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--green); }
-  @media (max-width: 860px) { .head-grid { grid-template-columns: 1fr; } .art { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .r2 { animation: none; } }
-  .hero-img { margin-top: 40px; }
-  .hero-img :global(img) { width: 100%; border-radius: 24px; }
+  .progress { position: fixed; z-index: 70; top: 0; left: 0; height: 2px; width: 100%; background: var(--gold); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+  .ahead { display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: 56px; align-items: center; padding-top: 150px; padding-bottom: 20px; }
+  .crumb { font-size: 13px; color: var(--mut); margin-bottom: 18px; }
+  .crumb a { text-decoration: none; } .crumb a:hover { text-decoration: underline; }
+  h1 { font-size: clamp(36px, min(4.2vw, 8vh), 64px); margin: 0 0 20px; text-wrap: balance; }
+  .dek { max-width: 600px; color: var(--mut-2); font-size: 18px; }
+  .meta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--mut); margin: 22px 0 0; }
+  .t { font-weight: 600; letter-spacing: .16em; text-transform: uppercase; font-size: 11px; color: var(--gold-d); }
+  .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--gold); }
+  .cover { aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; background: var(--cream); box-shadow: 0 30px 60px -40px rgba(41, 42, 39, .55); }
+  .cover :global(img) { width: 100%; height: 100%; object-fit: cover; }
 
-  .body-wrap { max-width: calc(68ch + 48px); padding-top: 56px; padding-bottom: 110px; }
-  .prose { font-size: 18px; line-height: 1.8; color: var(--mut-2); }
+  .body { display: grid; grid-template-columns: 220px minmax(0, 680px) 240px; gap: 56px; justify-content: center; padding: 70px 5vw 60px; }
+  .toc { position: sticky; top: 110px; align-self: start; font-size: 14px; }
+  .toc b { display: block; font: 600 11px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-d); margin-bottom: 12px; }
+  .toc a { display: block; padding: 7px 0 7px 14px; border-left: 1px solid var(--line); text-decoration: none; color: var(--mut); transition: color .3s, border-color .3s; }
+  .toc a:hover, .toc a.cur { color: var(--char); border-color: var(--gold); }
+  .r { position: sticky; top: 110px; align-self: start; }
+  .side { padding: 22px; border-radius: 20px; background: var(--paper); border: 1px solid var(--line); text-align: center; }
+  .sc { position: relative; height: 150px; }
+  .sc :global(.cv) { position: absolute; top: 0; width: 96px; left: calc(50% - 48px); }
+  .sc :global(.k0:not(:only-child)) { left: calc(50% - 84px); transform: rotate(-5deg); z-index: 1; }
+  .sc :global(.k1) { left: calc(50% - 12px); transform: rotate(4deg) translateY(6px); }
+  .side h3 { font-size: 22px; margin: 14px 0 6px; }
+  .side p { color: var(--mut); font-size: 13px; margin: 0 0 16px; }
+
+  .prose { font-size: 18px; line-height: 1.75; color: #3d3933; }
+  .prose > :global(p:first-child::first-letter) { float: left; font: 400 74px/.85 var(--display); color: var(--olive); margin: 8px 12px 0 0; }
   .prose :global(p) { margin: 0 0 22px; }
-  .prose > :global(p:first-child) { font-size: 20px; line-height: 1.7; color: var(--text); }
-  .prose :global(h2) { font-size: clamp(26px, 3vw, 34px); margin: 56px 0 16px; line-height: 1.15; letter-spacing: 0; padding-top: 22px; border-top: 1px solid var(--line); }
-  .prose :global(h3) { font-size: 24px; margin: 40px 0 14px; }
-  .prose :global(a) { color: var(--green); text-underline-offset: 3px; }
-  .prose :global(strong) { color: var(--text); }
-  .prose :global(ul), .prose :global(ol) { padding-left: 1.3em; margin: 0 0 24px; }
-  .prose :global(li) { margin-bottom: 10px; }
-  .prose :global(li::marker) { color: var(--green); }
-  .prose :global(blockquote) { margin: 40px 0; padding: 26px 30px; border-left: 3px solid var(--green); background: var(--surface); border-radius: 0 18px 18px 0; font: 600 24px/1.35 var(--display); color: var(--text); letter-spacing: -.01em; }
+  .prose :global(h2) { font-size: clamp(28px, 2.6vw, 36px); font-weight: 400; margin: 48px 0 14px; scroll-margin-top: 110px; }
+  .prose :global(h3) { font-size: 24px; margin: 36px 0 12px; }
+  .prose :global(strong) { color: var(--char); }
+  .prose :global(a) { color: var(--olive); text-underline-offset: 3px; text-decoration-color: rgba(98, 106, 81, .4); }
+  .prose :global(a:hover) { text-decoration-color: var(--olive); }
+  .prose :global(ul), .prose :global(ol) { padding-left: 20px; margin: 0 0 24px; }
+  .prose :global(li) { margin: 10px 0; }
+  .prose :global(li::marker) { color: var(--gold); }
+  .prose :global(blockquote) { margin: 40px 0; padding: 6px 0 6px 26px; border-left: 2px solid var(--gold); font: italic 400 clamp(24px, 2.2vw, 30px)/1.35 var(--display); color: var(--char); }
   .prose :global(blockquote p) { margin: 0; }
-  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 30px 0; font-size: 15.5px; display: block; overflow-x: auto; }
-  .prose :global(th), .prose :global(td) { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); }
-  .prose :global(th) { color: var(--text); font-family: var(--display); background: var(--surface); }
-  .prose :global(em) { color: var(--mut); }
-  .prose :global(p:last-child em) { display: block; font-size: 14px; line-height: 1.6; padding: 16px 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-style: normal; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 30px 0; font-size: 15px; display: block; overflow-x: auto; border-radius: 18px; border: 1px solid var(--line); background: var(--paper); }
+  .prose :global(th) { text-align: left; font: 600 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-d); background: var(--cream); }
+  .prose :global(th), .prose :global(td) { padding: 14px 18px; }
+  .prose :global(tr + tr td) { border-top: 1px solid var(--line); }
+  .prose :global(p:last-child em) { display: block; font-size: 14px; color: var(--mut); border-top: 1px solid var(--line); padding-top: 22px; }
   .prose :global(hr) { border: 0; height: 1px; background: var(--line); margin: 48px 0; }
 
-  .signup { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; margin-top: 64px; padding: 40px; border-color: rgba(79, 143, 234, .4); background: radial-gradient(100% 100% at 100% 0%, rgba(79, 143, 234, .14), transparent 60%), var(--surface); }
-  .signup h2 { font-size: 28px; line-height: 1.15; }
-  .sb { perspective: 1200px; }
-  .more-h { margin-bottom: 40px; }
-  .posts { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  @media (max-width: 700px) {
-    .signup { grid-template-columns: 1fr; padding: 30px 22px; }
-    .sb { display: none; }
+  .keep { padding: 70px 24px 90px; }
+  .keep h2 { font-size: clamp(30px, 3vw, 44px); text-align: center; margin-bottom: 30px; }
+  .kgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .kc { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; padding: 14px; border-radius: 22px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; transition: transform .5s var(--ease), border-color .5s; }
+  .kc:hover { transform: translateY(-3px); border-color: rgba(182, 154, 101, .45); }
+  .kc .img { aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--cream); }
+  .kc .img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .kc h3 { font-size: 22px; margin: 8px 0 0; }
+
+  @media (max-width: 1100px) { .body { grid-template-columns: minmax(0, 680px) 230px; } .toc { display: none; } }
+  @media (max-width: 900px) {
+    .ahead { grid-template-columns: 1fr; gap: 30px; padding-top: 120px; }
+    .cover { order: -1; }
+    .body { grid-template-columns: 1fr; padding: 44px 24px 30px; gap: 30px; }
+    .r { position: static; }
     .prose { font-size: 17px; }
-    .posts { grid-template-columns: 1fr; }
+    .kgrid { grid-template-columns: 1fr; }
+    .kc { grid-template-columns: 100px 1fr; }
   }
 </style>
+
+<script>
+  // reading progress + current section in the contents list
+  const prose = document.querySelector<HTMLElement>('[data-prose]');
+  const bar = document.querySelector<HTMLElement>('[data-progress]');
+  if (prose && bar) {
+    const heads = [...prose.querySelectorAll<HTMLElement>('h2[id]')];
+    const links = document.querySelectorAll<HTMLAnchorElement>('.toc a');
+    const tick = () => {
+      const r = prose.getBoundingClientRect();
+      bar.style.setProperty('--p', Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))).toFixed(3));
+      const cur = heads.filter((h) => h.getBoundingClientRect().top < 160).pop();
+      links.forEach((a) => a.classList.toggle('cur', !!cur && a.hash === '#' + cur.id));
+    };
+    addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true });
+    tick();
+  }
+</script>

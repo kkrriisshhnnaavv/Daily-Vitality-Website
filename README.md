@@ -120,10 +120,14 @@ It appears on `/blog`, on the home page, and in `/rss.xml` after the next deploy
 - [x] Domain `getdailyvitality.com` connected (GoDaddy DNS → Netlify, HTTPS).
 - [ ] Point the Instagram bot at `/ig/free-guide`.
 - [ ] Check the Kit automation sends the PDF, and the welcome email's "See the bundle" button links to `/shop/complete-collection`.
-- [ ] The welcome email still uses the old navy/gold style. Restyle it in Kit to match.
+- [ ] The welcome email still uses the old navy/gold style. Restyle it in Kit to match the earth palette.
 
-**Background video**
-- Clips in `public/video/` are from Pexels (free for commercial use, no attribution required): water light 3963420 (home hero), leaf shadows 7815411 and palm shadow 5732088 (soft section backgrounds via `ShadowBg.astro`: home “why”, home offers, shop pairs, guide/pair “who it's for”).
+**Design (v5 earth, 18 Dec 2026)**
+- [ ] Confirm the licence of the home video source (`assets/video/hero-meditate.mp4` → `public/video/hero-loop.mp4`, 4.3 MB). Consider a lighter mobile version.
+- [ ] The shop hero photo (`src/assets/shop-hero.jpg`) shows book titles we don't sell (“The Longevity Blueprint”, “Sleep & Recovery”…). Replace or retouch before launch.
+- [ ] Journal photos are only ~380 px wide (cut from a collage). Swap in full-size exports with the same file names in `src/assets/journal/`.
+- [ ] The downloadable ebook PDFs still use the old navy/gold covers; the site shows earth recolours.
+- Older ambient clips (water, leaves, palm, dawn-lake) moved to `assets/video/` and are no longer deployed.
 
 **Search & discovery**
 - [x] XML sitemap (`/sitemap-index.xml`), `robots.txt`, `/llms.txt`, Open Graph + Twitter tags, Organization/WebSite structured data.
@@ -134,7 +138,7 @@ It appears on `/blog`, on the home page, and in `/rss.xml` after the next deploy
 **Content**
 - [ ] `/about`: write the real brand story (4 `TODO` markers).
 - [ ] Review the product copy in `ebooks.ts` (intros, "what's inside", "who it's for").
-- [ ] Review the two blog posts. Their claims are sourced and linked, but have a qualified person check them before publishing.
+- [ ] Review the five journal posts. Their claims are sourced and linked, but have a qualified person check them before publishing.
 
 **Legal (templates, not legal advice)**
 - [ ] `/privacy`, `/terms`, `/disclaimer`: fill every `TODO`, add dates, have them reviewed. Include the UK/EU 14-day digital-content rule in the refund policy.

@@ -3,6 +3,7 @@ title: "How much protein do you actually need? A plain-English guide"
 description: "The official minimum, what research suggests for active people and older adults, and why how you spread protein across the day matters too."
 tag: "Protein"
 pubDate: 2026-11-20
+heroImage: ../../assets/journal/journal-protein.jpg
 ---
 
 Protein advice ranges from “you get plenty already” to “eat a chicken breast every two hours.” Both can’t be right. The honest answer is that it depends on who you are, and the research gives some useful guide rails.

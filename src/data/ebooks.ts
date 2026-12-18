@@ -10,12 +10,12 @@
  * Single guides keep `price: null`.
  */
 import type { ImageMetadata } from 'astro';
-import coverBlood from '../assets/covers/cover-blood.jpg';
-import coverMeta from '../assets/covers/cover-meta.jpg';
-import coverFast from '../assets/covers/cover-fast.jpg';
-import coverProtein from '../assets/covers/cover-protein.jpg';
-import coverSupp from '../assets/covers/cover-supp.jpg';
-import coverSurprise from '../assets/covers/cover-surprise.jpg';
+import coverBlood from '../assets/earth/cover-blood.jpg';
+import coverMeta from '../assets/earth/cover-meta.jpg';
+import coverFast from '../assets/earth/cover-fast.jpg';
+import coverProtein from '../assets/earth/cover-protein.jpg';
+import coverSupp from '../assets/earth/cover-supp.jpg';
+import coverSurprise from '../assets/earth/cover-surprise.jpg';
 
 export const CURRENCY = 'USD';
 

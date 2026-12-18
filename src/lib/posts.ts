@@ -22,3 +22,9 @@ export function tagIcon(tag?: string): 'drop' | 'dumbbell' | 'pulse' | 'moon' | 
   const map = { 'Blood work': 'drop', Protein: 'dumbbell', Fitness: 'pulse', Sleep: 'moon', Connection: 'people' } as const;
   return map[tag as keyof typeof map] ?? 'leaf';
 }
+
+/** Where each topic's photo keeps its subject in frame when cropped. */
+export function photoPos(tag?: string): string {
+  const map: Record<string, string> = { Connection: '50% 40%', Sleep: '40% 50%', Fitness: '50% 45%', 'Blood work': '55% 55%', Protein: '50% 50%' };
+  return map[tag ?? ''] ?? '50% 50%';
+}

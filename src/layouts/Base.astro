@@ -6,7 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import LegalFooter from '../components/LegalFooter.astro';
 import { SITE } from '../config';
-import defaultOg from '../assets/covers/cover-blood.jpg';
+import defaultOg from '../assets/earth/cover-blood.jpg';
 
 interface Props {
   title: string;
@@ -16,9 +16,13 @@ interface Props {
   variant?: 'full' | 'funnel';
   noindex?: boolean;
   type?: 'website' | 'article';
+  /** true when the page's first section runs under the floating nav (it sets its own top padding) */
+  bleed?: boolean;
+  /** home page: the nav starts clear over the hero video */
+  overlay?: boolean;
 }
 
-const { title, description = SITE.description, image = defaultOg, variant = 'full', type = 'website' } = Astro.props;
+const { title, description = SITE.description, image = defaultOg, variant = 'full', type = 'website', bleed = false, overlay = false } = Astro.props;
 const noindex = Astro.props.noindex || variant === 'funnel';
 
 const fullTitle = title === SITE.name ? `${SITE.name} | ${SITE.tagline}` : `${title} | ${SITE.name}`;
@@ -35,7 +39,7 @@ const ogUrl = new URL(og.src, Astro.site);
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f6f1e8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} blog`} href="/rss.xml" />
@@ -71,7 +75,7 @@ const ogUrl = new URL(og.src, Astro.site);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Josefin+Sans:wght@300;400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600;700&display=swap"
     />
     <script is:inline>
       document.documentElement.classList.add('js');
@@ -85,8 +89,8 @@ const ogUrl = new URL(og.src, Astro.site);
   </head>
   <body class={`v-${variant}`}>
     <a class="skip" href="#main">Skip to content</a>
-    <Header variant={variant} />
-    <main id="main">
+    <Header variant={variant} overlay={overlay} />
+    <main id="main" class:list={{ pad: !bleed }}>
       <slot />
     </main>
     {variant === 'full' ? <Footer /> : <LegalFooter />}

@@ -3,6 +3,7 @@ title: "Your blood work came back “normal.” Here’s what that actually mean
 description: "Lab reference ranges describe the middle of a population, not the target for your health. Here’s how to read “within range” with a little more context."
 tag: "Blood work"
 pubDate: 2026-11-24
+heroImage: ../../assets/journal/journal-bloodwork.jpg
 ---
 
 You get your results back. Every line is black, not red. The portal says *within normal limits*. Done.

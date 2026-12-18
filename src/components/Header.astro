@@ -1,42 +1,36 @@
 ---
 /**
- * Floating smoked-glass nav: icon + label tabs, with a raised glass "lens" that sits on the
- * current page and glides to whichever tab is hovered or focused.
+ * Floating ivory pill nav. With `overlay` (home) it starts clear over the hero video and turns into the pill
+ * once you scroll; the home page also toggles `.ondark` while the scene behind it is dark.
  */
 import Logo from './Logo.astro';
-import Icon from './Icon.astro';
 
-interface Props { variant?: 'full' | 'funnel' }
-const { variant = 'full' } = Astro.props;
+interface Props { variant?: 'full' | 'funnel'; overlay?: boolean }
+const { variant = 'full', overlay = false } = Astro.props;
 
 const nav = [
-  { href: '/', label: 'Home', icon: 'home' },
-  { href: '/shop', label: 'Shop', icon: 'bag' },
-  { href: '/shop#bundles', label: 'Bundles', icon: 'layers' },
-  { href: '/blog', label: 'Blog', icon: 'book' },
-  { href: '/about', label: 'About', icon: 'info' },
-] as const;
+  { href: '/', label: 'Home' },
+  { href: '/shop', label: 'Shop' },
+  { href: '/shop#pairs', label: 'Pairs' },
+  { href: '/blog', label: 'Journal' },
+  { href: '/about', label: 'About' },
+];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const current = (href: string) => href === path || (href === '/blog' && path.startsWith('/blog/'));
+const current = (href: string) => href === path || (href !== '/' && !href.includes('#') && path.startsWith(href + '/'));
 const isFull = variant === 'full';
 ---
-<header class:list={['site-header', { solo: !isFull }]}>
+<header class:list={['site-header', { solo: !isFull, overlay, pill: !overlay }]} data-header>
   <div class="bar">
     <Logo link={isFull} />
     {isFull && (
       <>
         <nav id="site-nav" class="nav" aria-label="Main">
-          <ul data-tabs>
-            <span class="lens" aria-hidden="true"></span>
+          <ul>
             {nav.map((n) => (
-              <li>
-                <a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>
-                  <Icon name={n.icon} size={17} /><span>{n.label}</span>
-                </a>
-              </li>
+              <li><a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>
             ))}
           </ul>
-          <a class="cta" href="/#free-guide"><span class="ping" aria-hidden="true"></span>Free guide</a>
+          <a class="btn sm cta" href="/#free-guide">Free guide</a>
         </nav>
         <button class="toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="sr-only">Menu</span>
@@ -48,100 +42,59 @@ const isFull = variant === 'full';
 </header>
 
 <style>
-  .site-header { position: sticky; top: 0; z-index: 60; height: var(--header-h); padding-top: 12px; pointer-events: none; }
-  /* smoked navy glass, with a light rim on top like real glass */
+  .site-header { position: fixed; z-index: 60; top: 14px; left: 0; right: 0; pointer-events: none; }
   .bar {
-    pointer-events: auto; width: min(1180px, calc(100% - 32px)); height: 64px; margin: 0 auto; padding: 0 10px 0 14px;
+    pointer-events: auto; width: min(1240px, calc(100% - 28px)); margin: 0 auto; padding: 8px 8px 8px 16px;
     display: flex; align-items: center; justify-content: space-between; gap: 20px; border-radius: 999px;
-    background: linear-gradient(180deg, rgba(36, 58, 98, .82), rgba(16, 30, 56, .86));
-    border: 1px solid rgba(255, 255, 255, .14);
-    backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(0, 0, 0, .25), 0 16px 40px -16px rgba(16, 30, 56, .55);
+    border: 1px solid transparent; color: var(--char); transition: background .6s, border-color .6s, box-shadow .6s, color .6s;
   }
-  .solo .bar { justify-content: center; width: auto; max-width: max-content; padding: 0 24px; }
-  .bar :global(.logo) { color: #fff; }
-  .bar :global(.logo .em) { background: #fff; }
-  .nav { display: flex; align-items: center; gap: 14px; }
+  .pill .bar { background: rgba(246, 241, 232, .82); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    border-color: rgba(57, 53, 47, .08); box-shadow: 0 10px 30px -22px rgba(41, 42, 39, .45); }
+  .ondark .bar { color: #fff; }
+  .ondark.pill .bar { background: rgba(20, 18, 15, .3); border-color: rgba(255, 255, 255, .14); }
+  .bar :global(.logo) { color: inherit; }
+  .solo .bar { justify-content: center; width: auto; max-width: max-content; padding: 8px 24px; }
+  .nav { display: flex; align-items: center; gap: 30px; }
+  ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
+  ul a { font: 500 14px/1 var(--sans); text-decoration: none; opacity: .8; padding: 6px 0; border-bottom: 1px solid transparent; transition: opacity .3s, border-color .3s; }
+  ul a:hover { opacity: 1; }
+  ul a[aria-current='page'] { opacity: 1; border-bottom-color: currentColor; }
+  .ondark .cta { background: var(--ivory); color: var(--esp); }
 
-  ul { position: relative; display: flex; gap: 2px; list-style: none; margin: 0; padding: 4px; }
-  ul a { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px;
-    font: 500 14.5px/1 var(--sans); color: rgba(226, 234, 248, .78); text-decoration: none; transition: color .3s; }
-  ul a :global(svg) { opacity: .85; }
-  ul a:hover, ul a:focus-visible, ul a[aria-current='page'] { color: #fff; }
-  /* the glass lens: raised pill with a bright gradient rim */
-  .lens { position: absolute; z-index: 0; top: 4px; left: 0; height: 44px; width: 0; border-radius: 999px; opacity: 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .06));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 0 0 1px rgba(255, 255, 255, .18), 0 6px 16px -6px rgba(0, 0, 0, .5);
-    transition: transform .5s cubic-bezier(.34, 1.4, .64, 1), width .5s cubic-bezier(.34, 1.4, .64, 1), opacity .3s; }
-  .lens::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
-    background: linear-gradient(120deg, rgba(255, 255, 255, .9), rgba(184, 212, 255, .2) 40%, rgba(255, 255, 255, .05) 60%, rgba(184, 212, 255, .7));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-  /* without JS, the current tab still gets a plain glass pill */
-  ul:not(.live) a[aria-current='page'] { background: rgba(255, 255, 255, .12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
-
-  .cta { position: relative; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px; border-radius: 999px; text-decoration: none;
-    font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #16294a;
-    background: linear-gradient(180deg, #fff, #dbe7ff); box-shadow: inset 0 -1px 0 rgba(44, 82, 145, .25), 0 8px 20px -10px rgba(0, 0, 0, .5); transition: transform .3s, box-shadow .3s; }
-  .cta:hover { transform: translateY(-1px); box-shadow: inset 0 -1px 0 rgba(44, 82, 145, .25), 0 12px 24px -10px rgba(0, 0, 0, .55); }
-  .ping { width: 7px; height: 7px; border-radius: 50%; background: #4f8fea; box-shadow: 0 0 0 0 rgba(79, 143, 234, .6); animation: ping 2.4s infinite; }
-  @keyframes ping { 70% { box-shadow: 0 0 0 7px rgba(79, 143, 234, 0); } 100% { box-shadow: 0 0 0 0 rgba(79, 143, 234, 0); } }
-
-  .toggle { display: none; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .08); cursor: pointer; place-items: center; }
+  .toggle { display: none; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; cursor: pointer; place-items: center; color: inherit; }
+  .ondark .toggle { border-color: rgba(255, 255, 255, .35); }
   .bars { display: grid; gap: 6px; width: 18px; }
-  .bars i { display: block; height: 1.5px; background: #fff; transition: transform .3s var(--ease); }
+  .bars i { display: block; height: 1.5px; background: currentColor; transition: transform .3s var(--ease); }
   .toggle[aria-expanded='true'] .bars i:first-child { transform: translateY(3.75px) rotate(45deg); }
   .toggle[aria-expanded='true'] .bars i:last-child { transform: translateY(-3.75px) rotate(-45deg); }
 
-  @media (max-width: 960px) {
+  @media (max-width: 900px) {
     .toggle { display: grid; }
     .nav {
-      position: fixed; top: calc(var(--header-h) + 4px); left: 16px; right: 16px; flex-direction: column; align-items: stretch; gap: 12px; padding: 14px;
-      border-radius: 28px; background: linear-gradient(180deg, rgba(36, 58, 98, .94), rgba(16, 30, 56, .96));
-      border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(22px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 30px 60px -20px rgba(16, 30, 56, .6);
+      position: fixed; top: 84px; left: 14px; right: 14px; flex-direction: column; align-items: stretch; gap: 12px; padding: 14px;
+      border-radius: 26px; background: var(--ivory); color: var(--char); border: 1px solid var(--line); box-shadow: 0 30px 60px -24px rgba(41, 42, 39, .45);
       visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .3s, transform .3s var(--ease), visibility 0s .3s;
     }
     .nav.open { visibility: visible; opacity: 1; transform: none; transition: opacity .3s, transform .3s var(--ease); }
-    ul { flex-direction: column; gap: 4px; }
-    ul a { height: 52px; font-size: 17px; padding: 0 18px; }
-    .lens { display: none; }
-    ul a[aria-current='page'] { background: rgba(255, 255, 255, .12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
-    .cta { justify-content: center; height: 52px; }
+    ul { flex-direction: column; gap: 0; }
+    ul a { display: block; padding: 15px 10px; font-size: 18px; font-family: var(--display); border-bottom: 1px solid var(--line); }
+    ul a[aria-current='page'] { border-bottom-color: var(--line); color: var(--olive); }
+    .cta, .ondark .cta { background: var(--esp); color: var(--ivory); min-height: 52px; }
   }
-  @media (prefers-reduced-motion: reduce) { .lens { transition: none; } .ping { animation: none; } }
 </style>
 
 <script>
-  const btn = document.querySelector<HTMLButtonElement>('.site-header .toggle');
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const btn = header?.querySelector<HTMLButtonElement>('.toggle');
   const nav = document.getElementById('site-nav');
   if (btn && nav) {
-    const set = (open: boolean) => {
-      btn.setAttribute('aria-expanded', String(open));
-      nav.classList.toggle('open', open);
-    };
+    const set = (open: boolean) => { btn.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open); };
     btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
     nav.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
   }
-
-  // glass lens: rests on the current tab, glides to the hovered/focused one
-  const tabs = document.querySelector<HTMLElement>('[data-tabs]');
-  const lens = tabs?.querySelector<HTMLElement>('.lens');
-  if (tabs && lens) {
-    const links = [...tabs.querySelectorAll<HTMLAnchorElement>('a')];
-    const home = links.find((a) => a.getAttribute('aria-current') === 'page');
-    const moveTo = (a?: HTMLElement) => {
-      if (!a) { lens.style.opacity = '0'; return; }
-      lens.style.width = `${a.offsetWidth}px`;
-      lens.style.transform = `translateX(${a.offsetLeft}px)`;
-      lens.style.opacity = '1';
-    };
-    tabs.classList.add('live');
-    links.forEach((a) => { a.addEventListener('mouseenter', () => moveTo(a)); a.addEventListener('focus', () => moveTo(a)); });
-    tabs.addEventListener('mouseleave', () => moveTo(home));
-    tabs.addEventListener('focusout', () => moveTo(home));
-    // place it without the slide on first paint
-    lens.style.transition = 'none'; moveTo(home); lens.offsetWidth; lens.style.transition = '';
-    addEventListener('resize', () => moveTo(home));
-    document.fonts?.ready.then(() => moveTo(home));
+  if (header?.classList.contains('overlay')) {
+    const tick = () => header.classList.toggle('pill', scrollY > 40);
+    addEventListener('scroll', tick, { passive: true }); tick();
   }
 </script>

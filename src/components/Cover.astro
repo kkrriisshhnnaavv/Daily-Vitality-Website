@@ -1,0 +1,11 @@
+---
+/** Flat book cover with a spine shadow (styles: .cv in global.css). `w` = display width in px. */
+import { Image } from 'astro:assets';
+import { coverOf } from '../data/ebooks';
+
+interface Props { book: { cover: string; title: string }; w?: number; alt?: boolean; class?: string; style?: string; eager?: boolean }
+const { book, w = 160, alt = false, class: cls, style, eager = false } = Astro.props;
+---
+<span class:list={['cv', cls]} style={style}>
+  <Image src={coverOf(book)} alt={alt ? `Cover of ${book.title}` : ''} width={w} widths={[w, Math.min(w * 2, 900)]} sizes={`${w}px`} loading={eager ? 'eager' : 'lazy'} />
+</span>

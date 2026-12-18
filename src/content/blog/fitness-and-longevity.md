@@ -3,6 +3,7 @@ title: "Your fitness may be one of the strongest longevity signals you have"
 description: "What large studies show about cardiorespiratory fitness, daily steps and lifespan, and simple ways to improve your fitness at any age."
 tag: "Fitness"
 pubDate: 2026-11-26
+heroImage: ../../assets/journal/journal-fitness.jpg
 ---
 
 Ask people what predicts a long life and most will say diet, genes or cholesterol. Few mention how fit they are. Yet in large studies, **cardiorespiratory fitness**, how well your heart and lungs supply oxygen during effort, stands out as one of the clearest signals there is.

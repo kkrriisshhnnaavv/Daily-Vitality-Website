@@ -3,6 +3,7 @@ title: "The longevity habit nobody puts on a supplement label: other people"
 description: "What research shows about social connection, loneliness and lifespan, and small, realistic ways to strengthen your connections."
 tag: "Connection"
 pubDate: 2026-11-30
+heroImage: ../../assets/journal/journal-connection.jpg
 ---
 
 Longevity conversations tend to focus on what you eat, how you move and what your labs say. One of the strongest signals in the research gets far less attention: **the people around you**.

@@ -3,6 +3,7 @@ title: "Sleep and longevity: why 7 hours is the number to protect"
 description: "What the research says about sleep duration and long-term health, why both too little and too much show up in the data, and habits that make good sleep easier."
 tag: "Sleep"
 pubDate: 2026-11-28
+heroImage: ../../assets/journal/journal-sleep.jpg
 ---
 
 Sleep is often the first thing we trade away when life gets busy. The research suggests it’s one of the last things we should.
