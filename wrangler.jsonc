@@ -1,0 +1,10 @@
+// Cloudflare Workers: serve the static Astro build. Having this file stops Wrangler's
+// auto-setup from injecting the Cloudflare SSR adapter (which broke the build).
+{
+  "name": "daily-vitality-website",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
