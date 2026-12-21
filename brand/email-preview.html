@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kit email preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<body style="margin:0;background:#F6F1E8">
+<div id="mail" style="max-width:600px;margin:0 auto;padding:24px 12px"></div>
+<script>
+// Local preview only: shows both blocks around a stand-in for Kit's download button.
+fetch('email-blocks.html').then(r=>r.text()).then(h=>{
+  h=h.replaceAll('https://getdailyvitality.com/email/','../public/email/');
+  const [b1,b2]=h.split(/<!-- ═+ BLOCK 2/);
+  const btn='<table role="presentation" width="100%" style="background:#FBF8F2"><tr><td align="center" style="padding:10px 0 22px"><a style="display:inline-block;padding:15px 30px;border-radius:999px;background:#39352F;color:#F6F1E8;font:bold 15px Arial;text-decoration:none">Download your cheat sheet</a></td></tr></table>';
+  document.getElementById('mail').innerHTML=b1+btn+'<!-- BLOCK 2'+b2;
+});
+</script>
