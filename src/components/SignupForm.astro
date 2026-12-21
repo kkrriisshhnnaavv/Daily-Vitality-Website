@@ -3,8 +3,10 @@
  * Free-guide email form → Kit (form ID in src/config.ts).
  * mode="inline"   (public site): shows a success message in place, no redirect.
  * mode="redirect" (Instagram funnel): sets a session flag and redirects to /ig/thanks.
+ * While WAITLIST is on, the wording says it also joins the First Edition list (same Kit form: the list IS the waitlist).
+ * pair: sends the pair the finder picked as Kit custom field "pair_choice" (create that field in Kit; ignored until then).
  */
-import { KIT_FORM_ACTION } from '../config';
+import { KIT_FORM_ACTION, WAITLIST } from '../config';
 
 interface Props {
   id: string;
@@ -12,8 +14,12 @@ interface Props {
   button?: string;
   label?: string;
   class?: string;
+  pair?: string;
 }
-const { id, mode = 'inline', button = 'Send me the guide', label = 'Your email', class: cls } = Astro.props;
+const { id, mode = 'inline', button = 'Send me the guide', label = 'Your email', class: cls, pair } = Astro.props;
+const fine = WAITLIST
+  ? 'Get the Blood Work Cheat Sheet free when you join, plus our newsletter. Unsubscribe anytime.'
+  : 'Free PDF, delivered to your inbox. You’ll also get the Daily Vitality newsletter. Unsubscribe anytime.';
 ---
 <div class:list={['signup', cls]} data-signup={mode}>
   <form class="form kit-form" action={KIT_FORM_ACTION} method="post">
@@ -22,15 +28,25 @@ const { id, mode = 'inline', button = 'Send me the guide', label = 'Your email',
       <input id={id} name="email_address" type="email" autocomplete="email" placeholder="you@email.com" required />
       <button class="btn" type="submit">{button} <span class="ic" aria-hidden="true">→</span></button>
     </div>
-    <p class="fine">Free PDF, delivered to your inbox. You’ll also get the Daily Vitality newsletter. Unsubscribe anytime.</p>
+    {pair && <input type="hidden" name="fields[pair_choice]" value={pair} />}
+    <p class="fine">{fine}</p>
   </form>
   <div class="done" role="status" aria-live="polite" hidden>
     <span class="tick" aria-hidden="true">
       <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"></circle><path d="M15 27l7.5 7.5L37 19"></path></svg>
     </span>
     <div>
-      <p class="d1">Check your inbox.</p>
-      <p class="d2">Your Blood Work Cheat Sheet is on its way. Can’t see it in a few minutes? Look in promotions or spam.</p>
+      {WAITLIST ? (
+        <>
+          <p class="d1">You’re on the First Edition list.</p>
+          <p class="d2">Your Blood Work Cheat Sheet is on its way. On launch day you’ll get a private link, 24 hours before anyone else. Can’t see the email? Check promotions or spam.</p>
+        </>
+      ) : (
+        <>
+          <p class="d1">Check your inbox.</p>
+          <p class="d2">Your Blood Work Cheat Sheet is on its way. Can’t see it in a few minutes? Look in promotions or spam.</p>
+        </>
+      )}
     </div>
   </div>
 </div>

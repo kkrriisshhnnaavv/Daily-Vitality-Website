@@ -1,21 +1,22 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/logo.png';
+/** Seal emblem + "DAILY Vitality" (scripts/make-logo.mjs). Ink follows currentColor; ring and swoosh follow --logo-gold. */
+import lockup from '../assets/brand/logo-lockup.svg?raw';
 import { SITE } from '../config';
 
-interface Props { size?: number; link?: boolean; emblem?: boolean }
-const { size = 40, link = true, emblem = true } = Astro.props;
+interface Props { size?: number; link?: boolean }
+const { size = 58, link = true } = Astro.props;
 const Tag = link ? 'a' : 'span';
+// header and footer both inline the logo: give each copy its own mask ids
+const uid = 'l' + Math.random().toString(36).slice(2, 8);
+const html = lockup.replace(/(id="|url\(#)dv/g, `$1${uid}`);
 ---
-<Tag class="logo" href={link ? '/' : undefined} aria-label={link ? `${SITE.name}, home` : undefined}>
-  {emblem && <Image src={logo} alt={link ? '' : `${SITE.name} logo`} width={size} height={size} class="em" loading="eager" />}
-  <span class="wm">Daily Vitality</span>
+<Tag class="logo" href={link ? '/' : undefined} aria-label={link ? `${SITE.name}, home` : `${SITE.name}`} role={link ? undefined : 'img'} style={`--logo-h:${size}px`}>
+  <Fragment set:html={html} />
 </Tag>
 
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
-  .em { border-radius: 50%; }
-  .wm { font: 500 17px/1 var(--display); letter-spacing: .3em; text-transform: uppercase; white-space: nowrap; }
-  .pt { color: var(--green); }
-  @media (max-width: 900px) { .wm { font-size: 14px; letter-spacing: .16em; } }
+  .logo { display: inline-flex; align-items: center; text-decoration: none; color: var(--esp); line-height: 0; }
+  .logo :global(svg) { height: var(--logo-h); width: auto; display: block; }
+  :global(.ondark) .logo, :global(.on-dark) .logo, :global(footer) .logo { --logo-gold: #D9C08E; color: var(--ivory); }
+  @media (max-width: 900px) { .logo :global(svg) { height: calc(var(--logo-h) * .84); } }
 </style>

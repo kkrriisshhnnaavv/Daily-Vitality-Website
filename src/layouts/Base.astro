@@ -5,6 +5,7 @@ import type { ImageMetadata } from 'astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import LegalFooter from '../components/LegalFooter.astro';
+import { WAITLIST } from '../config';
 import { SITE } from '../config';
 import defaultOg from '../assets/earth/cover-blood.jpg';
 
@@ -40,6 +41,7 @@ const ogUrl = new URL(og.src, Astro.site);
     {!noindex && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#f6f1e8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} blog`} href="/rss.xml" />
@@ -64,7 +66,7 @@ const ogUrl = new URL(og.src, Astro.site);
       <script type="application/ld+json" set:html={JSON.stringify({
         '@context': 'https://schema.org',
         '@graph': [
-          { '@type': 'Organization', name: SITE.name, url: Astro.site?.href, logo: new URL('/apple-touch-icon.png', Astro.site).href, slogan: SITE.tagline },
+          { '@type': 'Organization', name: SITE.name, url: Astro.site?.href, logo: new URL('/apple-touch-icon.png', Astro.site).href, slogan: SITE.tagline, sameAs: [SITE.instagram] },
           { '@type': 'WebSite', name: SITE.name, url: Astro.site?.href, description: SITE.description },
         ],
       })} />
@@ -87,7 +89,7 @@ const ogUrl = new URL(og.src, Astro.site);
     </script>
     <slot name="head" />
   </head>
-  <body class={`v-${variant}`}>
+  <body class:list={[`v-${variant}`, { wl: WAITLIST && variant === 'full' }]}>
     <a class="skip" href="#main">Skip to content</a>
     <Header variant={variant} overlay={overlay} />
     <main id="main" class:list={{ pad: !bleed }}>

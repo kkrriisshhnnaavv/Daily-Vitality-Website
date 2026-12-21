@@ -1,0 +1,19 @@
+---
+/** Small "sealed Founders' Bonus" note for buy areas, shown only during the First Edition waitlist. */
+import { WAITLIST } from '../config';
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+{WAITLIST && (
+  <p class:list={['fnote', cls]}>
+    <span class="seal" aria-hidden="true">sealed</span>
+    <span>Opening soon. First Edition members can buy 24 hours early, and the first 500 orders include the <b>Founders’ Bonus</b>, revealed on launch day.</span>
+  </p>
+)}
+
+<style>
+  .fnote { display: flex; gap: 14px; align-items: center; max-width: 520px; margin: 18px 0 0; padding: 12px 16px; border-radius: 16px; background: var(--cream); color: var(--esp); font-size: 13.5px; line-height: 1.5; }
+  .seal { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; border: 1px dashed var(--gold); color: var(--gold-d); font: 300 italic 12px var(--display); }
+  :global(.on-dark) .fnote { background: rgba(246, 241, 232, .1); color: var(--ivory); }
+  :global(.on-dark) .seal { color: #e3cf9f; }
+</style>

@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { SITE } from '../config';
+import { SITE, WAITLIST, WAITLIST_JOIN } from '../config';
 
 const year = new Date().getFullYear();
 const menu = [
@@ -22,7 +22,7 @@ const legal = [
       <div>
         <h2>Live longer.<br /><span class="script">Live better.</span></h2>
         <p class="bio">Practical, evidence-led guides to help you understand your numbers and build better everyday habits.</p>
-        <a class="btn light" href="/#free-guide">Get the free guide <span class="ic" aria-hidden="true">→</span></a>
+        <a class="btn light" href={WAITLIST ? WAITLIST_JOIN : '/#free-guide'}>{WAITLIST ? 'Join the First Edition' : 'Get the free guide'} <span class="ic" aria-hidden="true">→</span></a>
       </div>
       <nav class="cols" aria-label="Footer">
         <div>
@@ -43,7 +43,7 @@ const legal = [
     </div>
     <p class="med">Educational purposes only. Not medical advice. Consult a qualified healthcare professional about your individual health needs.</p>
     <div class="bottom">
-      <Logo size={30} />
+      <Logo size={46} />
       <span>© {year} {SITE.name}. All rights reserved. Prices in USD.</span>
     </div>
   </div>

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import Cover from '../../components/Cover.astro';
 import BuyButton from '../../components/BuyButton.astro';
+import FoundersNote from '../../components/FoundersNote.astro';
 import FreeBand from '../../components/FreeBand.astro';
 import Accordion from '../../components/Accordion.astro';
 import BundleFinder from '../../components/BundleFinder.astro';
@@ -56,6 +57,7 @@ const faq = [
           <BuyButton item={collection} label="Get the collection" />
           <a class="link-arrow" href={`/shop/${collection.slug}`}>See what’s inside <span aria-hidden="true">→</span></a>
         </div>
+        <FoundersNote />
       </div>
       <div class="set rv-scale" role="img" aria-label="The four guide covers with the surprise bonus in the middle">
         <span class="tag">The Longevity Collection</span>

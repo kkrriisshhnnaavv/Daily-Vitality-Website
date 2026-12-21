@@ -8,7 +8,9 @@ import Book from './Book.astro';
 import BuyButton from './BuyButton.astro';
 import Price from './Price.astro';
 import Icon from './Icon.astro';
-import { pairs, booksOf, collection, formatPrice } from '../data/ebooks';
+import SignupForm from './SignupForm.astro';
+import { pairs, booksOf, collection, formatPrice, canBuy } from '../data/ebooks';
+import { WAITLIST } from '../config';
 
 const M = 'early-metabolic-damage', F = 'fasting-guide', P = 'protein-playbook', S = 'supplement-framework';
 const questions = [
@@ -74,11 +76,19 @@ const extra = collection.price !== null && pairs[0].price !== null ? collection.
             <h3>{p.title}</h3>
             <p class="tag">{p.tagline}</p>
             <p>{p.intro}</p>
-            <div class="res-buy">
-              <Price price={p.price} />
-              <BuyButton item={p} label="Get this pair" />
-              <a class="link-arrow" href={`/shop/${p.slug}`}>Details <span aria-hidden="true">→</span></a>
-            </div>
+            {WAITLIST && !canBuy(p) ? (
+              <div class="res-wait">
+                <p class="note"><Price price={p.price} /> · Not open yet. Leave your email and we’ll tell you the moment this pair goes live, and send the free Cheat Sheet today.</p>
+                <SignupForm id={`email-${p.slug}`} button="Notify me first" label="Your email" pair={p.slug} />
+                <a class="link-arrow" href={`/shop/${p.slug}`}>Details <span aria-hidden="true">→</span></a>
+              </div>
+            ) : (
+              <div class="res-buy">
+                <Price price={p.price} />
+                <BuyButton item={p} label="Get this pair" />
+                <a class="link-arrow" href={`/shop/${p.slug}`}>Details <span aria-hidden="true">→</span></a>
+              </div>
+            )}
           </div>
         </div>
         <a class="upsell" href={`/shop/${collection.slug}`}>
@@ -117,6 +127,12 @@ const extra = collection.price !== null && pairs[0].price !== null ? collection.
   .res-books :global(.book + .book) { margin-left: -70px; translate: 0 14px; }
   .result h3 { font-size: 26px; margin-bottom: 6px; }
   .tag { color: var(--green); font-weight: 600; margin-bottom: 10px; }
+  .res-wait { margin-top: 18px; text-align: left; }
+  .res-wait .note { font-size: 14.5px; color: var(--mut); margin: 0 0 14px; }
+  .res-wait .note :global(.price) { font: 400 20px var(--display); color: var(--char); }
+  .res-wait :global(.form label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .res-wait :global(.form input) { flex-basis: 140px; }
+  .res-wait .link-arrow { display: inline-block; margin-top: 14px; }
   .res-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 18px; }
   .upsell { display: flex; align-items: center; gap: 14px; margin-top: 26px; padding: 16px 18px; border-radius: 16px; text-decoration: none; color: var(--mut-2);
     background: linear-gradient(120deg, var(--cream), #fff); border: 1px solid rgba(182, 154, 101, .4); transition: box-shadow .2s; }

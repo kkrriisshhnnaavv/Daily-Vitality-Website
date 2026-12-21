@@ -3,12 +3,13 @@
 import Cover from './Cover.astro';
 import SignupForm from './SignupForm.astro';
 import { freeGuide } from '../data/ebooks';
+import { WAITLIST } from '../config';
 
 interface Props { id: string; title?: string }
-const { id, title = 'Not ready yet? Start free.' } = Astro.props;
+const { id, title = WAITLIST ? 'Not ready yet? Join the First Edition.' : 'Not ready yet? Start free.' } = Astro.props;
 ---
 <div class="fband on-dark rv">
   <Cover book={freeGuide} w={96} alt />
   <div><h3>{title}</h3><p>The Longevity Blood Work Cheat Sheet: eleven numbers, what “optimal” looks like, and what to ask your doctor.</p></div>
-  <SignupForm id={id} button="Send it" />
+  <SignupForm id={id} button={WAITLIST ? 'Save my spot' : 'Send it'} />
 </div>

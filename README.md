@@ -24,7 +24,7 @@ npm run preview    # serve dist/
 | Kit form ID, Instagram URL, contact email, funnel paths | `src/config.ts` |
 | Site domain | `astro.config.mjs` → `site` (also update `public/robots.txt`) |
 | Colours, fonts, shared styles | `src/styles/global.css` |
-| Ebook cover wording + logo recolour | `scripts/make-covers.mjs` |
+| Logo + favicons (monogram) | `scripts/make-logo.mjs` |
 | Blog posts | `src/content/blog/*.md` |
 | 3D shop scene | `src/components/ShopScene.astro` + `src/lib/shop-scene.ts` |
 
@@ -110,6 +110,13 @@ Security headers are in `public/_headers`; the CSP is generated after each build
 Local check of the real headers: `npx wrangler dev` (port 8787).
 
 ## Remaining TODOs
+
+**First Edition waitlist (on since 21 Dec 2026, `WAITLIST` in `src/config.ts`)**
+- [ ] Kit (free plan): the existing form 10235182 is the waitlist. Create a custom field `pair_choice` so the pair finder's "Notify me first" sign-ups record their pair.
+- [ ] Kit: update the form's incentive/welcome email to say "You're on the First Edition list" (24-hour head start, sealed Founders' Bonus for the first 500 orders).
+- [ ] Launch day: Kit broadcast to the whole list with the private Payhip links. 24–48 h later put the links in `src/data/ebooks.ts` and set `WAITLIST = false`.
+- [ ] Payhip: keep products hidden until the public launch; add the Founders' Bonus file to each product and remove it after 500 orders.
+- [ ] Re-export `brand/email-blocks.html` images and the Kit email header with the new logo (`public/email-logo.png` is already updated).
 
 **Before launch**
 - [ ] `src/data/ebooks.ts`: set the Payhip `checkoutUrl` for the 4 pairs and the collection (guides aren't sold singly).

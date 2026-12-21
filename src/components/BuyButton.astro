@@ -1,6 +1,10 @@
 ---
-/** Buy button. Disabled until a price AND a real https:// checkout URL are set in ebooks.ts. */
+/**
+ * Buy button. Live once a price AND an allowed https:// checkout URL are set in ebooks.ts.
+ * Until then: during the First Edition waitlist it links to the sign-up; otherwise it shows "· soon".
+ */
 import { canBuy } from '../data/ebooks';
+import { WAITLIST, WAITLIST_JOIN } from '../config';
 
 interface Props {
   item: { price: number | null; checkoutUrl: string };
@@ -13,6 +17,10 @@ const ok = canBuy(item);
 {ok ? (
   <a class:list={['btn', cls]} href={item.checkoutUrl} rel="noopener">
     {label} <span class="ic" aria-hidden="true">→</span>
+  </a>
+) : WAITLIST ? (
+  <a class:list={['btn', cls]} href={WAITLIST_JOIN}>
+    Join the First Edition <span class="ic" aria-hidden="true">→</span>
   </a>
 ) : (
   <span class:list={['btn', cls]} aria-disabled="true" role="button" title="Checkout opening soon">

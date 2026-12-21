@@ -4,6 +4,7 @@ import type { GetStaticPaths, ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
 import BuyButton from '../../components/BuyButton.astro';
+import FoundersNote from '../../components/FoundersNote.astro';
 import Accordion from '../../components/Accordion.astro';
 import { paidEbooks, pairs, booksOf, collection, coverOf, surprise, pairOf, formatPrice, type Ebook, type Pair } from '../../data/ebooks';
 import hero from '../../assets/shop-hero.jpg';
@@ -72,6 +73,7 @@ const faq = [
           <BuyButton item={item} label={buyLabel} />
           <a class="btn ghost" href="#inside">See what’s inside</a>
         </div>
+        <FoundersNote class="rv" />
         <div class="fine rv" style="--i:5"><span>Instant PDF download</span><span>One payment, yours to keep</span><span>Read on any device</span></div>
       </div>
       <div class:list={['stage', 'rv-scale', `k-${p.kind}`]} data-tilt>

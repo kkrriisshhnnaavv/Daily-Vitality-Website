@@ -9,7 +9,9 @@ import BundleFinder from '../components/BundleFinder.astro';
 import SignupForm from '../components/SignupForm.astro';
 import BuyButton from '../components/BuyButton.astro';
 import PostCard from '../components/PostCard.astro';
-import { SITE } from '../config';
+import FirstEdition from '../components/FirstEdition.astro';
+import FoundersNote from '../components/FoundersNote.astro';
+import { SITE, WAITLIST } from '../config';
 import { collection, paidEbooks, pairs, formatPrice } from '../data/ebooks';
 import { getPosts } from '../lib/posts';
 
@@ -38,12 +40,17 @@ const recs = [
   <div class="scene">
     <section class="hero" id="hero">
       <div class="hero-copy">
+        {WAITLIST && <span class="eyebrow line" style="animation-delay:.1s">The First Edition · opening soon</span>}
         <h1><span class="line" style="animation-delay:.2s">Reconnect</span><span class="line" style="animation-delay:.4s">with your inner</span><span class="script line" style="animation-delay:.7s">Vitality</span></h1>
         <p class="line" style="animation-delay:1s">Evidence-based guides that show you what’s quietly changing inside your body, and how to turn it around while it’s still easy.</p>
-        <div class="ctas line" style="animation-delay:1.2s">
-          <a class="btn" href="#offer">Explore the guides <span class="ic" aria-hidden="true">→</span></a>
-          <a class="btn clear" href="#words"><span class="play" aria-hidden="true"></span>Why it matters</a>
-        </div>
+        {WAITLIST ? (
+          <div class="join line" id="join" style="animation-delay:1.2s"><SignupForm id="email-hero" button="Join the First Edition" class="hform" /></div>
+        ) : (
+          <div class="ctas line" style="animation-delay:1.2s">
+            <a class="btn" href="#offer">Explore the guides <span class="ic" aria-hidden="true">→</span></a>
+            <a class="btn clear" href="#words"><span class="play" aria-hidden="true"></span>Why it matters</a>
+          </div>
+        )}
       </div>
       <div class="scrollcue" aria-hidden="true">SCROLL</div>
     </section>
@@ -131,12 +138,13 @@ const recs = [
               <BuyButton item={collection} label="Get the collection" class="light" />
               <a class="link-arrow" href={`/shop/${collection.slug}`}>What’s inside <span aria-hidden="true">→</span></a>
             </div>
+            <FoundersNote />
           </div>
           <div class="box rv" id="free-guide" style="--i:1">
-            <span class="eyebrow">Start free</span>
+            <span class="eyebrow">{WAITLIST ? 'Free when you join' : 'Start free'}</span>
             <h3>The Longevity Blood Work Cheat Sheet</h3>
             <p class="sub">Eleven biomarkers, what “optimal” looks like, and the questions to ask your doctor.</p>
-            <SignupForm id="email-home" button="Send it to me" />
+            <SignupForm id="email-home" button={WAITLIST ? 'Save my spot' : 'Send it to me'} />
             <p class="alt">Or <a href="/shop#pairs">pick a pair of guides for {formatPrice(pairs[0].price)}</a>.</p>
           </div>
         </div>
@@ -146,6 +154,7 @@ const recs = [
   </div>
 
   <div class="after">
+    <FirstEdition />
     <section class="sec grain" id="pair-finder">
       <div class="wrap rel"><BundleFinder /></div>
     </section>
@@ -190,12 +199,21 @@ const recs = [
   .scene { --glow: #f3d9a8; color: var(--char); }
 
   .hero { height: 100vh; height: 100svh; position: relative; }
-  .hero-copy { position: absolute; left: 5vw; top: 110px; bottom: 70px; display: flex; flex-direction: column; justify-content: center; max-width: min(680px, 46vw); opacity: var(--hfade, 1); transform: translateY(calc((1 - var(--hfade, 1)) * -60px)); }
+  .hero-copy { position: absolute; left: 5vw; top: calc(var(--header-h, 92px) + 18px); bottom: 70px; display: flex; flex-direction: column; justify-content: center; max-width: min(680px, 46vw); opacity: var(--hfade, 1); transform: translateY(calc((1 - var(--hfade, 1)) * -60px)); }
   .hero h1 { font-size: clamp(42px, min(5.6vw, 10.5vh), 96px); margin: 0; }
   .hero h1 .line { display: block; }
   .hero h1 .script { font-size: 1.3em; line-height: .95; margin-top: .05em; color: var(--char); }
   .hero p { max-width: 440px; margin: 26px 0 34px; font-size: 17px; color: #2f2c27; }
   .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero .eyebrow { display: block; margin-bottom: 18px; color: var(--gold-d); }
+  .hero .join { max-width: 500px; }
+  .hero .hform .row { background: rgba(251, 248, 242, .62); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-color: rgba(255, 255, 255, .6); box-shadow: 0 18px 40px -26px rgba(41, 42, 39, .5); }
+  .hero .hform label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .hero .hform .fine { margin: 12px 0 0 10px; font-size: 12.5px; color: #2f2c27; }
+  @media (max-width: 820px) { .hero .hform .fine { margin: 10px 0 0; padding: 8px 14px; border-radius: 14px; background: rgba(246, 241, 232, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); } .hero:has(.join) .scrollcue { display: none; } }
+  .hero .hform .row.flash { animation: joinflash 1.6s var(--ease); }
+  @keyframes joinflash { 0%, 100% { box-shadow: 0 18px 40px -26px rgba(41, 42, 39, .5); } 25% { box-shadow: 0 0 0 6px rgba(182, 154, 101, .55), 0 18px 40px -26px rgba(41, 42, 39, .5); } }
+  .hero .hform .done { background: rgba(251, 248, 242, .8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
   .btn.clear { background: rgba(255, 255, 255, .45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, .6); color: var(--char); }
   .btn.clear:hover { background: rgba(255, 255, 255, .65); }
   .play { width: 26px; height: 26px; border-radius: 50%; background: var(--char); display: grid; place-items: center; }
@@ -290,7 +308,7 @@ const recs = [
   @media (max-width: 980px) { .journal .posts { grid-template-columns: 1fr; max-width: 560px; } }
   @media (max-width: 820px) {
     .world video { object-position: 68% center; }
-    .hero-copy { top: auto; bottom: 10vh; max-width: none; right: 5vw; }
+    .hero-copy { top: calc(var(--header-h, 92px) + 10px); bottom: 6vh; justify-content: flex-end; max-width: none; right: 5vw; }
     .hero p { font-size: 16px; }
     .chap { left: 6vw; right: 6vw; width: auto; }
     .rail { display: none; }
@@ -426,4 +444,25 @@ const recs = [
     const r = recs.find((x) => a <= x.max); $('#recName').textContent = r.name; $('#recPrice').textContent = r.price; $('#rec').href = r.href;
   };
   ageIn.addEventListener('input', setAge); setAge();
+</script>
+
+<script>
+  // "Save your spot" / "Join the First Edition" links land on /#hero: put the cursor in the email field
+  const focusJoin = () => {
+    if (location.hash !== '#hero') return;
+    const el = document.getElementById('email-hero') as HTMLInputElement | null;
+    if (!el) return;
+    setTimeout(() => {
+      el.focus({ preventScroll: true });
+      // a short gold glow so it's obvious where you landed
+      const row = el.closest('.row');
+      row?.classList.remove('flash'); void (row as HTMLElement | null)?.offsetWidth; row?.classList.add('flash');
+    }, 450);
+  };
+  addEventListener('hashchange', focusJoin);
+  addEventListener('load', focusJoin);
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest('a[href="/#hero"]');
+    if (a && location.pathname === '/') { e.preventDefault(); history.replaceState(null, '', '#hero'); scrollTo({ top: 0, behavior: 'smooth' }); focusJoin(); }
+  });
 </script>

@@ -13,7 +13,7 @@ The first build is preserved in git commit `13997d9`.
 | `assets/logo.png`, `assets/covers/*` | **Originals** (navy/gold). Source material only, never shown on the site. |
 | `assets/books/*.png` | Real covers exported from the five Daily Vitality Word files (navy/gold). |
 | `scripts/real-covers.mjs` | Turns `assets/books/*` into site covers (descriptive paragraph painted out, topic only) + the surprise cover → `src/assets/covers/`. |
-| `scripts/make-covers.mjs` | Regenerates the logo + favicons only. |
+| `scripts/make-logo.mjs` | The logo (since 21 Dec 2026): the original round seal recoloured to espresso + gold. Full seal for covers/Instagram/Payhip; the seal's DV in a plain ring + "DAILY *Vitality*" for the nav, footer and favicons. Writes `src/assets/brand/logo-lockup.svg`, favicons, `public/email-logo.png`, `brand/logo/*`. (`scripts/make-covers.mjs` makes the old navy seal: do not run it, it overwrites the favicons.) |
 | `public/video/hero-loop.mp4` | The home page's fixed background scene (15 s ping-pong loop made from `assets/video/hero-meditate.mp4`). Licence of the source clip still to confirm. Older clips live in `assets/video/` (not deployed). |
 | `src/assets/earth/*` | The covers the site shows: the real covers recoloured by `scripts/earth-covers.mjs` (reads `src/assets/covers/`, the navy originals). |
 | `src/assets/journal/*`, `src/assets/shop-hero.jpg` | Journal photos (one per article, set as `heroImage` in each post) and the shop hero photo. |

@@ -4,6 +4,7 @@
  * once you scroll; the home page also toggles `.ondark` while the scene behind it is dark.
  */
 import Logo from './Logo.astro';
+import { WAITLIST, WAITLIST_JOIN } from '../config';
 
 interface Props { variant?: 'full' | 'funnel'; overlay?: boolean }
 const { variant = 'full', overlay = false } = Astro.props;
@@ -19,6 +20,14 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const current = (href: string) => href === path || (href !== '/' && !href.includes('#') && path.startsWith(href + '/'));
 const isFull = variant === 'full';
 ---
+{WAITLIST && isFull && (
+  <div class="ann">
+    <i aria-hidden="true"></i>
+    <span class="long">The First Edition opens soon · the first 500 orders get the sealed Founders’ Bonus</span>
+    <span class="short">Opening soon</span>
+    <a href={WAITLIST_JOIN}>Save your spot</a>
+  </div>
+)}
 <header class:list={['site-header', { solo: !isFull, overlay, pill: !overlay }]} data-header>
   <div class="bar">
     <Logo link={isFull} />
@@ -30,7 +39,9 @@ const isFull = variant === 'full';
               <li><a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>
             ))}
           </ul>
-          <a class="btn sm cta" href="/#free-guide">Free guide</a>
+          {WAITLIST
+            ? <a class="btn sm cta" href={WAITLIST_JOIN}>Join the First Edition</a>
+            : <a class="btn sm cta" href="/#free-guide">Free guide</a>}
         </nav>
         <button class="toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="sr-only">Menu</span>
@@ -42,7 +53,13 @@ const isFull = variant === 'full';
 </header>
 
 <style>
-  .site-header { position: fixed; z-index: 60; top: 14px; left: 0; right: 0; pointer-events: none; }
+  .ann { position: fixed; z-index: 61; top: 0; left: 0; right: 0; height: var(--ann-h); display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px;
+    background: var(--char); color: var(--ivory); font: 500 13px/1 var(--sans); letter-spacing: .02em; white-space: nowrap; }
+  .ann i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex: none; }
+  .ann a { color: #e3cf9f; text-underline-offset: 3px; }
+  .ann a:hover { color: var(--ivory); }
+  .ann .short { display: none; }
+  .site-header { position: fixed; z-index: 60; top: calc(14px + var(--ann-h, 0px)); left: 0; right: 0; pointer-events: none; }
   .bar {
     pointer-events: auto; width: min(1240px, calc(100% - 28px)); margin: 0 auto; padding: 8px 8px 8px 16px;
     display: flex; align-items: center; justify-content: space-between; gap: 20px; border-radius: 999px;
@@ -69,9 +86,10 @@ const isFull = variant === 'full';
   .toggle[aria-expanded='true'] .bars i:last-child { transform: translateY(-3.75px) rotate(-45deg); }
 
   @media (max-width: 900px) {
+    .ann { font-size: 12px; } .ann .long { display: none; } .ann .short { display: inline; }
     .toggle { display: grid; }
     .nav {
-      position: fixed; top: 84px; left: 14px; right: 14px; flex-direction: column; align-items: stretch; gap: 12px; padding: 14px;
+      position: fixed; top: calc(84px + var(--ann-h, 0px)); left: 14px; right: 14px; flex-direction: column; align-items: stretch; gap: 12px; padding: 14px;
       border-radius: 26px; background: var(--ivory); color: var(--char); border: 1px solid var(--line); box-shadow: 0 30px 60px -24px rgba(41, 42, 39, .45);
       visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .3s, transform .3s var(--ease), visibility 0s .3s;
     }
