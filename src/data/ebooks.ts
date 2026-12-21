@@ -200,7 +200,7 @@ export const pairs: Pair[] = [
       'The Metabolic Briefing explains what early insulin resistance is and how to spot it. The Fasting Guide shows how to use meal timing safely, and when not to.',
     books: ['early-metabolic-damage', 'fasting-guide'],
     price: 15,
-    checkoutUrl: 'TODO',
+    checkoutUrl: '', // TODO: Payhip link
   },
   {
     slug: 'strength-and-fasting-pair',
@@ -210,7 +210,7 @@ export const pairs: Pair[] = [
       'The Fasting Guide shows you how to fast safely. The Protein Playbook makes sure you protect muscle while you do it.',
     books: ['fasting-guide', 'protein-playbook'],
     price: 15,
-    checkoutUrl: 'TODO',
+    checkoutUrl: '', // TODO: Payhip link
   },
   {
     slug: 'muscle-and-metabolism-pair',
@@ -220,7 +220,7 @@ export const pairs: Pair[] = [
       'Muscle is where much of your blood sugar goes. The Metabolic Briefing explains the problem, and the Protein Playbook shows how to eat to build and keep muscle.',
     books: ['early-metabolic-damage', 'protein-playbook'],
     price: 15,
-    checkoutUrl: 'TODO',
+    checkoutUrl: '', // TODO: Payhip link
   },
   {
     slug: 'nutrition-essentials-pair',
@@ -230,7 +230,7 @@ export const pairs: Pair[] = [
       'The Protein Playbook covers the nutrient most people under-eat. The Supplement Framework covers what to add on top, and what to stop paying for.',
     books: ['protein-playbook', 'supplement-framework'],
     price: 15,
-    checkoutUrl: 'TODO',
+    checkoutUrl: '', // TODO: Payhip link
   },
 ];
 
@@ -249,7 +249,7 @@ export const collection = {
   intro:
     'All four guides plus a surprise bonus ebook you can’t buy anywhere else. Everything Daily Vitality publishes, in one download.',
   price: 19 as number | null,
-  checkoutUrl: 'TODO',
+  checkoutUrl: '', // TODO: Payhip link
 };
 
 /* ============================== HELPERS ============================== */
@@ -290,8 +290,16 @@ export function formatPrice(price: number | null): string {
   }).format(price);
 }
 
+/** Only these checkout providers may receive buyers (blocks typos and tampered links). */
+const CHECKOUT_HOSTS = ['payhip.com', 'lemonsqueezy.com', 'gumroad.com'];
+
 export function canBuy(item: { price: number | null; checkoutUrl: string }): boolean {
-  return item.price !== null && item.price > 0 && /^https?:\/\//.test(item.checkoutUrl);
+  if (!item.checkoutUrl) return false;
+  let url: URL;
+  try { url = new URL(item.checkoutUrl); } catch { throw new Error(`Invalid checkoutUrl: ${item.checkoutUrl}`); }
+  const allowed = url.protocol === 'https:' && CHECKOUT_HOSTS.some((h) => url.hostname === h || url.hostname.endsWith(`.${h}`));
+  if (!allowed) throw new Error(`checkoutUrl must be https:// on ${CHECKOUT_HOSTS.join(', ')}: ${item.checkoutUrl}`);
+  return item.price !== null && item.price > 0;
 }
 
 /** Sum of single prices, or null if any is unset. */

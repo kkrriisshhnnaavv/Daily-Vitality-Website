@@ -3,3 +3,6 @@ dist/
 .astro/
 .netlify/
 .env
+
+# Security audit (lists weaknesses; keep out of the public repo)
+SECURITY-REPORT.md
