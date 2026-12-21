@@ -1,7 +1,7 @@
 # Daily Vitality website (v2)
 
 Static Astro site: home, an immersive 3D shop, product pages, blog, legal pages, plus a **hidden Instagram funnel**.
-Mid-dark navy + white design with a sky-blue accent. Hosted on Netlify. Prices in USD.
+Earth design (ivory, sage, espresso). Hosted on Cloudflare Workers. Prices in USD.
 
 The first (navy/gold) build is saved in git commit `13997d9`.
 
@@ -42,7 +42,7 @@ npm run preview    # serve dist/
 
 How they're kept off the public site:
 - No link to them anywhere on the site.
-- `noindex, nofollow` meta tag **and** an `X-Robots-Tag` header (`netlify.toml`), excluded from the sitemap, disallowed in `robots.txt`.
+- `noindex, nofollow` meta tag **and** an `X-Robots-Tag` header (`public/_headers`), excluded from the sitemap, disallowed in `robots.txt`.
 - `/ig/thanks` only opens straight after a sign-up (a flag in the browser session). Anyone who opens it directly is sent to the home page.
 - Note: anyone who *has* the `/ig/free-guide` link can open it. That's intended, so the bot link works.
 
@@ -103,11 +103,11 @@ Your article in Markdown…
 
 It appears on `/blog`, on the home page, and in `/rss.xml` after the next deploy. `draft: true` hides it from the live site.
 
-## Deploy to Netlify
+## Deploy (Cloudflare Workers)
 
-`netlify.toml` is ready (build `npm run build`, publish `dist`, Node 22, `noindex` header for `/ig/*`).
-1. Push this folder to GitHub/GitLab, then in Netlify use **Add new site → Import an existing project**.
-2. When the domain is bought: add it in Netlify, then update `site` in `astro.config.mjs` and the `Sitemap:` line in `public/robots.txt`.
+Cloudflare builds and deploys every push to `main` (deploy command `npx wrangler deploy`; `wrangler.jsonc` runs `npm run build` and serves `dist/`).
+Security headers are in `public/_headers`; the CSP is generated after each build by `scripts/csp.mjs`.
+Local check of the real headers: `npx wrangler dev` (port 8787).
 
 ## Remaining TODOs
 
@@ -117,7 +117,10 @@ It appears on `/blog`, on the home page, and in `/rss.xml` after the next deploy
 - [ ] `src/data/ebooks.ts`: confirm or adjust prices.
 - [ ] Decide the **surprise bonus ebook** and set up the collection product so it includes it.
 - [ ] `src/config.ts`: real Instagram URL and contact email.
-- [x] Domain `getdailyvitality.com` connected (GoDaddy DNS → Netlify, HTTPS).
+- [x] Domain `getdailyvitality.com` on Cloudflare (registrar GoDaddy, nameservers Cloudflare), served by the Worker.
+- [ ] Cloudflare: turn on **Always Use HTTPS** (SSL/TLS → Edge Certificates).
+- [ ] Delete the old Netlify site (thedailyvitality.netlify.app).
+- [ ] 2FA on Cloudflare, GitHub, GoDaddy, Kit, Payhip; GitHub "Keep my email private"; Kit double opt-in.
 - [ ] Point the Instagram bot at `/ig/free-guide`.
 - [ ] Check the Kit automation sends the PDF, and the welcome email's "See the bundle" button links to `/shop/complete-collection`.
 - [ ] The welcome email still uses the old navy/gold style. Restyle it in Kit to match the earth palette.

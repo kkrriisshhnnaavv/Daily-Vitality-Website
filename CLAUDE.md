@@ -26,7 +26,8 @@ The first build is preserved in git commit `13997d9`.
 - Astro (static), TypeScript, plain CSS custom properties, vanilla JS. **Three.js** is allowed for the immersive shop hero (lazy-loaded, with a CSS fallback).
 - `astro:assets` for images. Blog = content collection in `src/content/blog/`.
 - **All products and offers live in `src/data/ebooks.ts`.** Prices, titles, pairs, bundle, checkout links: edit only there.
-- Netlify (static), `netlify.toml`. `npm run build` must pass with 0 errors/warnings.
+- Cloudflare Workers static assets (`wrangler.jsonc`, deploys on push to `main`; workers.dev and preview URLs off). `npm run build` must pass with 0 errors/warnings.
+- Security: headers live in `public/_headers`; `scripts/csp.mjs` (runs after `astro build`) hashes every inline script into a strict CSP. Never add inline `on*=` handlers or third-party `<script>` tags without adding the host to `scripts/csp.mjs`. Checkout links must be https on payhip.com / lemonsqueezy.com / gumroad.com (`canBuy` throws otherwise).
 - Mobile-first (Instagram traffic).
 
 ## 3. Brand (v5, earth)
@@ -54,7 +55,7 @@ The first build is preserved in git commit `13997d9`.
 - **Complete Longevity Collection ($19):** all 4 paid guides **+ 1 surprise bonus ebook** (decided later by the owner). The free cheat sheet is NOT listed as a bonus, since everyone gets it.
 - **Free:** The Longevity Blood Work Cheat Sheet, via email sign-up.
 - No "was" prices or % savings, since the guides have no individual price.
-- Buy buttons only become live with a price **and** an `https://` checkout URL.
+- Buy buttons only become live with a price **and** an allowed `https://` checkout URL (Payhip / Lemon Squeezy / Gumroad).
 
 ## 5. Pages
 
