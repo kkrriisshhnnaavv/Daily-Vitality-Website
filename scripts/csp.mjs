@@ -22,12 +22,12 @@ if (!hashes.size) throw new Error('csp: no inline scripts found; is dist/ built?
 
 const csp = [
   "default-src 'self'",
-  `script-src 'self' ${[...hashes].sort().join(' ')}`,
+  `script-src 'self' https://static.cloudflareinsights.com ${[...hashes].sort().join(' ')}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", // style="" attributes; no script risk
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data:",
   "media-src 'self'",
-  "connect-src 'self' https://app.kit.com",
+  "connect-src 'self' https://app.kit.com https://cloudflareinsights.com", // Cloudflare Web Analytics beacon
   "form-action 'self' https://app.kit.com",
   "frame-src 'none'",
   "frame-ancestors 'none'",
