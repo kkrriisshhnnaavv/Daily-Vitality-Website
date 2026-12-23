@@ -125,7 +125,12 @@ Local check of the real headers: `npx wrangler dev` (port 8787).
 - [ ] Decide the **surprise bonus ebook** and set up the collection product so it includes it.
 - [ ] `src/config.ts`: real Instagram URL and contact email.
 - [x] Domain `getdailyvitality.com` on Cloudflare (registrar GoDaddy, nameservers Cloudflare), served by the Worker.
-- [ ] Cloudflare: turn on **Always Use HTTPS** (SSL/TLS → Edge Certificates).
+- [x] Cloudflare (23 Dec 2026): Always Use HTTPS, TLS 1.2+, www → apex 301, firewall rules (scanner paths, non-GET requests, attack tools), rate limit (60 requests / 10 s per visitor, `/_astro/` excluded), Crawler Hints. Bot Fight Mode is off on purpose: it can't exempt good crawlers on the Free plan and its script breaks our CSP.
+- [ ] Email: the domain has no MX record, so `hello@getdailyvitality.com` can't receive mail. Set up Cloudflare Email Routing or a mailbox.
+- [ ] DNSSEC: enable in Cloudflare, then add the DS record at GoDaddy.
+- [x] Google Search Console: verified, sitemap read (21 pages), 14 indexed on 18 Dec 2026; the 7 guide/pair pages were still waiting to be crawled.
+- [ ] Bing Webmaster Tools: import from Search Console.
+- [ ] Journal photos are only ~380 px wide: replace with 1200 px+ versions (Google Discover and share previews).
 - [ ] Delete the old Netlify site (thedailyvitality.netlify.app).
 - [ ] 2FA on Cloudflare, GitHub, GoDaddy, Kit, Payhip; GitHub "Keep my email private"; Kit double opt-in.
 - [ ] Point the Instagram bot at `/ig/free-guide`.
@@ -133,7 +138,7 @@ Local check of the real headers: `npx wrangler dev` (port 8787).
 - [ ] The welcome email still uses the old navy/gold style. Restyle it in Kit to match the earth palette.
 
 **Design (v5 earth, 18 Dec 2026)**
-- [ ] Confirm the licence of the home video source (`assets/video/hero-meditate.mp4` → `public/video/hero-loop.mp4`, 4.3 MB). Consider a lighter mobile version.
+- [ ] Confirm the licence of the home video source (`assets/video/hero-meditate.mp4` → `public/video/hero-loop.mp4`, 4.3 MB). Phones get `hero-loop-mobile.mp4` (1.1 MB); re-encode it if the clip changes.
 - [ ] The shop hero photo (`src/assets/shop-hero.jpg`) shows book titles we don't sell (“The Longevity Blueprint”, “Sleep & Recovery”…). Replace or retouch before launch.
 - [ ] Journal photos are only ~380 px wide (cut from a collage). Swap in full-size exports with the same file names in `src/assets/journal/`.
 - [ ] The downloadable ebook PDFs still use the old navy/gold covers; the site shows earth recolours.
@@ -141,15 +146,14 @@ Local check of the real headers: `npx wrangler dev` (port 8787).
 
 **Search & discovery**
 - [x] XML sitemap (`/sitemap-index.xml`), `robots.txt`, `/llms.txt`, Open Graph + Twitter tags, Organization/WebSite structured data.
-- [ ] Google Search Console: add `getdailyvitality.com` (HTML tag method), paste the code into `googleVerification` in `src/config.ts`, deploy, Verify, then submit `sitemap-index.xml`.
 - [ ] Bing Webmaster Tools: "Import from Google Search Console" (or HTML meta tag → `bingVerification`), then submit the sitemap.
 - [ ] Check share previews with the Facebook Sharing Debugger / LinkedIn Post Inspector after the first deploy.
 
 **Content**
-- [ ] `/about`: write the real brand story (4 `TODO` markers).
+- [ ] `/about`: the TODO notes are gone; add who is behind the brand (name, credentials, who reviews the guides).
 - [ ] Review the product copy in `ebooks.ts` (intros, "what's inside", "who it's for").
 - [ ] Review the five journal posts. Their claims are sourced and linked, but have a qualified person check them before publishing.
 
 **Legal (templates, not legal advice)**
-- [ ] `/privacy`, `/terms`, `/disclaimer`: fill every `TODO`, add dates, have them reviewed. Include the UK/EU 14-day digital-content rule in the refund policy.
+- [ ] `/privacy`, `/terms`: no TODO notes are shown any more. Before selling, add the business name and address, the checkout provider and the refund policy (UK/EU 14-day digital-content rule), and have all legal pages reviewed.
 - [ ] Add a cookie banner if you add analytics or ad cookies.

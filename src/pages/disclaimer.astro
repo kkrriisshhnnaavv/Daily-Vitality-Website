@@ -4,25 +4,55 @@ import { SITE } from '../config';
 ---
 <TextPage
   title="Medical Disclaimer"
-  description="Daily Vitality content is for educational purposes only and is not medical advice."
+  description="Daily Vitality content is for educational purposes only and is not medical advice, diagnosis or treatment."
   eyebrow="Legal"
   heading="Medical disclaimer"
-  updated="TODO: date"
+  updated="21 December 2026"
 >
-  <p class="todo"><strong>TODO:</strong> This is a starting template, not legal advice. Have it reviewed by a qualified professional.</p>
+  <p>Please read this disclaimer before using this website, our emails or our guides. By using them, you agree to it.</p>
 
   <h2>Educational purposes only</h2>
-  <p>The information on this website, in our newsletter and in our guides is provided for general educational purposes. It is not medical advice, and it is not a substitute for professional diagnosis, treatment or advice from a doctor or other qualified healthcare professional.</p>
+  <p>Everything {SITE.name} publishes on this website, in our emails, on social media and in our guides (our “content”) is for general educational and informational purposes. It is not medical advice, and it is not intended to diagnose, treat, cure or prevent any disease or condition.</p>
 
-  <h2>Talk to a professional</h2>
-  <p>Always consult a qualified healthcare professional about your individual health needs, before changing your diet, fasting, exercise or medication, and about any test results. Never ignore professional advice or delay seeking it because of something you have read here.</p>
+  <h2>No doctor–patient relationship</h2>
+  <p>Reading our content, buying a guide or contacting us does not create a doctor–patient or any other professional relationship. Our content is general and does not take your personal medical history, medications or circumstances into account.</p>
 
-  <h2>Seek urgent help when needed</h2>
-  <p>If you think you may have a medical emergency, contact your local emergency number straight away.</p>
+  <h2>Talk to a qualified professional first</h2>
+  <p>Always consult a doctor or other qualified healthcare professional before you change your diet, start fasting, change how much protein you eat, start or stop a supplement, begin a new exercise routine, or change any medication. Never ignore professional advice or delay seeking it because of something you have read here.</p>
+  <p>Take particular care, and speak to your doctor before acting on our content, if any of the following apply to you:</p>
+  <ul>
+    <li>you have diabetes, especially if you take insulin or other glucose-lowering medication (fasting and diet changes can cause dangerously low blood sugar);</li>
+    <li>you are pregnant, trying to conceive or breastfeeding;</li>
+    <li>you are under 18;</li>
+    <li>you have, or have had, an eating disorder;</li>
+    <li>you have kidney, liver or heart disease, or any other medical condition;</li>
+    <li>you take prescription medication, as some supplements and dietary changes interact with medicines.</li>
+  </ul>
 
-  <h2>No guarantees</h2>
-  <p>We aim to keep our content accurate and up to date, but health research changes and individual circumstances vary. {SITE.name} makes no guarantee of any specific outcome from using our content.</p>
+  <h2>Medical emergencies</h2>
+  <p>Our content is not for emergencies. If you think you may have a medical emergency, call your local emergency number straight away (911 in the US, 999 or 112 in the UK, 112 in the EU).</p>
 
-  <h2>Reference ranges and targets</h2>
-  <p>Any markers, ranges or targets we describe are for education. Laboratories use different methods and reference ranges, and only a professional who knows your history can interpret your results.</p>
+  <h2>Blood tests, ranges and targets</h2>
+  <p>Any biomarkers, reference ranges, ratios or targets we describe are for education. Laboratories use different methods, units and reference ranges, and a single result can be affected by many factors. Only a qualified professional who knows your history can interpret your results or decide whether further tests or treatment are needed.</p>
+
+  <h2>Supplements</h2>
+  <p>We discuss dietary supplements for educational purposes only. Statements about supplements have not been evaluated by the US Food and Drug Administration (FDA) or any other regulator. Supplements are not intended to diagnose, treat, cure or prevent any disease. Products vary in quality, and some can cause side effects or interact with medicines. We do not sell supplements.</p>
+
+  <h2>Research and accuracy</h2>
+  <p>We base our content on published research and public health guidance, and we link to sources where we can. Research is ongoing, findings can change, and studies do not always apply to every person. We try to keep content accurate and up to date but cannot guarantee that it is complete, current or free from error.</p>
+
+  <h2>No guaranteed results</h2>
+  <p>Health outcomes depend on many factors, including genetics, medical history and how consistently changes are made. {SITE.name} makes no promise or guarantee of any particular result. Any examples we give are illustrations, not predictions of what you will experience.</p>
+
+  <h2>Your responsibility</h2>
+  <p>You are responsible for how you use our content. To the fullest extent permitted by law, {SITE.name} is not liable for any loss, injury or damage arising from your use of, or reliance on, our content. Nothing in this disclaimer limits any liability that cannot be limited under the law that applies to you.</p>
+
+  <h2>Links to other websites</h2>
+  <p>We link to studies and other websites for reference. We do not control them and are not responsible for their content, accuracy or privacy practices.</p>
+
+  <h2>Affiliate links and sponsorship</h2>
+  <p>We do not currently use affiliate links or accept sponsorship. If that changes, we will clearly label any link or content that may earn us a commission.</p>
+
+  <h2>Changes and contact</h2>
+  <p>We may update this disclaimer from time to time; the date at the top shows the latest version. Questions? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
 </TextPage>

@@ -39,7 +39,7 @@ The first build is preserved in git commit `13997d9`.
 --esp:    #39352F   /* primary buttons, ivory text */   --char: #292A27 (headings, footer)
 --mut:    #5d574e   /* body text */                    --paper: #FBF8F2 (cards)
 ```
-- Fonts: **Cormorant Garamond** (display, light 300) + **Alex Brush** (one script word per heading, `.script`) + **Inter** (body). Google Fonts, `display=swap`.
+- Fonts: **Cormorant Garamond** (display, light 300) + **Alex Brush** (one script word per heading, `.script`) + **Inter** (body). Set in `astro.config.mjs` (`fonts`), downloaded at build and served from our own domain.
 - v4 token names are kept as aliases (`--green` = olive, `--text` = charcoal) so components re-skin from `global.css`.
 - Don't name a CSS class `.in`: it is the scroll-reveal state class (`.rv` → `.rv.in`).
 - Feel: calm, editorial, premium. Floating ivory pill nav (`Header.astro`, clear over the home video, `.ondark` while the scene is dark). Home = one fixed video "world" whose light changes as you scroll (hero → word reveal → 3 story chapters → age dial → offer), then the pair finder and journal on solid ivory. Shop/product pages: lake photo hero, flat covers (`Cover.astro`) as a boxed set, olive bands. Journal: photo cards, topic filter, article TOC + reading progress. Charcoal footer.

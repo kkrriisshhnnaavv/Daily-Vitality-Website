@@ -10,7 +10,7 @@ const posts = await getPosts();
 const [first, ...rest] = posts;
 const tags = [...new Set(posts.map((p) => p.data.tag).filter(Boolean))] as string[];
 ---
-<Base title="Journal" description="Short, evidence-based reads from Daily Vitality on blood work, metabolic health, protein, fitness, sleep and the habits that shape how well you age." bleed>
+<Base title="Longevity & Metabolic Health Journal" description="Short, evidence-based reads from Daily Vitality on blood work, metabolic health, protein, fitness, sleep and the habits that shape how well you age." bleed>
   <header class="jhead">
     <Image class="photo" src={peaks} alt="" widths={[800, 1200]} sizes="100vw" loading="eager" />
     <div class="wrap top rel">

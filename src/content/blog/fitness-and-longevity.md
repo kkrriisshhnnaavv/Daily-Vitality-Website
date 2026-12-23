@@ -1,5 +1,6 @@
 ---
 title: "Your fitness may be one of the strongest longevity signals you have"
+seoTitle: "Cardio Fitness and Longevity: What the Studies Show"
 description: "What large studies show about cardiorespiratory fitness, daily steps and lifespan, and simple ways to improve your fitness at any age."
 tag: "Fitness"
 pubDate: 2026-11-26

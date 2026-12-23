@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { getImage } from 'astro:assets';
+import { getImage, Font } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -21,14 +21,18 @@ interface Props {
   bleed?: boolean;
   /** home page: the nav starts clear over the hero video */
   overlay?: boolean;
+  /** schema.org nodes for this page (see src/lib/schema.ts) */
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description = SITE.description, image = defaultOg, variant = 'full', type = 'website', bleed = false, overlay = false } = Astro.props;
+const { title, description = SITE.description, image = defaultOg, variant = 'full', type = 'website', bleed = false, overlay = false, schema = [] } = Astro.props;
 const noindex = Astro.props.noindex || variant === 'funnel';
 
-const fullTitle = title === SITE.name ? `${SITE.name} | ${SITE.tagline}` : `${title} | ${SITE.name}`;
+/* Google cuts titles at about 60 characters: add the brand only when it fits */
+const branded = `${title} | ${SITE.name}`;
+const fullTitle = title.includes(SITE.name) || branded.length > 62 ? title : branded;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const og = await getImage({ src: image, width: 800, format: 'jpg' });
+const og = await getImage({ src: image, width: Math.min(1200, image.width), format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site);
 ---
 <!doctype html>
@@ -62,23 +66,21 @@ const ogUrl = new URL(og.src, Astro.site);
     <meta name="twitter:image" content={ogUrl} />
     {SITE.googleVerification && <meta name="google-site-verification" content={SITE.googleVerification} />}
     {SITE.bingVerification && <meta name="msvalidate.01" content={SITE.bingVerification} />}
-    {Astro.url.pathname === '/' && (
+    {(Astro.url.pathname === '/' || schema.length > 0) && (
       <script type="application/ld+json" set:html={JSON.stringify({
         '@context': 'https://schema.org',
         '@graph': [
-          { '@type': 'Organization', name: SITE.name, url: Astro.site?.href, logo: new URL('/apple-touch-icon.png', Astro.site).href, slogan: SITE.tagline, sameAs: [SITE.instagram] },
+          ...schema,
+          { '@type': 'Organization', '@id': `${Astro.site?.href}#org`, name: SITE.name, url: Astro.site?.href, logo: new URL('/apple-touch-icon.png', Astro.site).href, slogan: SITE.tagline, sameAs: [SITE.instagram] },
           { '@type': 'WebSite', name: SITE.name, url: Astro.site?.href, description: SITE.description },
         ],
-      })} />
+      }).replace(/</g, '\\u003c')} />
     )}
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600;700&display=swap"
-    />
+    <Font cssVariable="--font-display" preload={[{ weight: '300', style: 'normal', subset: 'latin' }]} />
+    <Font cssVariable="--font-script" preload />
+    <Font cssVariable="--font-sans" preload={[{ weight: '400', style: 'normal', subset: 'latin' }]} />
     <script is:inline>
       document.documentElement.classList.add('js');
       // arriving with #anchor from another page: re-align once fonts/images have settled the layout

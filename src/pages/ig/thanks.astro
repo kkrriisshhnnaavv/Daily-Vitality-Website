@@ -7,9 +7,10 @@ import Base from '../../layouts/Base.astro';
 import Book from '../../components/Book.astro';
 import BuyButton from '../../components/BuyButton.astro';
 import Price from '../../components/Price.astro';
-import { SIGNUP_FLAG } from '../../config';
+import FoundersNote from '../../components/FoundersNote.astro';
+import { SIGNUP_FLAG, WAITLIST } from '../../config';
 import {
-  paidEbooks, pairs, booksOf, sumOf, savings, collection, collectionSavings, surprise, formatPrice,
+  paidEbooks, pairs, booksOf, sumOf, savings, collection, collectionSavings, surprise, formatPrice, canBuy,
 } from '../../data/ebooks';
 
 const total = sumOf(paidEbooks);
@@ -26,7 +27,7 @@ const cs = collectionSavings();
       <svg class="check" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"></circle><path d="M24 41l11 11 21-23"></path></svg>
       <p class="eyebrow">You’re in</p>
       <h1>Check your inbox</h1>
-      <p class="lead">The Longevity Blood Work Cheat Sheet is on its way. It usually arrives within a few minutes.</p>
+      <p class="lead">The Longevity Blood Work Cheat Sheet is on its way. It usually arrives within a few minutes.{WAITLIST && " You’re also on the First Edition list, so you’ll hear before anyone else when our guides open."}</p>
       <ol class="steps">
         <li><span>1</span><div><b>Open the email</b> from Daily Vitality</div></li>
         <li><span>2</span><div><b>Not there?</b> Check promotions or spam</div></li>
@@ -60,9 +61,9 @@ const cs = collectionSavings();
               <Price price={collection.price} was={total} />
               {cs && <p class="save">Save {formatPrice(cs.amount)} ({cs.pct}% off)</p>}
             </div>
-            <BuyButton item={collection} label="Get the collection" />
+            {canBuy(collection) || !WAITLIST ? <BuyButton item={collection} label="Get the collection" /> : <a class="btn" href={`/shop/${collection.slug}/`}>See what’s inside <span class="ic" aria-hidden="true">→</span></a>}
           </div>
-          <p class="fine">Instant PDF download · Prices in USD · Secure checkout</p>
+          {canBuy(collection) || !WAITLIST ? <p class="fine">Instant PDF download · Prices in USD · Secure checkout</p> : <FoundersNote />}
         </div>
       </div>
 
@@ -79,7 +80,7 @@ const cs = collectionSavings();
                   <h4>{p.title}</h4>
                   <p>{p.tagline}</p>
                   <div class="pp"><Price price={p.price} was={sumOf(bs)} />{s && <span class="badge soft">−{s.pct}%</span>}</div>
-                  <BuyButton item={p} label="Buy the pair" />
+                  {canBuy(p) || !WAITLIST ? <BuyButton item={p} label="Buy the pair" /> : <a class="btn ghost" href={`/shop/${p.slug}/`}>See the pair</a>}
                 </div>
               </div>
             );

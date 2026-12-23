@@ -1,5 +1,6 @@
 ---
 title: "The longevity habit nobody puts on a supplement label: other people"
+seoTitle: "Social Connection and Longevity: What Research Shows"
 description: "What research shows about social connection, loneliness and lifespan, and small, realistic ways to strengthen your connections."
 tag: "Connection"
 pubDate: 2026-11-30

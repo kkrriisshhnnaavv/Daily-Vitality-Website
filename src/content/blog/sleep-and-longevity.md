@@ -1,5 +1,6 @@
 ---
 title: "Sleep and longevity: why 7 hours is the number to protect"
+seoTitle: "Sleep and Longevity: Why 7 Hours Matters"
 description: "What the research says about sleep duration and long-term health, why both too little and too much show up in the data, and habits that make good sleep easier."
 tag: "Sleep"
 pubDate: 2026-11-28

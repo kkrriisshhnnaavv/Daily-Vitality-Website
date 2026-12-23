@@ -8,7 +8,7 @@ interface Props { post: Post; i?: number; feat?: boolean; eager?: boolean }
 const { post, i = 0, feat = false, eager = false } = Astro.props;
 const { title, description, pubDate, heroImage, draft, tag } = post.data;
 ---
-<a class:list={['post', 'rv', { feat }]} style={`--i:${i}`} href={`/blog/${post.id}`} data-tag={tag ?? ''}>
+<a class:list={['post', 'rv', { feat }]} style={`--i:${i}`} href={`/blog/${post.id}/`} data-tag={tag ?? ''}>
   <div class="ph">
     {heroImage && (
       <Image src={heroImage} alt="" width={feat ? 900 : 600} widths={feat ? [600, 900] : [400, 600]} sizes={feat ? '(max-width: 1100px) 92vw, 680px' : '(max-width: 640px) 92vw, 580px'}

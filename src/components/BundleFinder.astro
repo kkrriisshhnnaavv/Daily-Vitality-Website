@@ -80,18 +80,18 @@ const extra = collection.price !== null && pairs[0].price !== null ? collection.
               <div class="res-wait">
                 <p class="note"><Price price={p.price} /> · Not open yet. Leave your email and we’ll tell you the moment this pair goes live, and send the free Cheat Sheet today.</p>
                 <SignupForm id={`email-${p.slug}`} button="Notify me first" label="Your email" pair={p.slug} />
-                <a class="link-arrow" href={`/shop/${p.slug}`}>Details <span aria-hidden="true">→</span></a>
+                <a class="link-arrow" href={`/shop/${p.slug}/`}>Details <span aria-hidden="true">→</span></a>
               </div>
             ) : (
               <div class="res-buy">
                 <Price price={p.price} />
                 <BuyButton item={p} label="Get this pair" />
-                <a class="link-arrow" href={`/shop/${p.slug}`}>Details <span aria-hidden="true">→</span></a>
+                <a class="link-arrow" href={`/shop/${p.slug}/`}>Details <span aria-hidden="true">→</span></a>
               </div>
             )}
           </div>
         </div>
-        <a class="upsell" href={`/shop/${collection.slug}`}>
+        <a class="upsell" href={`/shop/${collection.slug}/`}>
           <span class="up-badge">Best value</span>
           <span><b>Want everything?</b> Get all four guides plus a surprise bonus ebook in the Complete Collection{extra !== null && extra > 0 ? <> for just <b>{formatPrice(extra)} more</b></> : null}.</span>
           <span class="go" aria-hidden="true">→</span>

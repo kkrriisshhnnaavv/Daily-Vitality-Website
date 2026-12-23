@@ -6,7 +6,8 @@ import Cover from '../../components/Cover.astro';
 import BuyButton from '../../components/BuyButton.astro';
 import FoundersNote from '../../components/FoundersNote.astro';
 import Accordion from '../../components/Accordion.astro';
-import { paidEbooks, pairs, booksOf, collection, coverOf, surprise, pairOf, formatPrice, type Ebook, type Pair } from '../../data/ebooks';
+import { paidEbooks, pairs, booksOf, collection, coverOf, surprise, pairOf, formatPrice, canBuy, CURRENCY, type Ebook, type Pair } from '../../data/ebooks';
+import { breadcrumbs, clip, ORG } from '../../lib/schema';
 import hero from '../../assets/shop-hero.jpg';
 
 type P = { kind: 'book'; book: Ebook } | { kind: 'pair'; pair: Pair } | { kind: 'collection' };
@@ -54,19 +55,35 @@ const faq = [
   ...(p.kind === 'collection' ? [{ q: 'What is the surprise ebook?', a: surprise.blurb }] : []),
   { q: 'Is this medical advice?', a: 'No. This is educational content. It does not diagnose or treat any condition. Always speak to a qualified healthcare professional before changing your diet, fasting, exercise or medication.' },
 ];
+const description = clip(`${tagline} ${intro}`);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(og.src, Astro.site).href;
+const schema = [
+  ...groups.map((b) => ({
+    '@type': 'Book', name: b.title, description: b.subtitle, bookFormat: 'https://schema.org/EBook', inLanguage: 'en',
+    url: new URL(`/shop/${b.slug}/`, Astro.site).href, image: new URL(coverOf(b).src, Astro.site).href, publisher: { '@type': 'Organization', name: 'Daily Vitality', ...ORG },
+  })),
+  // Google's price result only once the page can really be bought from
+  ...(p.kind !== 'book' && canBuy(item) ? [{
+    '@type': 'Product', name: title, description, image, url, brand: { '@type': 'Brand', name: 'Daily Vitality' },
+    offers: { '@type': 'Offer', price: item.price, priceCurrency: CURRENCY, availability: 'https://schema.org/InStock', url },
+  }] : []),
+  breadcrumbs(Astro.site!, [['Shop', '/shop/'], [title, Astro.url.pathname]]),
+];
+const seoTitle = `${title}${p.kind === 'book' ? ' (PDF Ebook)' : p.kind === 'pair' ? ': 2 PDF Ebooks' : ': 4 PDF Ebooks'}`;
 ---
-<Base title={title} description={`${tagline} ${intro}`.slice(0, 158)} image={og} bleed>
+<Base title={seoTitle} description={description} image={og} schema={schema} bleed>
   <section class="hero">
     <div class="photo" aria-hidden="true" style={`background-image:url('${hero.src}')`}></div>
     <div class="wrap hgrid">
       <div>
-        <nav class="crumb rv" aria-label="Breadcrumb"><a href="/shop">Shop</a> <span aria-hidden="true">/</span> {p.kind === 'collection' ? <a href="/shop#collection">Collection</a> : <a href="/shop#pairs">Guide pairs</a>}</nav>
+        <nav class="crumb rv" aria-label="Breadcrumb"><a href="/shop/">Shop</a> <span aria-hidden="true">/</span> {p.kind === 'collection' ? <a href="/shop/#collection">Collection</a> : <a href="/shop/#pairs">Guide pairs</a>}</nav>
         <span class="eyebrow rv" style="--i:1">{eyebrow}</span>
         <h1 class="rv" style="--i:2">{words.map((w, i) => (i === si ? <><span class="script">{w}</span>{' '}</> : `${w} `))}</h1>
         <p class="tagline rv" style="--i:3">{tagline}</p>
         <p class="intro rv" style="--i:3">{intro}</p>
         {p.kind === 'book' && (
-          <p class="via rv" style="--i:4">Comes in <a href={`/shop/${currentPair!.slug}`}>{currentPair!.title}</a>, {formatPrice(currentPair!.price)} for both guides. Not sold on its own.</p>
+          <p class="via rv" style="--i:4">Comes in <a href={`/shop/${currentPair!.slug}/`}>{currentPair!.title}</a>, {formatPrice(currentPair!.price)} for both guides. Not sold on its own.</p>
         )}
         <div class="buy rv" style="--i:4">
           <b>{formatPrice(item.price)}</b>
@@ -99,7 +116,7 @@ const faq = [
               <Cover book={b} w={86} />
               <div>
                 {groups.length > 1 && <span class="n">Book {['one', 'two', 'three', 'four'][n]}</span>}
-                <h3><a href={`/shop/${b.slug}`}>{b.title}</a></h3>
+                <h3><a href={`/shop/${b.slug}/`}>{b.title}</a></h3>
                 <p class="pitch">{b.pitch}</p>
               </div>
             </div>
@@ -134,7 +151,7 @@ const faq = [
             <h3>{collection.title}</h3>
             <p>All four guides{p.kind === 'pair' ? ', including both in this pair,' : ''} plus a surprise bonus ebook you can’t buy anywhere else.</p>
           </div>
-          <div class="price">{formatPrice(collection.price)}{extra !== null && extra > 0 && <small>{formatPrice(extra)} more than a pair</small>}<a class="btn light" href={`/shop/${collection.slug}`}>See the collection</a></div>
+          <div class="price">{formatPrice(collection.price)}{extra !== null && extra > 0 && <small>{formatPrice(extra)} more than a pair</small>}<a class="btn light" href={`/shop/${collection.slug}/`}>See the collection</a></div>
         </div>
       </div>
     </section>
@@ -145,7 +162,7 @@ const faq = [
       <h2 class="rv">{p.kind === 'collection' ? <>Or start with a <span class="script">pair</span></> : <>Other <span class="script">pairs</span></>}</h2>
       <div class:list={['mgrid', { four: others.length === 4 }]}>
         {others.map((x, i) => (
-          <a class="mc rv" style={`--i:${i}`} href={`/shop/${x.slug}`}>
+          <a class="mc rv" style={`--i:${i}`} href={`/shop/${x.slug}/`}>
             <div class="pp">{booksOf(x).map((b) => <Cover book={b} w={50} />)}</div>
             <div><b>{x.title.replace(/^The | Pair$/g, '')}</b><span>{x.tagline} · {formatPrice(x.price)}</span></div>
           </a>

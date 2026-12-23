@@ -11,13 +11,13 @@ const { variant = 'full', overlay = false } = Astro.props;
 
 const nav = [
   { href: '/', label: 'Home' },
-  { href: '/shop', label: 'Shop' },
-  { href: '/shop#pairs', label: 'Pairs' },
-  { href: '/blog', label: 'Journal' },
-  { href: '/about', label: 'About' },
+  { href: '/shop/', label: 'Shop' },
+  { href: '/shop/#pairs', label: 'Pairs' },
+  { href: '/blog/', label: 'Journal' },
+  { href: '/about/', label: 'About' },
 ];
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const current = (href: string) => href === path || (href !== '/' && !href.includes('#') && path.startsWith(href + '/'));
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const current = (href: string) => href === path || (href !== '/' && !href.includes('#') && path.startsWith(href));
 const isFull = variant === 'full';
 ---
 {WAITLIST && isFull && (

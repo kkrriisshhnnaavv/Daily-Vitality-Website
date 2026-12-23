@@ -6,16 +6,17 @@ import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
 import FreeBand from '../../components/FreeBand.astro';
 import { bySlug, pairs, collection, freeGuide, paidEbooks, formatPrice } from '../../data/ebooks';
+import { breadcrumbs, ORG } from '../../lib/schema';
 import { getPosts, formatDate, readingTime, photoPos, type Post } from '../../lib/posts';
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post, more: posts.filter((p) => p.id !== post.id).slice(0, 2) } }));
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, more: [1, 2].map((n) => posts[(i + n) % posts.length]).filter((p) => p !== post) } }));
 }) satisfies GetStaticPaths;
 
 interface Props { post: Post; more: Post[] }
 const { post, more } = Astro.props;
-const { title, description, pubDate, updatedDate, heroImage, draft, tag } = post.data;
+const { title, seoTitle, description, pubDate, updatedDate, heroImage, draft, tag } = post.data;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
 
@@ -24,19 +25,29 @@ const pairName = (slug: string) => pairs.find((p) => p.slug === slug)!.title.rep
 const protein = bySlug('protein-playbook');
 const offer =
   tag === 'Protein'
-    ? { books: [protein], title: protein.title, text: `In the ${pairs.filter((p) => p.books.includes(protein.slug)).map((p) => p.title.replace(/^The | Pair$/g, '')).join(' and ')} pairs, ${formatPrice(pairs[0].price)} each.`, href: `/shop/${protein.slug}`, cta: 'See the guide' }
+    ? { books: [protein], title: protein.title, text: `In the ${pairs.filter((p) => p.books.includes(protein.slug)).map((p) => p.title.replace(/^The | Pair$/g, '')).join(' and ')} pairs, ${formatPrice(pairs[0].price)} each.`, href: `/shop/${protein.slug}/`, cta: 'See the guide' }
     : tag === 'Blood work'
       ? { books: [freeGuide], title: freeGuide.title, text: 'Eleven markers explained, plus the questions to ask your doctor. Free.', href: '#free', cta: 'Get it free' }
       : tag === 'Fitness'
-        ? { books: [bySlug('early-metabolic-damage'), protein], title: pairName('muscle-and-metabolism-pair'), text: `Build the muscle that manages your blood sugar. ${formatPrice(pairs[0].price)} for both guides.`, href: '/shop/muscle-and-metabolism-pair', cta: 'See the pair' }
-        : { books: paidEbooks.slice(0, 2), title: collection.title, text: `All four guides plus a surprise bonus, ${formatPrice(collection.price)}.`, href: `/shop/${collection.slug}`, cta: 'See the collection' };
+        ? { books: [bySlug('early-metabolic-damage'), protein], title: pairName('muscle-and-metabolism-pair'), text: `Build the muscle that manages your blood sugar. ${formatPrice(pairs[0].price)} for both guides.`, href: '/shop/muscle-and-metabolism-pair/', cta: 'See the pair' }
+        : { books: paidEbooks.slice(0, 2), title: collection.title, text: `All four guides plus a surprise bonus, ${formatPrice(collection.price)}.`, href: `/shop/${collection.slug}/`, cta: 'See the collection' };
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const schema = [
+  {
+    '@type': 'BlogPosting', headline: title, description, url, mainEntityOfPage: url, inLanguage: 'en',
+    datePublished: pubDate.toISOString(), dateModified: (updatedDate ?? pubDate).toISOString(),
+    ...(heroImage && { image: new URL(heroImage.src, Astro.site).href }),
+    author: { '@type': 'Organization', name: 'Daily Vitality', ...ORG }, publisher: { '@type': 'Organization', name: 'Daily Vitality', ...ORG },
+  },
+  breadcrumbs(Astro.site!, [['Journal', '/blog/'], [title, Astro.url.pathname]]),
+];
 ---
-<Base title={title} description={description} image={heroImage} type="article" noindex={draft} bleed>
+<Base title={seoTitle ?? title} description={description} image={heroImage} type="article" noindex={draft} schema={schema} bleed>
   <div class="progress" aria-hidden="true" data-progress></div>
   <article>
     <header class="ahead wrap">
       <div>
-        <nav class="crumb rv" aria-label="Breadcrumb"><a href="/blog">Journal</a> <span aria-hidden="true">/</span> {tag ?? 'Article'}</nav>
+        <nav class="crumb rv" aria-label="Breadcrumb"><a href="/blog/">Journal</a> <span aria-hidden="true">/</span> {tag ?? 'Article'}</nav>
         <h1 class="rv" style="--i:1">{title}</h1>
         <p class="dek rv" style="--i:2">{description}</p>
         <p class="meta rv" style="--i:3">
@@ -74,7 +85,7 @@ const offer =
       <h2 class="rv">Keep <span class="script">reading</span></h2>
       <div class="kgrid">
         {more.map((m, i) => (
-          <a class="kc rv" style={`--i:${i}`} href={`/blog/${m.id}`}>
+          <a class="kc rv" style={`--i:${i}`} href={`/blog/${m.id}/`}>
             <div class="img">{m.data.heroImage && <Image src={m.data.heroImage} alt="" width={300} loading="lazy" style={`object-position:${photoPos(m.data.tag)}`} />}</div>
             <div>{m.data.tag && <span class="t">{m.data.tag}</span>}<h3>{m.data.title}</h3></div>
           </a>

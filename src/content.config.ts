@@ -7,6 +7,8 @@ const blog = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      /** Shorter title for Google and browser tabs (under 60 characters) */
+      seoTitle: z.string().max(60).optional(),
       description: z.string(),
       tag: z.string().optional(),
       pubDate: z.coerce.date(),

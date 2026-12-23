@@ -25,13 +25,13 @@ const recs = [
   [99, collection],
 ].map(([max, o]) => {
   const x = o as { title: string; slug: string; price: number | null };
-  return { max: max as number, name: x.title.replace(/^The /, ''), href: `/shop/${x.slug}`, price: formatPrice(x.price) };
+  return { max: max as number, name: x.title.replace(/^The /, ''), href: `/shop/${x.slug}/`, price: formatPrice(x.price) };
 });
 ---
-<Base title={SITE.name} description={SITE.description} bleed overlay>
+<Base title="Daily Vitality: Evidence-Led Longevity & Health Guides" description={SITE.description} bleed overlay>
   <div class="world" aria-hidden="true">
-    <video id="v1" muted playsinline preload="auto" src="/video/hero-loop.mp4"></video>
-    <video id="v2" muted playsinline preload="none" src="/video/hero-loop.mp4" style="opacity:0"></video>
+    <video id="v1" muted playsinline preload="auto"><source media="(max-width: 760px)" src="/video/hero-loop-mobile.mp4" type="video/mp4" /><source src="/video/hero-loop.mp4" type="video/mp4" /></video>
+    <video id="v2" muted playsinline preload="none" style="opacity:0"><source media="(max-width: 760px)" src="/video/hero-loop-mobile.mp4" type="video/mp4" /><source src="/video/hero-loop.mp4" type="video/mp4" /></video>
     <div class="layer grey"></div><div class="layer cool"></div><div class="layer warm"></div><div class="layer fog"></div>
     <div class="layer dark"></div><div class="layer shade"></div><div class="layer mistl"></div><div class="layer cream"></div>
     <canvas id="motes"></canvas>
@@ -68,7 +68,7 @@ const recs = [
           <span class="eyebrow">The problem</span>
           <h2>Most of it happens where you <span class="script">can’t</span> see</h2>
           <p>Long-term health problems rarely start with a symptom. They start with small numbers drifting the wrong way, quietly, for years, while every result still reads “normal”.</p>
-          <div class="big"><b>1 in 3</b><span>US adults has prediabetes. More than 8 in 10 of them don’t know it.<small>Source: CDC</small></span></div>
+          <div class="big"><b>2 in 5</b><span>US adults have prediabetes. 8 in 10 of them don’t know it.<small>Source: CDC</small></span></div>
         </div>
         <div class="chap" data-chap="1">
           <span class="eyebrow">The silent decade</span>
@@ -118,7 +118,7 @@ const recs = [
             <div class="m"><span>Daily energy</span><i><b id="m3"></b></i><em id="t3"></em></div>
           </div>
           <p class="illus">Illustrative trends for someone who changes nothing, not a prediction for you.</p>
-          <a class="rec" id="rec" href="/shop"><small>Start with</small><strong id="recName"></strong><span id="recPrice"></span></a>
+          <a class="rec" id="rec" href="/shop/"><small>Start with</small><strong id="recName"></strong><span id="recPrice"></span></a>
         </div>
       </div>
     </section>
@@ -136,7 +136,7 @@ const recs = [
             <ul>{paidEbooks.map((b) => <li>{b.short}</li>)}<li>+ a surprise bonus ebook</li></ul>
             <div class="buy">
               <BuyButton item={collection} label="Get the collection" class="light" />
-              <a class="link-arrow" href={`/shop/${collection.slug}`}>What’s inside <span aria-hidden="true">→</span></a>
+              <a class="link-arrow" href={`/shop/${collection.slug}/`}>What’s inside <span aria-hidden="true">→</span></a>
             </div>
             <FoundersNote />
           </div>
@@ -145,7 +145,7 @@ const recs = [
             <h3>The Longevity Blood Work Cheat Sheet</h3>
             <p class="sub">Eleven biomarkers, what “optimal” looks like, and the questions to ask your doctor.</p>
             <SignupForm id="email-home" button={WAITLIST ? 'Save my spot' : 'Send it to me'} />
-            <p class="alt">Or <a href="/shop#pairs">pick a pair of guides for {formatPrice(pairs[0].price)}</a>.</p>
+            <p class="alt">Or <a href="/shop/#pairs">pick a pair of guides for {formatPrice(pairs[0].price)}</a>.</p>
           </div>
         </div>
         <p class="disc">Educational content only, not medical advice.</p>
@@ -167,7 +167,7 @@ const recs = [
               <span class="eyebrow rv">The Journal</span>
               <h2 class="rv" style="--i:1">Notes on living <span class="script">longer</span></h2>
             </div>
-            <a class="link-arrow rv" href="/blog">All articles <span aria-hidden="true">→</span></a>
+            <a class="link-arrow rv" href="/blog/">All articles <span aria-hidden="true">→</span></a>
           </div>
           <div class="posts">{latest.map((p, i) => <PostCard post={p} i={i} />)}</div>
         </div>

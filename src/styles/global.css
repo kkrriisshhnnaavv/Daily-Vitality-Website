@@ -29,9 +29,9 @@
   --line: rgba(57, 53, 47, .12);
   --line-2: rgba(57, 53, 47, .2);
 
-  --display: 'Cormorant Garamond', Georgia, serif;
-  --script: 'Alex Brush', cursive;
-  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --display: var(--font-display);
+  --script: var(--font-script);
+  --sans: var(--font-sans);
   --ease: cubic-bezier(.2, .7, .2, 1);
   --wrap: 1240px;
   --header-h: 92px;

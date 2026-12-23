@@ -1,8 +1,10 @@
 ---
 title: "Your blood work came back “normal.” Here’s what that actually means."
+seoTitle: "“Normal” Blood Test Results: What They Really Mean"
 description: "Lab reference ranges describe the middle of a population, not the target for your health. Here’s how to read “within range” with a little more context."
 tag: "Blood work"
 pubDate: 2026-11-24
+updatedDate: 2026-12-23
 heroImage: ../../assets/journal/journal-bloodwork.jpg
 ---
 
@@ -25,7 +27,7 @@ Ranges also differ between laboratories, methods and countries, which is why res
 
 Blood sugar shows the gap clearly. Under American Diabetes Association criteria, prediabetes is defined as an HbA1c of 5.7–6.4% or a fasting glucose of 100–125 mg/dL (American Diabetes Association, *Standards of Care in Diabetes*). Those numbers sit *below* the diabetes threshold, so they can look unremarkable at a glance.
 
-Yet the CDC estimates that **97.6 million US adults, about 38%, have prediabetes** ([CDC](https://www.cdc.gov/diabetes/php/data-research/index.html)). The ADA also notes that risk is continuous: it doesn’t switch on at a single cut-off, it rises steadily across the range.
+Yet the CDC estimates that **115.2 million US adults, more than 2 in 5, have prediabetes**, and that 8 in 10 of them don’t know it ([CDC](https://www.cdc.gov/diabetes/communication-resources/diabetes-statistics.html)). The ADA also notes that risk is continuous: it doesn’t switch on at a single cut-off, it rises steadily across the range.
 
 > A result can be “not diabetes” and still be telling you something.
 

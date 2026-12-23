@@ -22,8 +22,8 @@ const faq = [
 ];
 ---
 <Base
-  title="Shop the guides"
-  description="Evidence-led health ebooks on blood work, metabolic health, fasting, protein and supplements. Choose one of four curated pairs or get the Complete Collection with a surprise bonus."
+  title="Health Ebooks: Fasting, Protein & Metabolism"
+  description="Evidence-led PDF guides on metabolic health, fasting, protein and supplements. Pick one of four pairs, or get all four in the Complete Collection."
   bleed
 >
   <section class="hero">
@@ -50,12 +50,12 @@ const faq = [
         <p class="lead rv" style="--i:2">All four guides, read in the order that makes sense: understand what’s happening, then fix the timing, the protein and the supplements.</p>
         <div class="price-row rv" style="--i:3"><b>{formatPrice(collection.price)}</b><span>Instant PDF download. One payment, yours to keep.</span></div>
         <ul class="inc rv" style="--i:3">
-          {paidEbooks.map((b) => <li><a href={`/shop/${b.slug}`}>{b.title.includes(b.short) ? b.title : `${b.short}: ${b.title}`}</a></li>)}
+          {paidEbooks.map((b) => <li><a href={`/shop/${b.slug}/`}>{b.title.includes(b.short) ? b.title : `${b.short}: ${b.title}`}</a></li>)}
           <li class="bonus">+ a surprise bonus ebook, revealed when you buy</li>
         </ul>
         <div class="buy rv" style="--i:4">
           <BuyButton item={collection} label="Get the collection" />
-          <a class="link-arrow" href={`/shop/${collection.slug}`}>See what’s inside <span aria-hidden="true">→</span></a>
+          <a class="link-arrow" href={`/shop/${collection.slug}/`}>See what’s inside <span aria-hidden="true">→</span></a>
         </div>
         <FoundersNote />
       </div>
@@ -76,8 +76,8 @@ const faq = [
       <div class="pgrid">
         {pairs.map((p, i) => (
           <article class="pc rv" style={`--i:${i}`}>
-            <a class="duo" href={`/shop/${p.slug}`} tabindex="-1" aria-hidden="true">{booksOf(p).map((b) => <Cover book={b} w={104} />)}</a>
-            <h3><a href={`/shop/${p.slug}`}>{p.title.replace(/^The | Pair$/g, '')}</a></h3>
+            <a class="duo" href={`/shop/${p.slug}/`} tabindex="-1" aria-hidden="true">{booksOf(p).map((b) => <Cover book={b} w={104} />)}</a>
+            <h3><a href={`/shop/${p.slug}/`}>{p.title.replace(/^The | Pair$/g, '')}</a></h3>
             <p class="tag">{p.tagline}</p>
             <div class="row"><b>{formatPrice(p.price)}</b><BuyButton item={p} label="Get the pair" class="sm" /></div>
           </article>
@@ -175,6 +175,11 @@ const faq = [
   .trust b { display: block; font: 400 22px var(--display); color: var(--char); }
   .trust span { font-size: 14px; color: var(--mut); }
 
+  /* keep the hero copy off the tablet in the photo, and the small line readable over the rock */
+  @media (min-width: 901px) {
+    .intro, .chips { max-width: min(440px, 36vw); }
+    .marks { width: fit-content; max-width: 36vw; flex-wrap: wrap; gap: 6px 20px; margin-top: 28px; padding: 9px 16px; border-radius: 22px; background: rgba(246, 241, 232, .86); color: var(--char); }
+  }
   @media (max-width: 1100px) { .pgrid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 900px) {
     .hero { min-height: auto; flex-direction: column; align-items: stretch; padding: 0 0 40px; }
